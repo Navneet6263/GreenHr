@@ -1,0 +1,64 @@
+# GreenHR website
+
+Public marketing and SEO site for GreenHR, an HRMS by Green Call Technology, Noida.
+Next.js 16 App Router, TypeScript, Tailwind v4. The inquiry form saves leads to SQL Server through a Node API route.
+
+## Run
+
+```bash
+npm install
+# .env.local already exists with empty values; fill it in (see .env.example for notes)
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production
+npm test                     # payroll calculator tests
+node src/lib/locations/locations.test.ts   # location data + near-duplicate content check
+```
+
+## Leads database (SQL Server)
+
+The website stores **inquiry leads only**, in one table, `dbo.Leads`.
+
+1. Fill `DB_SERVER`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` in `.env.local`. For a named instance (e.g. `SQLEXPRESS`), set `DB_INSTANCE` and leave `DB_PORT` empty. For a local server without a TLS certificate, set `DB_TRUST_SERVER_CERT=true`.
+2. `npm run db:check`: tests the connection, the table, its columns and the login's permissions. If the table is missing it lists the tables that are already in the database.
+3. `npm run db:setup`: creates `dbo.Leads` and its indexes. Only creates what is missing; never drops or changes existing data. (Or run `sql/001_create_leads.sql` in SSMS.)
+4. For the live site, use a login with **INSERT and SELECT on `dbo.Leads` only**. The commented lines at the end of the SQL file do this.
+5. Submit the form on `/contact`, then `npm run leads` (or the admin inbox) should show the new row.
+
+Each lead stores name, phone (+91…), email, company, employee band, the module asked about, message, the page it was sent from, the first landing page, the referrer and UTM tags. If the DB settings are missing or the server is down, the form shows the phone and email instead of losing the lead silently. The same phone within 10 minutes is saved only once.
+
+## Leads inbox (`/admin/leads`)
+
+Private page for the sales team: today / 7 / 30 day counts, top sources and modules asked about, search by name, phone, company or email, date and interest filters, one-tap Call and WhatsApp, and **Export CSV** (opens in Excel, Hindi names included).
+
+- Set `ADMIN_USERNAME`, `ADMIN_PASSWORD` (10+ characters) and `ADMIN_SESSION_SECRET` (32+ random characters) in the environment. Login stays off until all three are set.
+- Sign-in uses a signed, httpOnly cookie for 8 hours. 5 wrong tries lock that IP for 15 minutes.
+- `/admin` is blocked in `robots.txt`, sent with `noindex` and `no-store`, and has no link from the public site.
+- Terminal alternative: `npm run leads` (latest 20) or `npm run leads -- 100`.
+
+## Where things are
+
+| What | File |
+|---|---|
+| Login, sign-up and contact links, brand facts | `src/lib/site.ts` (or `.env.local`) |
+| Industry pages content | `src/lib/industries.ts` → `/hrms-for/[slug]` |
+| Home page FAQs and "why" | `src/lib/home.ts` |
+| JSON-LD schema | `src/lib/schema.ts` |
+| Sitemap / robots / share image | `src/app/sitemap.ts`, `robots.ts`, `opengraph-image.tsx` |
+| Inquiry form → SQL Server | `src/components/LeadForm.tsx`, `src/app/api/leads/route.ts`, `src/lib/leads.ts`, `src/lib/db.ts` |
+| Leads inbox (admin) | `src/app/admin/`, `src/lib/adminAuth.ts`, `src/lib/leadsAdmin.ts`; DB scripts in `scripts/` |
+| Public page shell (header + footer) | `src/app/(site)/layout.tsx`. All public pages live in `src/app/(site)/`; the folder name does not appear in URLs |
+| Feature pages content | `src/lib/features-pay.ts`, `features-time.ts`, `features-people.ts` |
+| Animated product demos | `src/components/demos/` (CSS-only) |
+| Hindi pages | `src/app/(site)/hi/`, `src/lib/tools-hi.ts`, `src/lib/home-hi.ts` |
+| Professional tax by state | `src/lib/professionalTax.ts` → `/professional-tax/[state]` |
+| State & city pages (`/hrms-software/...`) | content: `src/lib/locations/west-south.ts`, `north-east.ts`; photos + credits: `src/lib/locations/photos.ts`, `public/images/cities/` |
+| Free calculators: rates and maths (with tests) | `src/lib/calc.ts`, `npm test` |
+| Calculator page text and FAQs | `src/lib/tools.ts` |
+| AI-search summary | `src/app/llms.txt/route.ts` |
+| GA4 + click events | `src/components/Analytics.tsx` |
+
+To add a new SEO page, add an entry to `features.ts` or `industries.ts`. It appears in the page list, sitemap, footer and internal links automatically. Bump `UPDATED` in `sitemap.ts` when content changes.
+
+Rules: no invented customers, reviews, ratings or numbers. Add `aggregateRating` or pricing schema only when they are real.
+
+SEO plan: `docs/seo-growth-plan.md`. Video plan: `docs/video-plan.md`.

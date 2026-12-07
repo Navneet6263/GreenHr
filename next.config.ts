@@ -1,0 +1,23 @@
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  // The SQL Server driver must run as plain Node, not bundled.
+  serverExternalPackages: ['mssql', 'tedious'],
+  // WebP only: AVIF encoding on first request was slow enough to stall pages (photos are already WebP).
+  images: { formats: ['image/webp'] },
+  // Old greencall.in HRMS URLs should 301 here once this site is live (set that up on the old server).
+  async headers() {
+    return [
+      { source: '/(.*)', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }] },
+      // Leads inbox: never indexed, cached or framed.
+      { source: '/admin/:path*', headers: [
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        { key: 'Cache-Control', value: 'no-store' },
+        { key: 'X-Frame-Options', value: 'DENY' },
+      ] },
+    ];
+  },
+};
+
+export default nextConfig;

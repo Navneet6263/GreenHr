@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# local env files and logs (never commit secrets)
+.env
+.env.*
+!.env.example
+*.log

@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return {};
   const { city, state } = found;
   const path = cityPath(city);
-  const title = `HRMS & Payroll Software in ${city.name} | GreenHR`;
+  const title = `HRMS Software in ${city.name}: HR & Payroll | GreenHR`;
   const description = describe(city.name, city.industries, ptSummary(state.slug).levies);
   const photo = photoFor(city.slug);
   return {

@@ -17,6 +17,9 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => INDUSTRIES.map((item) => ({ slug: item.slug }));
 
+/** 'HRMS for security agencies' → 'HRMS for Security Agencies' (keeps HRMS, IT, BPO in capitals; 'for' stays lower case). */
+const headline = (text: string) => text.split(' ').map((word) => (word === 'for' || /[A-Z]{2,}/.test(word) ? word : word[0].toUpperCase() + word.slice(1))).join(' ');
+
 const describe = (name: string) =>
   `GreenHR HRMS for ${name}: payroll with PF, ESI and TDS, attendance, leave, employee app and more — built around how ${name.toLowerCase()} teams work. Start a free trial.`;
 
@@ -25,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!industry) return {};
   const path = `/hrms-for/${industry.slug}`;
   return {
-    title: `HRMS for ${industry.name}: HR & Payroll Software`,
+    title: `${headline(industry.keyword)}: HR & Payroll Software`,
     description: describe(industry.name),
     keywords: [industry.keyword, `HR software for ${industry.name.toLowerCase()}`, `payroll software for ${industry.name.toLowerCase()}`, `attendance software for ${industry.name.toLowerCase()}`],
     alternates: { canonical: path },

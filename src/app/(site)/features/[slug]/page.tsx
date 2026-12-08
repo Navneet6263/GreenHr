@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: feature.title },
     description: feature.description,
-    keywords: feature.keywords,
+    keywords: [feature.keyword, ...feature.keywords.filter((item) => item.toLowerCase() !== feature.keyword.toLowerCase())],
     alternates: { canonical: path },
     openGraph: og(`${feature.title} | GreenHR`, feature.description, path),
   };

@@ -24,12 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!state) return {};
   const path = statePath(state);
   const cities = citiesIn(state.slug).map((city) => city.name);
-  const title = `HRMS & Payroll Software in ${state.name} | GreenHR`;
+  const title = `HRMS Software in ${state.name}: HR & Payroll | GreenHR`;
   const description = describe(state.name, state.industries, cities);
   const photo = photoFor(state.photo);
   return {
     title: { absolute: title }, description, alternates: { canonical: path },
-    keywords: [`HRMS software ${state.name}`, `payroll software ${state.name}`, `HR software ${state.name}`, `${state.name} labour law compliance software`, ...cities.map((city) => `HRMS software ${city}`), `${state.nativeName} HRMS`],
+    keywords: [`HRMS software in ${state.name}`, `HRMS software ${state.name}`, `payroll software ${state.name}`, `HR software ${state.name}`, `${state.name} labour law compliance software`, ...cities.map((city) => `HRMS software ${city}`), `${state.nativeName} HRMS`],
     openGraph: { ...og(title, description, path), ...(photo ? { images: [{ url: photo.src, width: photo.width, height: photo.height, alt: photo.alt }] } : {}) },
   };
 }

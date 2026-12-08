@@ -24,12 +24,12 @@ const basisText = { monthly: 'per month', 'half-yearly': 'per half-year', annual
 
 function copy(state: PtState) {
   if (!state.levies) return {
-    title: `Professional Tax in ${state.name}: Is It Applicable? (${FY})`,
+    title: `Professional Tax in ${state.name}: Applicable or Not?`,
     description: `${state.name} (${state.hindi}) does not levy professional tax on salaried employees. See what employers in ${state.name} deduct instead and check PT rules for other states.`,
     h1: `Is there professional tax in ${state.name}?`,
   };
   return {
-    title: `Professional Tax in ${state.name} ${FY}: Slab Rates & Calculator`,
+    title: `Professional Tax in ${state.name}: Slab Rates ${FY}`,
     description: `${state.name} professional tax (${state.hindi} प्रोफेशनल टैक्स) slab rates for ${FY}, ${state.basis} basis, maximum ₹${state.annualMax.toLocaleString('en-IN')} a year. Free PT calculator for salaried employees.`,
     h1: `Professional tax in ${state.name}: slab rates ${FY}`,
   };
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: c.title }, description: c.description, alternates: { canonical: path }, openGraph: og(c.title, c.description, path),
     // Not sure enough to rank with: keep the page for users, out of Google.
     ...(state.confidence === 'low' ? { robots: { index: false, follow: true } } : {}),
-    keywords: [`professional tax ${state.name}`, `${state.name} professional tax slab`, `PT in ${state.name}`, `${state.name} PT rates ${RULES.financialYear}`, `${state.hindi} प्रोफेशनल टैक्स`],
+    keywords: [`professional tax in ${state.name}`, `professional tax ${state.name}`, `${state.name} professional tax slab`, `PT in ${state.name}`, `${state.name} PT rates ${RULES.financialYear}`, `${state.hindi} प्रोफेशनल टैक्स`],
   };
 }
 

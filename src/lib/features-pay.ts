@@ -9,7 +9,7 @@ export const PAY_FEATURES: Feature[] = [
     keyword: 'payroll software India',
     title: 'Payroll Software India: One-Click Payroll with PF, ESIC & TDS',
     description: 'Run payroll in one click. GreenHR checks a provisional payroll first, then computes PF, ESIC, PT and TDS, generates payslips and pays salaries — labour-code ready.',
-    h1: 'One-click payroll, checked before it’s final',
+    h1: 'Payroll software for India: one-click, checked before it’s final',
     intro: 'Attendance, leave and overtime arrive on their own. Review a provisional payroll, fix what looks off, then finalise the month with a single click — PF, ESIC, professional tax and TDS included.',
     keywords: ['payroll software', 'payroll software India', 'one click payroll', 'provisional payroll', 'payroll software with PF ESIC', 'salary processing software', 'payroll software for small business'],
     points: [
@@ -34,7 +34,7 @@ export const PAY_FEATURES: Feature[] = [
     keyword: 'statutory compliance software',
     title: 'Statutory Compliance Software: Labour Codes, PF, ESIC & Registers',
     description: 'GreenHR keeps HR compliant with the new labour codes: PF and ESIC working, professional tax, and Form A, B, C and D registers generated from live data.',
-    h1: 'Compliance that keeps up with the new labour codes',
+    h1: 'Statutory compliance software that keeps up with the new labour codes',
     intro: 'Statutory registers, PF and ESIC working and professional tax come straight from the data your team already enters in GreenHR — no separate compliance sheets, no month-end scramble before an inspection.',
     keywords: ['statutory compliance software', 'labour law compliance software', 'new labour code compliance', 'PF ESIC compliance software', 'Form A B C D register', 'HR compliance software India'],
     points: [
@@ -57,7 +57,7 @@ export const PAY_FEATURES: Feature[] = [
     keyword: 'core HR software',
     title: 'Core HR Software: Employee Database, Documents & Exits',
     description: 'GreenHR core HR keeps every employee record, reporting line, document and exit workflow in one secure system that powers payroll and compliance.',
-    h1: 'One employee record that powers everything',
+    h1: 'Core HR software: one employee record that powers everything',
     intro: 'Details entered once at joining feed attendance, leave, payroll, appraisals and registers. When someone leaves, exits run as a clear workflow to full and final.',
     keywords: ['core HR software', 'employee database software', 'HR management software', 'employee records software', 'exit management software'],
     points: [

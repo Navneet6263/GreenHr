@@ -45,19 +45,19 @@ export const INDUSTRIES: Industry[] = [
     faqs: [{ q: 'Can staff in different stores mark attendance?', a: 'Yes. Geo-tagged and face-recognition attendance work from each store location.' }],
   },
   {
-    slug: 'logistics', name: 'Logistics & Transport', keyword: 'HRMS for logistics companies',
+    slug: 'logistics', name: 'Logistics & Transport', keyword: 'HRMS for logistics',
     needs: ['Drivers and field staff away from office', 'Route and visit tracking', 'Travel claims tied to real trips', 'Attendance without a fixed workplace'],
     features: ['field-employee-tracking-app', 'attendance-management-software', 'payroll-software', 'employee-self-service-portal'],
     faqs: [{ q: 'Can we track field staff routes?', a: 'Yes. Field employee tracking shows a route map with geo-tagged points.' }],
   },
   {
-    slug: 'security-facility-services', name: 'Security & Facility Services', keyword: 'HRMS for security agency',
+    slug: 'security-facility-services', name: 'Security Agencies & Facility Services', keyword: 'HRMS for security agencies',
     needs: ['Guards deployed at many client sites', 'Site-wise attendance proof', 'PF, ESI and minimum-wage compliance', 'High headcount, monthly payroll'],
     features: ['geo-fencing-attendance', 'face-recognition-attendance', 'payroll-software', 'statutory-compliance-software'],
     faqs: [{ q: 'Can attendance be proved at the client site?', a: 'Geo-tagged and face-recognition attendance record where and who punched in.' }],
   },
   {
-    slug: 'construction', name: 'Construction & Real Estate', keyword: 'HRMS for construction company',
+    slug: 'construction', name: 'Construction & Real Estate', keyword: 'HRMS for construction',
     needs: ['Teams spread across project sites', 'Site attendance with location', 'Contract and permanent staff together', 'Statutory payroll for site workers'],
     features: ['geo-fencing-attendance', 'field-employee-tracking-app', 'payroll-software', 'statutory-compliance-software'],
     faqs: [{ q: 'Does GreenHR work for staff at project sites?', a: 'Yes. Site staff can mark geo-tagged attendance from the mobile app.' }],
@@ -69,7 +69,7 @@ export const INDUSTRIES: Industry[] = [
     faqs: [{ q: 'Can GreenHR onboard large batches of joiners?', a: 'Yes. New joiners complete onboarding themselves through joining links, so HR only reviews.' }],
   },
   {
-    slug: 'startups-smes', name: 'Startups & MSMEs', keyword: 'HRMS for small business',
+    slug: 'startups-smes', name: 'Small Businesses & MSMEs', keyword: 'HRMS for small business',
     needs: ['Moving from Excel and WhatsApp to one system', 'Payroll compliance without a big HR team', 'Low setup effort', 'Room to grow as headcount rises'],
     features: ['payroll-software', 'attendance-management-software', 'employee-self-service-portal', 'core-hr-software'],
     faqs: [{ q: 'Is there a free trial for small businesses?', a: 'Yes. Start a 7-day free trial from the Start free trial page: pick the modules you want and a time for a short setup call.' }],

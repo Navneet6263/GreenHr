@@ -16,7 +16,7 @@ import { breadcrumbLd, softwareLd } from '@/lib/schema';
 const DESCRIPTION = 'Every GreenHR module: one-click payroll with PF, ESIC, PT and TDS, face and geo-fenced attendance, custom leave rules, labour-code compliance, monthly KPI reviews, offer letters and field tracking.';
 
 export const metadata: Metadata = {
-  title: { absolute: 'HRMS Features: Payroll, Attendance, Leave, Compliance & PMS | GreenHR' },
+  title: { absolute: 'HRMS Features: Payroll, Attendance, Leave & Compliance | GreenHR' },
   description: DESCRIPTION,
   keywords: ['HRMS features', 'HR software modules', 'payroll and attendance software', 'HRMS with face attendance', 'HRMS with geo fencing'],
   alternates: { canonical: '/features' },
@@ -54,7 +54,7 @@ export default function FeaturesPage() {
     <>
       <JsonLd data={[softwareLd(DESCRIPTION, '/features', FEATURES.map((item) => item.name)), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features' }])]} />
       <PageHero crumbs={[{ label: 'Features' }]} eyebrow={{ icon: <Layers className="h-3.5 w-3.5" aria-hidden />, text: `${FEATURES.length} modules · one employee record` }}
-        title="Every HR module, working as one system"
+        title="HRMS features: every HR module, working as one system"
         subtitle="Attendance feeds leave, leave feeds payroll, payroll feeds compliance and appraisals. Enter data once at joining — GreenHR carries it all the way to the final payslip."
         points={['One-click payroll', 'AI face attendance', 'Labour-code ready']} actions={<CtaButtons demoHref="#demo" />} aside={<Mosaic />} />
 

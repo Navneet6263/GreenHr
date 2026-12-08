@@ -55,6 +55,7 @@ export function Footer() {
         <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {BRAND.company} All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <li><Link href="/free-hrms-software" className="hover:text-white">Free HRMS software</Link></li>
             <li><Link href={TRIAL_PATH} className="hover:text-white" data-track="trial_click">Start free trial</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
             <li><Link href="/hi" hrefLang="hi-IN" lang="hi" className="hover:text-white">हिंदी</Link></li>

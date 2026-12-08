@@ -9,7 +9,7 @@ export const TIME_FEATURES: Feature[] = [
     keyword: 'face recognition attendance system',
     title: 'Face Recognition Attendance System with Live Manager Reports',
     description: 'GreenHR face recognition attendance: employees scan their face on the app, attendance is marked and verified instantly, and managers see a live daily report.',
-    h1: 'Face recognition attendance, verified in seconds',
+    h1: 'Face recognition attendance system, verified in seconds',
     intro: 'An employee looks at the phone, AI verifies the face, and attendance is marked with time and location. Their manager sees the day’s report update live — no registers, no buddy punching.',
     keywords: ['face recognition attendance system', 'face attendance app', 'AI face attendance', 'facial recognition attendance software', 'face biometric attendance', 'selfie attendance app'],
     points: [
@@ -32,7 +32,7 @@ export const TIME_FEATURES: Feature[] = [
     keyword: 'geo fencing attendance app',
     title: 'Geo-fencing Attendance App: Punch Only Inside Allowed Locations',
     description: 'Set a geo-fence around each office, site or store. GreenHR allows attendance only inside it, records the location of every punch and flags exceptions.',
-    h1: 'Geo-fenced attendance for offices, sites and stores',
+    h1: 'Geo-fencing attendance app for offices, sites and stores',
     intro: 'Draw a boundary around every place your people work. Punches inside are accepted; punches outside are blocked or sent for approval — with the location stored on every record.',
     keywords: ['geo fencing attendance', 'geo fencing attendance app', 'GPS attendance app', 'location based attendance', 'geo tagged attendance', 'geofence attendance system'],
     points: [
@@ -53,7 +53,7 @@ export const TIME_FEATURES: Feature[] = [
     keyword: 'attendance management software',
     title: 'Attendance Management Software: Face, Geo-fence & Shifts',
     description: 'GreenHR attendance management software brings face recognition, geo-fenced mobile punch, biometric devices, shifts and regularisation into one system linked to payroll.',
-    h1: 'Attendance management that runs itself',
+    h1: 'Attendance management software that runs itself',
     intro: 'Every way your people mark attendance — face scan, geo-fenced phone punch or biometric device — lands in one place, checked against their shift and ready for payroll.',
     keywords: ['attendance management software', 'attendance management system', 'online attendance system', 'employee attendance app', 'shift management software', 'biometric attendance software'],
     points: [
@@ -72,7 +72,7 @@ export const TIME_FEATURES: Feature[] = [
     keyword: 'leave management system',
     title: 'Leave Management System: Custom Leave Types & Auto-Credit',
     description: 'Create any leave type in GreenHR, set carry-forward limits, auto-credit balances every month and grant special leave to anyone. Approvals on the app.',
-    h1: 'Leave rules as flexible as your company',
+    h1: 'Leave management system as flexible as your leave policy',
     intro: 'Create as many leave types as you need, decide how much carries forward, and let balances credit themselves every month. Need to give someone special leave? Grant it in seconds.',
     keywords: ['leave management system', 'leave management software', 'online leave management', 'leave policy software', 'leave tracker for employees', 'comp off management'],
     points: [
@@ -97,7 +97,7 @@ export const TIME_FEATURES: Feature[] = [
     keyword: 'field employee tracking app',
     title: 'Field Employee Tracking App: Live Route & Geo-tagged Visits',
     description: 'Track field sales and service staff with GreenHR: live route on the map, geo-tagged visits, distance travelled and attendance linked to HR and payroll.',
-    h1: 'Know where your field team has been, not just where they say',
+    h1: 'Field employee tracking app: see where your team has really been',
     intro: 'Day start, every customer visit and the route between them are recorded with location. Managers see it on a map; travel and attendance flow into HR automatically.',
     keywords: ['field employee tracking app', 'field force tracking app', 'employee location tracking app', 'sales team tracking app', 'field staff attendance app'],
     points: [

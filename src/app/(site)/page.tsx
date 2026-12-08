@@ -19,6 +19,8 @@ import { BRAND } from '@/lib/site';
 import { TOOLS } from '@/lib/tools';
 
 export const metadata: Metadata = {
+  title: { absolute: 'HRMS Software India: HR, Attendance & Payroll | GreenHR' },
+  keywords: ['HRMS software', 'HRMS software India', 'HR software', 'HR management software', 'GreenHR'],
   alternates: { canonical: '/', languages: { 'en-IN': '/', 'hi-IN': '/hi', 'x-default': '/' } },
 };
 

@@ -9,7 +9,7 @@ export const PEOPLE_FEATURES: Feature[] = [
     keyword: 'performance management system',
     title: 'Performance Management System: Monthly KPI Ratings & 360°',
     description: 'GreenHR PMS: set KRAs and KPIs, every manager rates their team’s KPIs every month, and appraisals use a full year of real ratings plus 360° feedback.',
-    h1: 'Performance reviewed every month, not once a year',
+    h1: 'Performance management system with KPIs rated every month',
     intro: 'Each manager rates their team’s KPIs every month in a couple of minutes. By appraisal time you have twelve months of real ratings instead of a memory of the last few weeks.',
     keywords: ['performance management system', 'performance management software', 'KPI software', 'monthly KPI rating', 'appraisal software India', '360 degree feedback software', 'PMS software'],
     points: [
@@ -31,7 +31,7 @@ export const PEOPLE_FEATURES: Feature[] = [
     keyword: 'employee onboarding software',
     title: 'Offer Letter & Employee Onboarding Software',
     description: 'Generate offer letters with compliant salary structures in GreenHR, schedule interviews and let new joiners complete onboarding themselves through a joining link.',
-    h1: 'From offer letter to day one, without paperwork',
+    h1: 'Employee onboarding software: offer letter to day one, no paperwork',
     intro: 'Pick a salary structure, generate the offer letter, and send the candidate a joining link. They fill in their details and documents themselves — their employee record is ready before day one.',
     keywords: ['offer letter software', 'employee onboarding software', 'onboarding software India', 'recruitment software', 'pre joining portal', 'offer letter generator'],
     points: [
@@ -53,7 +53,7 @@ export const PEOPLE_FEATURES: Feature[] = [
     keyword: 'employee self service portal',
     title: 'Employee Self-Service Portal & HR App (Web, Android, iOS)',
     description: 'GreenHR employee self-service on web, Android, iOS and WhatsApp: attendance, leave, payslips, Form 16 and documents without calling HR.',
-    h1: 'Everything employees ask HR for, on their phone',
+    h1: 'Employee self-service portal: everything employees ask HR for, on their phone',
     intro: 'Mark attendance, apply for leave, check balances, download payslips and Form 16, and keep documents up to date — on the app, the web or WhatsApp.',
     keywords: ['employee self service portal', 'ESS portal', 'HR mobile app', 'employee app India', 'HRMS mobile app'],
     points: [

@@ -10,9 +10,9 @@ import { og } from '@/lib/meta';
 const DESCRIPTION = 'GreenHR HRMS and payroll software across India: state-wise professional tax and labour rules, face and geo-fenced attendance, and one-click payroll for businesses in every major city.';
 
 export const metadata: Metadata = {
-  title: { absolute: 'HRMS & Payroll Software Across India: States & Cities | GreenHR' },
+  title: { absolute: 'HRMS Software by State & City in India | GreenHR' },
   description: DESCRIPTION,
-  keywords: ['HRMS software India', 'payroll software India state wise', 'HR software by city', 'HRMS software near me'],
+  keywords: ['HRMS software by state', 'HRMS software by city', 'payroll software India state wise', 'HRMS software near me'],
   alternates: { canonical: '/hrms-software' },
   openGraph: og('HRMS & Payroll Software Across India | GreenHR', DESCRIPTION, '/hrms-software'),
 };
@@ -25,7 +25,7 @@ export default function LocationsHub() {
         <div className="wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
           <div>
             <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/70"><Link href="/" className="hover:text-white">Home</Link> / <span className="text-white">HRMS software</span></nav>
-            <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-5xl">HRMS and payroll software for every Indian state</h1>
+            <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-5xl">HRMS software by state: HR and payroll for every part of India</h1>
             <p className="mt-5 max-w-xl text-lg text-white/80">Professional tax, shops and establishment rules and the language your team speaks change from state to state. GreenHR handles each one — pick your state or city.</p>
             <div className="mt-8"><CtaButtons dark demoHref="#demo" /></div>
           </div>

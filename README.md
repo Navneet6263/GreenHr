@@ -42,6 +42,17 @@ Private pages for the sales team. **Demo leads**: today / 7 / 30 day counts, top
 - `/admin` is blocked in `robots.txt`, sent with `noindex` and `no-store`, and has no link from the public site.
 - Terminal alternative: `npm run leads` (latest 20) or `npm run leads -- 100`.
 
+## One page = one keyword
+
+Every page in the sitemap targets its own primary keyword: the first entry of its `keywords` metadata, used as an exact phrase in the title and with every word in the H1. Check it against a running site:
+
+```bash
+npm run seo:check                          # http://localhost:3000
+npm run seo:check -- https://greenhr.in    # live site
+```
+
+It fails if two pages share a keyword, or a title/H1 misses it, and writes the full list to [docs/keyword-map.md](docs/keyword-map.md).
+
 ## Deploy
 
 Server steps, nginx config and the update commands: [docs/deploy.md](docs/deploy.md).

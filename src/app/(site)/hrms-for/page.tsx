@@ -14,9 +14,9 @@ import { breadcrumbLd } from '@/lib/schema';
 const DESCRIPTION = 'GreenHR HRMS and payroll for manufacturing, IT, hospitals, schools, retail, logistics, security services, construction, BPO and small businesses — shifts, field staff and compliance handled.';
 
 export const metadata: Metadata = {
-  title: { absolute: 'HRMS by Industry: Manufacturing, IT, Hospitals, Retail & More | GreenHR' },
+  title: { absolute: 'HRMS by Industry: Manufacturing, IT, Hospitals & Retail | GreenHR' },
   description: DESCRIPTION,
-  keywords: ['HRMS for manufacturing', 'HRMS for hospitals', 'HR software for IT companies', 'payroll software for security agency', 'HRMS for small business'],
+  keywords: ['HRMS by industry', 'industry specific HRMS', 'HR software by industry', 'payroll software by industry'],
   alternates: { canonical: '/hrms-for' },
   openGraph: og('HRMS by industry | GreenHR', DESCRIPTION, '/hrms-for'),
 };
@@ -41,7 +41,7 @@ export default function IndustriesPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Industries', path: '/hrms-for' }])} />
       <PageHero crumbs={[{ label: 'Industries' }]} eyebrow={{ icon: <Briefcase className="h-3.5 w-3.5" aria-hidden />, text: `${INDUSTRIES.length} industries` }}
-        title="HRMS that fits the way your industry works"
+        title="HRMS by industry, built around how your team works"
         subtitle="A factory runs three shifts, a security agency runs fifty client sites, a hospital never closes. GreenHR is set up around your workforce — not the other way round."
         points={['Shifts & rosters', 'Field & site staff', 'Industry compliance']} actions={<CtaButtons demoHref="#demo" />} aside={<Mosaic />} />
 

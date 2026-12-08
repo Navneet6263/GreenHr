@@ -10,10 +10,10 @@ import { breadcrumbLd, faqLd } from '@/lib/schema';
 import { BRAND } from '@/lib/site';
 import { TRIAL_LISTS } from '@/lib/trialLists';
 
-const DESCRIPTION = 'Try GreenHR free for 7 days: pick the HR, attendance and payroll modules you want, choose a time, and the team sets it up with your own leave rules, shifts and salary structure.';
+const DESCRIPTION = 'Start a 7-day GreenHR HRMS free trial: pick the HR, attendance and payroll modules you want and a setup-call time. Set up with your own rules.';
 
 export const metadata: Metadata = {
-  title: { absolute: '7-Day Free Trial | GreenHR HRMS & Payroll Software' },
+  title: { absolute: 'HRMS Free Trial: Try GreenHR Free for 7 Days' },
   description: DESCRIPTION,
   keywords: ['HRMS free trial', '7 day free trial HRMS', 'payroll software free trial', 'HR software free trial India', 'attendance software trial', 'GreenHR trial'],
   alternates: { canonical: '/start-free-trial' },
@@ -57,7 +57,7 @@ export default function StartFreeTrialPage() {
             <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-dark shadow-sm ring-1 ring-brand/15">
               <Sparkles className="h-3.5 w-3.5" aria-hidden />7-day free trial · set up with your own rules
             </p>
-            <h1 className="h1">Try <span className="text-brand">GreenHR</span> free for <span className="whitespace-nowrap text-accent">7 days</span></h1>
+            <h1 className="h1">Start your <span className="text-brand">HRMS</span> free trial: <span className="whitespace-nowrap text-accent">7 days</span> of GreenHR</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
               Pick the modules you want, choose a time for a short setup call, and try attendance, leave and payroll on your own company, not a demo account.
             </p>
@@ -100,7 +100,8 @@ export default function StartFreeTrialPage() {
               <span className="inline-flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-brand" aria-hidden />Empanelled with {BRAND.empanelment.join(' & ')}</span>
               <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4 text-brand" aria-hidden />Made in {BRAND.address.city}, India</span>
             </div>
-            <p className="mt-4 text-sm text-ink-soft">Prefer to see it first? <Link href="/contact" className="font-semibold text-brand" data-track="demo_click">Book a free demo →</Link></p>
+            <p className="mt-4 text-sm text-ink-soft"><Link href="/free-hrms-software" className="font-semibold text-brand">What’s free in GreenHR →</Link></p>
+            <p className="mt-2 text-sm text-ink-soft">Prefer to see it first? <Link href="/contact" className="font-semibold text-brand" data-track="demo_click">Book a free demo →</Link></p>
           </div>
 
           <div id="trial-form" className="min-w-0 scroll-mt-24">

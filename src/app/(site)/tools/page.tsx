@@ -16,7 +16,7 @@ const DESCRIPTION = `Free HR and payroll calculators for India, updated for ${FY
 export const metadata: Metadata = {
   title: { absolute: `Free HR & Payroll Calculators India (${FY}) | GreenHR` },
   description: DESCRIPTION,
-  keywords: ['HR calculators', 'payroll calculator India', 'salary calculator', 'PF calculator', 'gratuity calculator', 'ESI calculator', 'professional tax calculator'],
+  keywords: ['payroll calculators India', 'HR calculators', 'payroll calculator India', 'salary calculator', 'PF calculator', 'gratuity calculator', 'ESI calculator', 'professional tax calculator'],
   alternates: { canonical: '/tools' },
   openGraph: og('Free HR & Payroll Calculators | GreenHR', DESCRIPTION, '/tools'),
 };

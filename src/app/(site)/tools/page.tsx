@@ -89,7 +89,7 @@ export default function ToolsPage() {
       <JsonLd data={[faqLd(FAQS), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Free HR tools', path: '/tools' }])]} />
       <PageHero crumbs={[{ label: 'Free HR tools' }]} eyebrow={{ icon: <Sparkles className="h-3.5 w-3.5" aria-hidden />, text: `Updated for ${FY}` }}
         title="Free HR and payroll calculators for India"
-        subtitle="Work out take-home salary, PF, gratuity, ESI and professional tax in seconds — on the same rules GreenHR payroll runs on. Free, no sign-up, nothing stored."
+        subtitle="Work out take-home salary, PF, gratuity, ESI and professional tax in seconds, on the same rules GreenHR payroll runs on. Free, no sign-up, nothing stored."
         points={['New tax regime', 'New labour codes', 'Every state’s PT']} aside={<Preview />}
         footer={<FactTiles items={[{ value: 5, label: 'free calculators' }, { value: levying, label: 'states & UTs with PT slabs' }, { value: '₹0', label: 'cost, no sign-up' }, { value: 'हिंदी', label: 'Hindi versions available' }]} />} />
 
@@ -106,7 +106,7 @@ export default function ToolsPage() {
           <div>
             <p className="eyebrow">The rules behind the numbers</p>
             <h2 className="h2 mt-2">Built on the latest tax and labour rules</h2>
-            <p className="mt-4 text-ink-soft">Checked on {RULES.checkedOn}. When a budget or notification changes a rate, these calculators — and GreenHR payroll — are updated together.</p>
+            <p className="mt-4 text-ink-soft">Checked on {RULES.checkedOn}. When a budget or notification changes a rate, these calculators and GreenHR payroll are updated together.</p>
           </div>
           <dl className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
             {RULE_ROWS.map(([label, value]) => (
@@ -119,7 +119,7 @@ export default function ToolsPage() {
       <section className="py-20" lang="hi">
         <div className="wrap">
           <h2 className="h2 mb-2">हिंदी में कैलकुलेटर</h2>
-          <p className="mb-8 text-ink-soft">वही नियम, वही हिसाब — हिंदी में समझाया गया।</p>
+          <p className="mb-8 text-ink-soft">वही नियम, वही हिसाब, हिंदी में समझाया गया।</p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {HINDI_TOOLS.map((tool) => (
               <Link key={tool.slug} href={`/hi/${tool.slug}`} className="rounded-2xl border border-line bg-white p-5 transition hover:border-brand hover:shadow-lg hover:shadow-navy/5">
@@ -131,7 +131,7 @@ export default function ToolsPage() {
       </section>
 
       <div className="bg-canvas"><FaqList faqs={FAQS} title="Free HR calculators: FAQs" /></div>
-      <CtaBand title="Stop doing payroll maths by hand" text="GreenHR runs these calculations for every employee, every month — then pays them in one click." />
+      <CtaBand title="Stop doing payroll maths by hand" text="GreenHR runs these calculations for every employee, every month, then pays them in one click." />
     </>
   );
 }

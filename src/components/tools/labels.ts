@@ -9,7 +9,7 @@ export const CALC_LABELS = {
     lastWage: 'Last monthly basic + DA', years: 'Years of service', months: 'Extra months', fixedTerm: 'Fixed-term employee',
     eligible: 'Eligible', yes: 'Yes', no: (y: number) => `No (needs ${y} year${y > 1 ? 's' : ''})`, counted: 'Service counted', yearsUnit: 'years', gratuity: 'Gratuity', capped: (c: string) => `Capped at the ${c} limit.`,
     esiGross: 'Monthly gross salary', days: 'Days worked this month', disabled: 'Employee is a person with disability',
-    esiCovered: 'ESI applies', esiNotCovered: (c: string) => `No — gross is above ${c}`, esiEmployee: 'Employee (0.75%)', esiEmployer: 'Employer (3.25%)',
+    esiCovered: 'ESI applies', esiNotCovered: (c: string) => `No: gross is above ${c}`, esiEmployee: 'Employee (0.75%)', esiEmployer: 'Employer (3.25%)',
     esiExempt: 'Exempt (low daily wage)', dailyWage: 'Average daily wage', esiTotal: 'Total ESI / month',
   },
   hi: {
@@ -21,7 +21,7 @@ export const CALC_LABELS = {
     lastWage: 'अंतिम मासिक बेसिक + DA', years: 'नौकरी के साल', months: 'अतिरिक्त महीने', fixedTerm: 'फिक्स्ड-टर्म कर्मचारी',
     eligible: 'पात्र', yes: 'हाँ', no: (y: number) => `नहीं (${y} साल चाहिए)`, counted: 'गिनी गई सेवा', yearsUnit: 'साल', gratuity: 'ग्रेच्युटी', capped: (c: string) => `${c} की सीमा तक सीमित।`,
     esiGross: 'मासिक ग्रॉस सैलरी', days: 'इस महीने काम के दिन', disabled: 'कर्मचारी दिव्यांग है',
-    esiCovered: 'ESI लागू', esiNotCovered: (c: string) => `नहीं — ग्रॉस ${c} से ज़्यादा है`, esiEmployee: 'कर्मचारी (0.75%)', esiEmployer: 'कंपनी (3.25%)',
+    esiCovered: 'ESI लागू', esiNotCovered: (c: string) => `नहीं, ग्रॉस ${c} से ज़्यादा है`, esiEmployee: 'कर्मचारी (0.75%)', esiEmployer: 'कंपनी (3.25%)',
     esiExempt: 'छूट (कम दैनिक मज़दूरी)', dailyWage: 'औसत दैनिक मज़दूरी', esiTotal: 'कुल ESI / माह',
   },
 };

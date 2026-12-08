@@ -65,7 +65,7 @@ const TOOLS_LIST: Tool[] = [
     title: 'PF Calculator: Employee & Employer EPF, EPS Contribution',
     description: `Free PF calculator: see the 12% employee and employer EPF contribution and the 8.33% EPS split on basic + DA, with the ${ceiling} wage ceiling.`,
     h1: 'PF calculator: employee and employer contribution',
-    intro: 'Enter monthly basic + DA to see how much goes to your PF every month — your share, the employer’s share, and how the employer’s share splits between EPF and the pension scheme (EPS).',
+    intro: 'Enter monthly basic + DA to see how much goes to your PF every month: your share, the employer’s share, and how the employer’s share splits between EPF and the pension scheme (EPS).',
     keywords: ['PF calculator', 'EPF calculator', 'PF contribution calculator', 'employer PF contribution', 'EPS calculation', 'PF calculation formula', 'how to calculate PF'],
     feature: 'payroll-software',
     sections: [

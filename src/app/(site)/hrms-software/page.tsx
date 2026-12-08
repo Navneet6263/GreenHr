@@ -26,7 +26,7 @@ export default function LocationsHub() {
           <div>
             <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/70"><Link href="/" className="hover:text-white">Home</Link> / <span className="text-white">HRMS software</span></nav>
             <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-5xl">HRMS software by state: HR and payroll for every part of India</h1>
-            <p className="mt-5 max-w-xl text-lg text-white/80">Professional tax, shops and establishment rules and the language your team speaks change from state to state. GreenHR handles each one — pick your state or city.</p>
+            <p className="mt-5 max-w-xl text-lg text-white/80">Professional tax, shops and establishment rules and the language your team speaks change from state to state. GreenHR handles each one. Pick your state or city.</p>
             <div className="mt-8"><CtaButtons dark demoHref="#demo" /></div>
           </div>
           <div className="hidden lg:block"><Demo name="compliance" /></div>

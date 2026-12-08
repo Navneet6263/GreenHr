@@ -32,7 +32,7 @@ export const PEOPLE_FEATURES: Feature[] = [
     title: 'Offer Letter & Employee Onboarding Software',
     description: 'Generate offer letters with compliant salary structures in GreenHR, schedule interviews and let new joiners complete onboarding themselves through a joining link.',
     h1: 'Employee onboarding software: offer letter to day one, no paperwork',
-    intro: 'Pick a salary structure, generate the offer letter, and send the candidate a joining link. They fill in their details and documents themselves — their employee record is ready before day one.',
+    intro: 'Pick a salary structure, generate the offer letter, and send the candidate a joining link. They fill in their details and documents themselves, so their employee record is ready before day one.',
     keywords: ['offer letter software', 'employee onboarding software', 'onboarding software India', 'recruitment software', 'pre joining portal', 'offer letter generator'],
     points: [
       { title: 'Offer letters in minutes', text: 'Generated from templates with the salary structure filled in.' },
@@ -54,7 +54,7 @@ export const PEOPLE_FEATURES: Feature[] = [
     title: 'Employee Self-Service Portal & HR App (Web, Android, iOS)',
     description: 'GreenHR employee self-service on web, Android, iOS and WhatsApp: attendance, leave, payslips, Form 16 and documents without calling HR.',
     h1: 'Employee self-service portal: everything employees ask HR for, on their phone',
-    intro: 'Mark attendance, apply for leave, check balances, download payslips and Form 16, and keep documents up to date — on the app, the web or WhatsApp.',
+    intro: 'Mark attendance, apply for leave, check balances, download payslips and Form 16, and keep documents up to date on the app, the web or WhatsApp.',
     keywords: ['employee self service portal', 'ESS portal', 'HR mobile app', 'employee app India', 'HRMS mobile app'],
     points: [
       { title: 'Android, iOS and web', text: 'The same data everywhere.' },

@@ -10,7 +10,7 @@ export const TIME_FEATURES: Feature[] = [
     title: 'Face Recognition Attendance System with Live Manager Reports',
     description: 'GreenHR face recognition attendance: employees scan their face on the app, attendance is marked and verified instantly, and managers see a live daily report.',
     h1: 'Face recognition attendance system, verified in seconds',
-    intro: 'An employee looks at the phone, AI verifies the face, and attendance is marked with time and location. Their manager sees the day’s report update live — no registers, no buddy punching.',
+    intro: 'An employee looks at the phone, AI verifies the face, and attendance is marked with time and location. Their manager sees the day’s report update live. No registers, no buddy punching.',
     keywords: ['face recognition attendance system', 'face attendance app', 'AI face attendance', 'facial recognition attendance software', 'face biometric attendance', 'selfie attendance app'],
     points: [
       { title: 'AI face verification', text: 'The face is matched to the employee’s profile before attendance is accepted, so nobody can punch for someone else.' },
@@ -33,7 +33,7 @@ export const TIME_FEATURES: Feature[] = [
     title: 'Geo-fencing Attendance App: Punch Only Inside Allowed Locations',
     description: 'Set a geo-fence around each office, site or store. GreenHR allows attendance only inside it, records the location of every punch and flags exceptions.',
     h1: 'Geo-fencing attendance app for offices, sites and stores',
-    intro: 'Draw a boundary around every place your people work. Punches inside are accepted; punches outside are blocked or sent for approval — with the location stored on every record.',
+    intro: 'Draw a boundary around every place your people work. Punches inside are accepted; punches outside are blocked or sent for approval, with the location stored on every record.',
     keywords: ['geo fencing attendance', 'geo fencing attendance app', 'GPS attendance app', 'location based attendance', 'geo tagged attendance', 'geofence attendance system'],
     points: [
       { title: 'Fences per location', text: 'Set a radius around each office, plant, site or store, and assign employees to them.' },
@@ -54,7 +54,7 @@ export const TIME_FEATURES: Feature[] = [
     title: 'Attendance Management Software: Face, Geo-fence & Shifts',
     description: 'GreenHR attendance management software brings face recognition, geo-fenced mobile punch, biometric devices, shifts and regularisation into one system linked to payroll.',
     h1: 'Attendance management software that runs itself',
-    intro: 'Every way your people mark attendance — face scan, geo-fenced phone punch or biometric device — lands in one place, checked against their shift and ready for payroll.',
+    intro: 'Every way your people mark attendance (face scan, geo-fenced phone punch or biometric device) lands in one place, checked against their shift and ready for payroll.',
     keywords: ['attendance management software', 'attendance management system', 'online attendance system', 'employee attendance app', 'shift management software', 'biometric attendance software'],
     points: [
       { title: 'Every punch method', text: 'Face recognition, geo-fenced mobile punch and biometric devices.' },
@@ -78,7 +78,7 @@ export const TIME_FEATURES: Feature[] = [
     points: [
       { title: 'Unlimited leave types', text: 'Casual, sick, earned, comp off, maternity or anything your policy needs.' },
       { title: 'Your carry-forward rules', text: 'Set how many days carry over and the maximum balance for each leave type.' },
-      { title: 'Monthly auto-credit', text: 'Balances are credited automatically every month — no manual updates.' },
+      { title: 'Monthly auto-credit', text: 'Balances are credited automatically every month, with no manual updates.' },
       { title: 'Grant leave to anyone', text: 'Give extra or special leave to an individual employee whenever needed.' },
       { title: 'App approvals', text: 'Employees apply on the app; managers approve in a tap.' },
       { title: 'Linked to payroll', text: 'Unpaid leave and encashment reach payroll automatically.' },

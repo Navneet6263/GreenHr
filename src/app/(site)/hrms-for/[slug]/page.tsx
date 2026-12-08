@@ -21,7 +21,7 @@ export const generateStaticParams = () => INDUSTRIES.map((item) => ({ slug: item
 const headline = (text: string) => text.split(' ').map((word) => (word === 'for' || /[A-Z]{2,}/.test(word) ? word : word[0].toUpperCase() + word.slice(1))).join(' ');
 
 const describe = (name: string) =>
-  `GreenHR HRMS for ${name}: payroll with PF, ESI and TDS, attendance, leave, employee app and more — built around how ${name.toLowerCase()} teams work. Start a free trial.`;
+  `GreenHR HRMS for ${name}: payroll with PF, ESI and TDS, attendance, leave, employee app and more, built around how ${name.toLowerCase()} teams work. Start a free trial.`;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const industry = industryBySlug((await params).slug);

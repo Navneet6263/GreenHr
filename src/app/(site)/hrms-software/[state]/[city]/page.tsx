@@ -63,7 +63,7 @@ export default async function CityPage({ params }: Props) {
         breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'HRMS software', path: '/hrms-software' }, { name: state.name, path: statePath(state) }, { name: city.name, path }])]} />
 
       <LocationHero photo={photoFor(city.slug)} chip={`${city.nativeName} · ${state.name}`} title={`HRMS & payroll software for ${city.name} businesses`}
-        intro={`Face-verified attendance, leave and one-click payroll for ${midSentence(city.industries[0])} and ${midSentence(city.industries[1])} teams — from ${city.hubs[0]} to ${city.hubs[1]}.`}
+        intro={`Face-verified attendance, leave and one-click payroll for ${midSentence(city.industries[0])} and ${midSentence(city.industries[1])} teams, from ${city.hubs[0]} to ${city.hubs[1]}.`}
         points={['Face & geo-fenced attendance', 'One-click payroll', pt.levies ? `${state.name} PT applied` : 'PF · ESIC · TDS ready']}
         aside={hero && <Demo name={hero.demo} />}
         crumbs={[{ label: 'HRMS software', href: '/hrms-software' }, { label: state.name, href: statePath(state) }, { label: city.name }]} />

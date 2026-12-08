@@ -43,7 +43,7 @@ export default function HomePage() {
             </p>
             <h1 className="h1 mt-5">HRMS software that runs your HR <span className="text-accent">on autopilot</span></h1>
             <p className="mt-5 max-w-xl text-lg text-ink-soft">
-              Face-verified attendance, geo-fencing, leave that credits itself and one-click payroll with PF, ESIC, PT and TDS — built for Indian businesses, from hire to retire.
+              Face-verified attendance, geo-fencing, leave that credits itself and one-click payroll with PF, ESIC, PT and TDS. Built for Indian businesses, from hire to retire.
             </p>
             <div className="mt-8"><CtaButtons demoHref="#demo" /></div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-ink-soft">

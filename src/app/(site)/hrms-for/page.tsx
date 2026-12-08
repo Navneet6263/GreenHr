@@ -11,7 +11,7 @@ import { INDUSTRIES } from '@/lib/industries';
 import { og } from '@/lib/meta';
 import { breadcrumbLd } from '@/lib/schema';
 
-const DESCRIPTION = 'GreenHR HRMS and payroll for manufacturing, IT, hospitals, schools, retail, logistics, security services, construction, BPO and small businesses — shifts, field staff and compliance handled.';
+const DESCRIPTION = 'GreenHR HRMS and payroll for manufacturing, IT, hospitals, schools, retail, logistics, security services, construction, BPO and small businesses: shifts, field staff and compliance handled.';
 
 export const metadata: Metadata = {
   title: { absolute: 'HRMS by Industry: Manufacturing, IT, Hospitals & Retail | GreenHR' },
@@ -42,7 +42,7 @@ export default function IndustriesPage() {
       <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Industries', path: '/hrms-for' }])} />
       <PageHero crumbs={[{ label: 'Industries' }]} eyebrow={{ icon: <Briefcase className="h-3.5 w-3.5" aria-hidden />, text: `${INDUSTRIES.length} industries` }}
         title="HRMS by industry, built around how your team works"
-        subtitle="A factory runs three shifts, a security agency runs fifty client sites, a hospital never closes. GreenHR is set up around your workforce — not the other way round."
+        subtitle="A factory runs three shifts, a security agency runs fifty client sites, a hospital never closes. GreenHR is set up around your workforce, not the other way round."
         points={['Shifts & rosters', 'Field & site staff', 'Industry compliance']} actions={<CtaButtons demoHref="#demo" />} aside={<Mosaic />} />
 
       <section className="py-20">

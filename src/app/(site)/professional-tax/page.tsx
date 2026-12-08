@@ -40,7 +40,7 @@ export default function PtHub() {
       <JsonLd data={[faqLd(FAQS), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Professional tax', path: '/professional-tax' }])]} />
       <PageHero crumbs={[{ label: 'Professional tax' }]} eyebrow={{ icon: <Receipt className="h-3.5 w-3.5" aria-hidden />, text: `Checked on ${PT_CHECKED_ON}` }}
         title="Professional tax slab rates for every state"
-        subtitle={<>Professional tax is a state tax on salaries that the employer deducts every month. Each state sets its own slabs — and some don’t charge it at all. Pick a state for its slabs and a free calculator.</>}
+        subtitle={<>Professional tax is a state tax on salaries that the employer deducts every month. Each state sets its own slabs, and some don’t charge it at all. Pick a state for its slabs and a free calculator.</>}
         points={['Latest 2026 changes', 'Special months shown', 'Free PT calculator']} actions={<CtaButtons demoHref="/contact" />}
         footer={<FactTiles items={[{ value: levying.length, label: 'states & UTs levy PT' }, { value: none.length, label: 'states & UTs with no PT' }, { value: '₹2,500', label: 'maximum in a year' }, { value: halfYearly, label: 'charge it half-yearly' }]} />} />
 

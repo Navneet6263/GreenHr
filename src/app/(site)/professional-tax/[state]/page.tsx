@@ -99,7 +99,7 @@ export default async function PtStatePage({ params }: Props) {
       {state.confidence !== 'high' && (
         <section className="pb-6"><div className="wrap">
           <p role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-            Published sources differ for {state.name}{state.notes ? ` — ${state.notes.trim().replace(/\.?$/, '.')}` : '.'} Please confirm the current rates with the {state.name} tax department before deducting.
+            Published sources differ for {state.name}{state.notes ? `: ${state.notes.trim().replace(/\.?$/, '.')}` : '.'} Please confirm the current rates with the {state.name} tax department before deducting.
           </p>
         </div></section>
       )}
@@ -107,7 +107,7 @@ export default async function PtStatePage({ params }: Props) {
       <section className="pb-6">
         <div className="wrap text-xs text-ink-soft">
           Checked on {PT_CHECKED_ON}. {state.authorityUrl && <>Official source: <a href={state.authorityUrl} rel="nofollow noopener" target="_blank" className="text-brand underline">{state.name} tax department</a>. </>}
-          Rates can change; confirm with the department before filing. GreenHR payroll deducts PT by each employee’s state automatically — <Link href="/features/statutory-compliance-software" className="font-semibold text-brand">see compliance</Link>.
+          Rates can change; confirm with the department before filing. GreenHR payroll deducts PT by each employee’s state automatically. <Link href="/features/statutory-compliance-software" className="font-semibold text-brand">see compliance</Link>.
         </div>
       </section>
 

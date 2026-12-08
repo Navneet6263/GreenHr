@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 const GROUPS: { title: string; text: string; items: Feature[] }[] = [
   { title: 'Pay & compliance', text: 'Salaries out on time, every deduction right, every register ready.', items: PAY_FEATURES },
-  { title: 'Time & attendance', text: 'Know who worked, where and when — without registers or proxy punches.', items: TIME_FEATURES },
+  { title: 'Time & attendance', text: 'Know who worked, where and when, without registers or proxy punches.', items: TIME_FEATURES },
   { title: 'People & growth', text: 'Hire, onboard, review and serve your people from one app.', items: PEOPLE_FEATURES },
 ];
 
@@ -55,7 +55,7 @@ export default function FeaturesPage() {
       <JsonLd data={[softwareLd(DESCRIPTION, '/features', FEATURES.map((item) => item.name)), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features' }])]} />
       <PageHero crumbs={[{ label: 'Features' }]} eyebrow={{ icon: <Layers className="h-3.5 w-3.5" aria-hidden />, text: `${FEATURES.length} modules · one employee record` }}
         title="HRMS features: every HR module, working as one system"
-        subtitle="Attendance feeds leave, leave feeds payroll, payroll feeds compliance and appraisals. Enter data once at joining — GreenHR carries it all the way to the final payslip."
+        subtitle="Attendance feeds leave, leave feeds payroll, payroll feeds compliance and appraisals. Enter data once at joining and GreenHR carries it all the way to the final payslip."
         points={['One-click payroll', 'AI face attendance', 'Labour-code ready']} actions={<CtaButtons demoHref="#demo" />} aside={<Mosaic />} />
 
       {GROUPS.map((group, index) => (

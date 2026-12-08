@@ -44,7 +44,7 @@ export function validateLead(body: Record<string, unknown>, interests: string[])
 export async function isRecentDuplicate(phone: string): Promise<boolean> {
   const pool = await getPool();
   const result = await pool.request().input('phone', sql.VarChar(20), phone)
-    .query('SELECT TOP 1 1 AS found FROM dbo.Leads WHERE Phone = @phone AND CreatedAt > DATEADD(MINUTE, -10, SYSUTCDATETIME())');
+    .query('SELECT TOP 1 1 AS found FROM dbo.greenhr_web_leads WHERE Phone = @phone AND CreatedAt > DATEADD(MINUTE, -10, SYSUTCDATETIME())');
   return result.recordset.length > 0;
 }
 
@@ -67,7 +67,7 @@ export async function insertLead(lead: Lead): Promise<void> {
     .input('UtmTerm', sql.NVarChar(150), lead.utmTerm)
     .input('UtmContent', sql.NVarChar(150), lead.utmContent)
     .input('Language', sql.VarChar(5), lead.language)
-    .query(`INSERT INTO dbo.Leads (Name, Phone, Email, Company, Employees, Interest, Message, SourcePage, LandingPage, Referrer,
+    .query(`INSERT INTO dbo.greenhr_web_leads (Name, Phone, Email, Company, Employees, Interest, Message, SourcePage, LandingPage, Referrer,
       UtmSource, UtmMedium, UtmCampaign, UtmTerm, UtmContent, Language)
       VALUES (@Name, @Phone, @Email, @Company, @Employees, @Interest, @Message, @SourcePage, @LandingPage, @Referrer,
       @UtmSource, @UtmMedium, @UtmCampaign, @UtmTerm, @UtmContent, @Language)`);

@@ -58,7 +58,6 @@ export function Footer() {
             <li><Link href={TRIAL_PATH} className="hover:text-white" data-track="trial_click">Start free trial</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
             <li><Link href="/hi" hrefLang="hi-IN" lang="hi" className="hover:text-white">हिंदी</Link></li>
-            <li><a href="/sitemap.xml" className="hover:text-white">Sitemap</a></li>
           </ul>
         </div>
       </div>

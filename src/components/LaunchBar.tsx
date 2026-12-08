@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Mail, Phone } from 'lucide-react';
-import { BRAND, TRIAL_PATH } from '@/lib/site';
+import { BRAND, TRIAL_DAYS, TRIAL_PATH } from '@/lib/site';
 
 /** Thin strip above the header: launch message + helpline, on every public page. */
 export function LaunchBar() {
@@ -12,7 +12,7 @@ export function LaunchBar() {
           <span className="truncate text-white/85 group-hover:text-white">
             <span className="hidden sm:inline">GreenHR is here: HRMS &amp; payroll built for India’s new labour codes. </span>
             <span className="sm:hidden">HRMS built for the new labour codes. </span>
-            <span className="font-semibold text-white">Try it free</span>
+            <span className="font-semibold text-white">Try it free for {TRIAL_DAYS} days</span>
           </span>
           <ArrowRight className="h-3.5 w-3.5 shrink-0 text-white/70 transition group-hover:translate-x-0.5" aria-hidden />
         </Link>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Phone, Plus } from 'lucide-react';
 import type { Faq } from '@/lib/features';
-import { BRAND, TRIAL_PATH } from '@/lib/site';
+import { BRAND, TRIAL_DAYS, TRIAL_PATH } from '@/lib/site';
 
 /** Primary = book a demo (jumps to the on-page form when there is one), secondary = start a trial. */
 export function CtaButtons({ dark = false, demoHref = '/contact', lang = 'en' }: { dark?: boolean; demoHref?: string; lang?: 'en' | 'hi' }) {
@@ -9,7 +9,7 @@ export function CtaButtons({ dark = false, demoHref = '/contact', lang = 'en' }:
   return (
     <div className="flex flex-wrap gap-3">
       <Link href={demoHref} className="btn-primary px-5 py-3" data-track="demo_click">{hi ? 'फ्री डेमो बुक करें' : 'Book a free demo'}</Link>
-      <Link href={TRIAL_PATH} className={`${dark ? 'btn-outline-light' : 'btn-outline'} px-5 py-3`} data-track="trial_click">{hi ? 'फ्री ट्रायल शुरू करें' : 'Start free trial'}</Link>
+      <Link href={TRIAL_PATH} className={`${dark ? 'btn-outline-light' : 'btn-outline'} px-5 py-3`} data-track="trial_click">{hi ? `${TRIAL_DAYS} दिन का फ्री ट्रायल` : `Start ${TRIAL_DAYS}-day free trial`}</Link>
     </div>
   );
 }
@@ -61,7 +61,7 @@ export function FaqList({ faqs, title = 'Frequently asked questions', lang = 'en
   );
 }
 
-export function CtaBand({ title = 'Ready to simplify HR?', text = 'Start a free trial or book a demo with the GreenHR team.' }: { title?: string; text?: string }) {
+export function CtaBand({ title = 'Ready to simplify HR?', text = 'Start a 7-day free trial or book a demo with the GreenHR team.' }: { title?: string; text?: string }) {
   return (
     <section className="bg-navy py-14 text-white">
       <div className="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">

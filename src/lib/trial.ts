@@ -5,7 +5,7 @@ import type { TrialRequest } from './trialOptions.ts';
 export async function recentTrialId(phone: string, email: string): Promise<number | null> {
   const pool = await getPool();
   const result = await pool.request().input('phone', sql.VarChar(20), phone).input('email', sql.NVarChar(150), email)
-    .query<{ TrialId: number }>(`SELECT TOP 1 TrialId FROM dbo.TrialRequests
+    .query<{ TrialId: number }>(`SELECT TOP 1 TrialId FROM dbo.greenhr_web_trials
       WHERE (Phone = @phone OR Email = @email) AND CreatedAt > DATEADD(MINUTE, -10, SYSUTCDATETIME()) ORDER BY TrialId DESC`);
   return result.recordset[0]?.TrialId ?? null;
 }
@@ -38,7 +38,7 @@ export async function insertTrial(trial: TrialRequest): Promise<number> {
     .input('UtmCampaign', sql.NVarChar(150), trial.utmCampaign)
     .input('UtmTerm', sql.NVarChar(150), trial.utmTerm)
     .input('UtmContent', sql.NVarChar(150), trial.utmContent)
-    .query<{ TrialId: number }>(`INSERT INTO dbo.TrialRequests (Company, Industry, Employees, City, State, Website, Name, Designation, Email, Phone,
+    .query<{ TrialId: number }>(`INSERT INTO dbo.greenhr_web_trials (Company, Industry, Employees, City, State, Website, Name, Designation, Email, Phone,
       Modules, PayrollToday, PreferredDate, PreferredSlot, CallLanguage, Notes, SourcePage, LandingPage, Referrer,
       UtmSource, UtmMedium, UtmCampaign, UtmTerm, UtmContent)
       OUTPUT INSERTED.TrialId

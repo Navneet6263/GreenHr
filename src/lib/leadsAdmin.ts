@@ -73,8 +73,8 @@ export async function listLeads(filter: LeadFilter, page: number): Promise<{ row
   const listWhere = whereClause(listRequest, filter);
   listRequest.input('offset', sql.Int, (page - 1) * PAGE_SIZE).input('size', sql.Int, PAGE_SIZE);
   const [count, list] = await Promise.all([
-    countRequest.query<{ total: number }>(`SELECT COUNT(*) AS total FROM dbo.Leads ${countWhere}`),
-    listRequest.query<LeadRow>(`SELECT * FROM dbo.Leads ${listWhere} ORDER BY CreatedAt DESC, LeadId DESC OFFSET @offset ROWS FETCH NEXT @size ROWS ONLY`),
+    countRequest.query<{ total: number }>(`SELECT COUNT(*) AS total FROM dbo.greenhr_web_leads ${countWhere}`),
+    listRequest.query<LeadRow>(`SELECT * FROM dbo.greenhr_web_leads ${listWhere} ORDER BY CreatedAt DESC, LeadId DESC OFFSET @offset ROWS FETCH NEXT @size ROWS ONLY`),
   ]);
   return { rows: list.recordset, total: count.recordset[0]?.total ?? 0 };
 }
@@ -84,7 +84,7 @@ export async function exportLeads(filter: LeadFilter, limit = 20_000): Promise<L
   const pool = await getPool();
   const request = pool.request().input('limit', sql.Int, limit);
   const where = whereClause(request, filter);
-  const result = await request.query<LeadRow>(`SELECT TOP (@limit) * FROM dbo.Leads ${where} ORDER BY CreatedAt DESC, LeadId DESC`);
+  const result = await request.query<LeadRow>(`SELECT TOP (@limit) * FROM dbo.greenhr_web_leads ${where} ORDER BY CreatedAt DESC, LeadId DESC`);
   return result.recordset;
 }
 
@@ -105,15 +105,15 @@ export async function leadStats(now = Date.now()): Promise<LeadStats> {
       SUM(CASE WHEN CreatedAt >= @today THEN 1 ELSE 0 END) AS today,
       SUM(CASE WHEN CreatedAt >= @week THEN 1 ELSE 0 END) AS week,
       SUM(CASE WHEN CreatedAt >= @month THEN 1 ELSE 0 END) AS month,
-      COUNT(*) AS [all], MAX(CreatedAt) AS last FROM dbo.Leads`);
+      COUNT(*) AS [all], MAX(CreatedAt) AS last FROM dbo.greenhr_web_leads`);
   // Where leads came from in the last 30 days: the UTM source if there is one, otherwise the page the form was sent from.
   const sources = pool.request().input('month', sql.DateTime2(0), month)
     .query<{ label: string; leads: number }>(`SELECT TOP 5 label, COUNT(*) AS leads FROM (
-      SELECT COALESCE(NULLIF(UtmSource, ''), NULLIF(SourcePage, ''), '(unknown)') AS label FROM dbo.Leads WHERE CreatedAt >= @month
+      SELECT COALESCE(NULLIF(UtmSource, ''), NULLIF(SourcePage, ''), '(unknown)') AS label FROM dbo.greenhr_web_leads WHERE CreatedAt >= @month
     ) AS s GROUP BY label ORDER BY leads DESC`);
   const interests = pool.request().input('month', sql.DateTime2(0), month)
     .query<{ label: string; leads: number }>(`SELECT TOP 5 COALESCE(Interest, '(not chosen)') AS label, COUNT(*) AS leads
-      FROM dbo.Leads WHERE CreatedAt >= @month GROUP BY COALESCE(Interest, '(not chosen)') ORDER BY leads DESC`);
+      FROM dbo.greenhr_web_leads WHERE CreatedAt >= @month GROUP BY COALESCE(Interest, '(not chosen)') ORDER BY leads DESC`);
   const [t, s, i] = await Promise.all([totals, sources, interests]);
   const row = t.recordset[0];
   return {
@@ -130,8 +130,8 @@ export function describeDbError(error: unknown): string {
   const e = error as { code?: string; number?: number; message?: string };
   if (e.code === 'ELOGIN') return 'SQL Server refused the login. Check DB_USER and DB_PASSWORD.';
   if (e.code === 'ESOCKET' || e.code === 'ETIMEOUT') return 'Could not reach SQL Server. Check DB_SERVER, DB_PORT / DB_INSTANCE, the firewall, and that TCP/IP is enabled.';
-  if (e.number === 208) return 'A table this page needs (dbo.Leads or dbo.TrialRequests) does not exist yet. Run: npm run db:setup';
-  if (e.number === 229) return 'The DB login is missing SELECT permission on dbo.Leads or dbo.TrialRequests.';
+  if (e.number === 208) return 'A table this page needs (dbo.greenhr_web_leads or dbo.greenhr_web_trials) does not exist yet. Run: npm run db:setup';
+  if (e.number === 229) return 'The DB login is missing SELECT permission on dbo.greenhr_web_leads or dbo.greenhr_web_trials.';
   if (e.number === 4060) return 'The database in DB_NAME was not found, or this login cannot open it.';
   return `Database error${e.code ? ` (${e.code})` : ''}${e.number ? ` #${e.number}` : ''}.`;
 }

@@ -86,7 +86,7 @@ This is the pattern that works for Talent/ShikshaVritti: free calculators and fo
   - one-click and provisional payroll
   - monthly KPI ratings in PMS
 - **CSS-only animated demo** on every feature page and the home page. No video files and no JavaScript, so page speed and CLS are unaffected.
-- **Inquiry form → SQL Server** (`dbo.Leads`), with first-touch landing page, referrer and UTM saved. Every lead can be traced to the page or campaign that brought it.
+- **Inquiry form → SQL Server** (`dbo.greenhr_web_leads`), with first-touch landing page, referrer and UTM saved. Every lead can be traced to the page or campaign that brought it.
 - **ESI calculator** and **professional tax pages for every state and UT**, including "no PT" states. Searches like "professional tax in Delhi" have intent too.
 - **Hindi:**
   - `/hi` landing page

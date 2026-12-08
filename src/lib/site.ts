@@ -2,8 +2,10 @@
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://greenhr.in').replace(/\/$/, '');
 
-/** Start free trial: our own multi-step form, saved to SQL Server (dbo.TrialRequests). */
+/** Start free trial: our own multi-step form, saved to SQL Server (dbo.greenhr_web_trials). */
 export const TRIAL_PATH = '/start-free-trial';
+/** Length of the free trial, in days (shown on buttons and the trial page). */
+export const TRIAL_DAYS = 7;
 // Login link is switched off for now (no Login button on the site). When the real app login URL is known,
 // add it back here and in Header.tsx / Footer.tsx.
 export const DEMO_URL = '/contact';

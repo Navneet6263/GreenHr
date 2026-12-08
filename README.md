@@ -16,19 +16,19 @@ node src/lib/locations/locations.test.ts   # location data + near-duplicate cont
 
 ## Leads database (SQL Server)
 
-The website stores **inquiry leads only**, in one table, `dbo.Leads`.
+The website stores **inquiry leads only**, in one table, `dbo.greenhr_web_leads`.
 
 1. Fill `DB_SERVER`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` in `.env.local`. For a named instance (e.g. `SQLEXPRESS`), set `DB_INSTANCE` and leave `DB_PORT` empty. For a local server without a TLS certificate, set `DB_TRUST_SERVER_CERT=true`.
 2. `npm run db:check`: tests the connection, the table, its columns and the login's permissions. If the table is missing it lists the tables that are already in the database.
-3. `npm run db:setup`: creates `dbo.Leads` and its indexes. Only creates what is missing; never drops or changes existing data. (Or run `sql/001_create_leads.sql` in SSMS.)
-4. For the live site, use a login with **INSERT and SELECT on `dbo.Leads` only**. The commented lines at the end of the SQL file do this.
+3. `npm run db:setup`: creates `dbo.greenhr_web_leads` and its indexes. Only creates what is missing; never drops or changes existing data. (Or run `sql/001_create_leads.sql` in SSMS.)
+4. For the live site, use a login with **INSERT and SELECT on `dbo.greenhr_web_leads` only**. The commented lines at the end of the SQL file do this.
 5. Submit the form on `/contact`, then `npm run leads` (or the admin inbox) should show the new row.
 
 Each lead stores name, phone (+91…), email, company, employee band, the module asked about, message, the page it was sent from, the first landing page, the referrer and UTM tags. If the DB settings are missing or the server is down, the form shows the phone and email instead of losing the lead silently. The same phone within 10 minutes is saved only once.
 
 ## Free trial (`/start-free-trial`)
 
-Three-step form (company → contact → modules + setup-call date and time slot, IST, Mon–Sat, next 21 days). Saved to `dbo.TrialRequests` (`sql/002_create_trial_requests.sql`) through `/api/trial`, with the same origin check, honeypot, rate limit (3 per 10 minutes per IP) and a 10-minute duplicate check on phone or email. The visitor gets a reference number (GHR-T00042) and an "Add to calendar" file. Every "Start free trial" button links here; the old greencall.in registration link and the Login button are removed for now.
+Three-step form (company → contact → modules + setup-call date and time slot, IST, Mon–Sat, next 21 days). Saved to `dbo.greenhr_web_trials` (`sql/002_create_trial_requests.sql`) through `/api/trial`, with the same origin check, honeypot, rate limit (3 per 10 minutes per IP) and a 10-minute duplicate check on phone or email. The visitor gets a reference number (GHR-T00042) and an "Add to calendar" file. Every "Start free trial" button links here; the old greencall.in registration link and the Login button are removed for now.
 
 Files: `src/app/(site)/start-free-trial/page.tsx`, `src/components/trial/TrialForm.tsx`, `src/lib/trialOptions.ts` (choices + validation, tested in `src/lib/trial.test.ts`), `src/lib/trial.ts` (insert).
 

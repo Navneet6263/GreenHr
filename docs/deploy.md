@@ -25,7 +25,7 @@ See `.env.example` for every key. After filling the DB values:
 
 ```bash
 npm run db:check   # connection, tables, permissions
-npm run db:setup   # creates dbo.Leads + dbo.TrialRequests if missing (needs CREATE TABLE once)
+npm run db:setup   # creates dbo.greenhr_web_leads + dbo.greenhr_web_trials if missing (needs CREATE TABLE once)
 npm run db:check
 pm2 restart greenhr --update-env
 ```

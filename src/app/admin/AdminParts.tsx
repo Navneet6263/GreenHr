@@ -15,7 +15,7 @@ export function SetupCard() {
   const steps = [
     'Fill DB_SERVER, DB_NAME, DB_USER and DB_PASSWORD in .env.local (or the server’s environment).',
     'Run npm run db:check to test the connection.',
-    'Run npm run db:setup to create the dbo.Leads and dbo.TrialRequests tables (skipped if they already exist).',
+    'Run npm run db:setup to create the dbo.greenhr_web_leads and dbo.greenhr_web_trials tables (skipped if they already exist).',
     'Restart the site. New demo leads and trial requests will appear here.',
   ];
   return (

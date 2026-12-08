@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 // Admin login for the leads inbox. One username + password from env, and a signed, httpOnly session cookie.
-// No user table is needed, so the website's DB login keeps only INSERT + SELECT on dbo.Leads.
+// No user table is needed, so the website's DB login keeps only INSERT + SELECT on dbo.greenhr_web_leads.
 
 export const SESSION_COOKIE = 'ghr_admin';
 export const SESSION_HOURS = 8;

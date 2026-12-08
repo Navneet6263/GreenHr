@@ -8,7 +8,7 @@ async function main(): Promise<number> {
   try {
     const result = await pool.request().input('limit', sql.Int, limit).query<{
       LeadId: number; CreatedAt: Date; Name: string; Company: string; Phone: string; Employees: string | null; Interest: string | null; SourcePage: string | null; UtmSource: string | null;
-    }>('SELECT TOP (@limit) LeadId, CreatedAt, Name, Company, Phone, Employees, Interest, SourcePage, UtmSource FROM dbo.Leads ORDER BY CreatedAt DESC, LeadId DESC');
+    }>('SELECT TOP (@limit) LeadId, CreatedAt, Name, Company, Phone, Employees, Interest, SourcePage, UtmSource FROM dbo.greenhr_web_leads ORDER BY CreatedAt DESC, LeadId DESC');
     if (result.recordset.length === 0) { console.log('No leads yet.'); return 0; }
     console.table(result.recordset.map((row) => ({
       id: row.LeadId,

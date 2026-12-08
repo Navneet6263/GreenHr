@@ -1,12 +1,12 @@
-// npm run db:check: tests the SQL Server connection from .env.local and checks dbo.Leads and dbo.TrialRequests.
+// npm run db:check: tests the SQL Server connection from .env.local and checks dbo.greenhr_web_leads and dbo.greenhr_web_trials.
 // Prints server and database names only, never the password.
 import { dbConfigured, getPool } from '../src/lib/db.ts';
 
 // Every column the website writes, per table.
 const TABLES: Record<string, string[]> = {
-  'dbo.Leads': ['LeadId', 'Name', 'Phone', 'Email', 'Company', 'Employees', 'Interest', 'Message', 'SourcePage', 'LandingPage', 'Referrer',
+  'dbo.greenhr_web_leads': ['LeadId', 'Name', 'Phone', 'Email', 'Company', 'Employees', 'Interest', 'Message', 'SourcePage', 'LandingPage', 'Referrer',
     'UtmSource', 'UtmMedium', 'UtmCampaign', 'UtmTerm', 'UtmContent', 'Language', 'CreatedAt'],
-  'dbo.TrialRequests': ['TrialId', 'Company', 'Industry', 'Employees', 'City', 'State', 'Website', 'Name', 'Designation', 'Email', 'Phone',
+  'dbo.greenhr_web_trials': ['TrialId', 'Company', 'Industry', 'Employees', 'City', 'State', 'Website', 'Name', 'Designation', 'Email', 'Phone',
     'Modules', 'PayrollToday', 'PreferredDate', 'PreferredSlot', 'CallLanguage', 'Notes', 'SourcePage', 'LandingPage', 'Referrer',
     'UtmSource', 'UtmMedium', 'UtmCampaign', 'UtmTerm', 'UtmContent', 'CreatedAt'],
 };

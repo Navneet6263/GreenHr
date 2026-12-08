@@ -328,7 +328,7 @@ export function TrialForm({ lists }: { lists: Lists }) {
             : <span />}
           {step < STEPS.length - 1
             ? <button type="submit" className="btn-primary px-6 py-3">Continue<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden /></button>
-            : <button type="submit" disabled={status.state === 'sending'} className="btn-primary px-6 py-3 disabled:opacity-60" data-track="trial_submit">{status.state === 'sending' ? 'Sending…' : 'Request my free trial'}</button>}
+            : <button type="submit" disabled={status.state === 'sending'} className="btn-primary px-6 py-3 disabled:opacity-60" data-track="trial_submit">{status.state === 'sending' ? 'Sending…' : 'Start my 7-day trial'}</button>}
         </div>
       </div>
     </form>
@@ -355,7 +355,7 @@ function Success({ id, values }: { id: number; values: Values }) {
         <ol className="space-y-3 text-sm text-ink">
           <li className="flex gap-3"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-bold text-brand">1</span>The GreenHR team confirms your slot by call or WhatsApp on +91 {values.phone.replace(/\D/g, '').slice(-10)}.</li>
           <li className="flex gap-3"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-bold text-brand">2</span>On the call, the team helps you set up {values.company} with your own leave rules, shifts and salary structure.</li>
-          <li className="flex gap-3"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-bold text-brand">3</span>You start trying {values.modules.length === 1 ? values.modules[0] : `the ${values.modules.length} modules you picked`} with your own team.</li>
+          <li className="flex gap-3"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-bold text-brand">3</span>Your 7-day trial starts and you try {values.modules.length === 1 ? values.modules[0] : `the ${values.modules.length} modules you picked`} with your own team.</li>
         </ol>
         <div className="flex flex-wrap gap-2 border-t border-line pt-5 text-sm">
           <a href={BRAND.phoneHref} className="btn-ghost" data-track="call_click"><Phone className="mr-1.5 h-4 w-4" aria-hidden />Call {BRAND.phone}</a>

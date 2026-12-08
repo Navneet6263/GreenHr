@@ -33,8 +33,8 @@ export async function listTrials(filter: Pick<LeadFilter, 'range' | 'q'>, page: 
   const listRequest = pool.request().input('offset', sql.Int, (page - 1) * size).input('size', sql.Int, size);
   const listWhere = whereClause(listRequest, filter);
   const [count, list] = await Promise.all([
-    countRequest.query<{ total: number }>(`SELECT COUNT(*) AS total FROM dbo.TrialRequests ${countWhere}`),
-    listRequest.query<TrialRow>(`SELECT * FROM dbo.TrialRequests ${listWhere} ORDER BY CreatedAt DESC, TrialId DESC OFFSET @offset ROWS FETCH NEXT @size ROWS ONLY`),
+    countRequest.query<{ total: number }>(`SELECT COUNT(*) AS total FROM dbo.greenhr_web_trials ${countWhere}`),
+    listRequest.query<TrialRow>(`SELECT * FROM dbo.greenhr_web_trials ${listWhere} ORDER BY CreatedAt DESC, TrialId DESC OFFSET @offset ROWS FETCH NEXT @size ROWS ONLY`),
   ]);
   return { rows: list.recordset, total: count.recordset[0]?.total ?? 0 };
 }
@@ -43,7 +43,7 @@ export async function exportTrials(filter: Pick<LeadFilter, 'range' | 'q'>, limi
   const pool = await getPool();
   const request = pool.request().input('limit', sql.Int, limit);
   const where = whereClause(request, filter);
-  return (await request.query<TrialRow>(`SELECT TOP (@limit) * FROM dbo.TrialRequests ${where} ORDER BY CreatedAt DESC, TrialId DESC`)).recordset;
+  return (await request.query<TrialRow>(`SELECT TOP (@limit) * FROM dbo.greenhr_web_trials ${where} ORDER BY CreatedAt DESC, TrialId DESC`)).recordset;
 }
 
 /** Setup calls requested for today and the next 7 days (India dates), in call order. */
@@ -53,7 +53,7 @@ export async function upcomingCalls(now = Date.now()): Promise<TrialRow[]> {
   const result = await pool.request()
     .input('from', sql.Date, new Date(`${today}T00:00:00Z`))
     .input('to', sql.Date, new Date(new Date(`${today}T00:00:00Z`).getTime() + 7 * 86_400_000))
-    .query<TrialRow>(`SELECT TOP 50 * FROM dbo.TrialRequests WHERE PreferredDate BETWEEN @from AND @to ORDER BY PreferredDate, PreferredSlot, TrialId`);
+    .query<TrialRow>(`SELECT TOP 50 * FROM dbo.greenhr_web_trials WHERE PreferredDate BETWEEN @from AND @to ORDER BY PreferredDate, PreferredSlot, TrialId`);
   return result.recordset;
 }
 
@@ -67,7 +67,7 @@ export async function trialStats(now = Date.now()): Promise<{ today: number; wee
       SUM(CASE WHEN CreatedAt >= @today THEN 1 ELSE 0 END) AS today,
       SUM(CASE WHEN CreatedAt >= @week THEN 1 ELSE 0 END) AS week,
       SUM(CASE WHEN CreatedAt >= @month THEN 1 ELSE 0 END) AS month,
-      COUNT(*) AS [all] FROM dbo.TrialRequests`);
+      COUNT(*) AS [all] FROM dbo.greenhr_web_trials`);
   const row = result.recordset[0];
   return { today: row?.today ?? 0, week: row?.week ?? 0, month: row?.month ?? 0, all: row?.all ?? 0 };
 }

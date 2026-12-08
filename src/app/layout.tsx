@@ -13,7 +13,7 @@ const devanagari = Noto_Sans_Devanagari({ subsets: ['devanagari'], variable: '--
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'GreenHR: HRMS & Payroll Software for Indian Businesses', template: '%s | GreenHR' },
-  description: 'GreenHR is an AI-enabled HRMS for India: payroll with PF, ESI, TDS and PT, face and geo attendance, leave, ESS app, performance and onboarding. Start a free trial.',
+  description: 'GreenHR is an AI-enabled HRMS for India: payroll with PF, ESI, TDS and PT, face and geo attendance, leave, ESS app, performance and onboarding. Start a 7-day free trial.',
   applicationName: BRAND.name,
   keywords: ['HRMS software', 'HRMS software India', 'HR software', 'payroll software', 'attendance management software', 'HR management software', 'GreenHR'],
   openGraph: { siteName: BRAND.name, type: 'website', locale: 'en_IN' },

@@ -10,14 +10,14 @@ import { breadcrumbLd, faqLd } from '@/lib/schema';
 import { BRAND } from '@/lib/site';
 import { TRIAL_LISTS } from '@/lib/trialLists';
 
-const DESCRIPTION = 'Start a free GreenHR trial: pick the HR, attendance and payroll modules you want, choose a time, and the team sets it up with your own leave rules, shifts and salary structure.';
+const DESCRIPTION = 'Try GreenHR free for 7 days: pick the HR, attendance and payroll modules you want, choose a time, and the team sets it up with your own leave rules, shifts and salary structure.';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Start Free Trial | GreenHR HRMS & Payroll Software' },
+  title: { absolute: '7-Day Free Trial | GreenHR HRMS & Payroll Software' },
   description: DESCRIPTION,
-  keywords: ['HRMS free trial', 'payroll software free trial', 'HR software free trial India', 'attendance software trial', 'GreenHR trial'],
+  keywords: ['HRMS free trial', '7 day free trial HRMS', 'payroll software free trial', 'HR software free trial India', 'attendance software trial', 'GreenHR trial'],
   alternates: { canonical: '/start-free-trial' },
-  openGraph: og('Start your free GreenHR trial', DESCRIPTION, '/start-free-trial'),
+  openGraph: og('Try GreenHR free for 7 days', DESCRIPTION, '/start-free-trial'),
 };
 
 const TRY = [
@@ -34,6 +34,7 @@ const HOW = [
 ];
 
 const FAQS: Faq[] = [
+  { q: 'How long is the free trial?', a: 'Seven days. Choose a setup-call time in the form; the GreenHR team sets up your company with your own rules, so you can spend those 7 days on real attendance, leave and payroll work.' },
   { q: 'What happens after I send the form?', a: 'The GreenHR team confirms your chosen slot by call or WhatsApp. On that call they help set up your company in GreenHR with your own leave rules, shifts and salary structure, so the trial looks like your real HR, not a sample company.' },
   { q: 'Can I try it with my own employees?', a: 'Yes. You can start with a few employees or your whole team. Trying it with real attendance, leave and salary data is the quickest way to see if GreenHR fits.' },
   { q: 'Which modules can I try?', a: 'Pick any of them in the form: payroll, statutory compliance, face and geo-fenced attendance, leave, field tracking, performance (KPI) reviews, recruitment and onboarding, and the employee self-service app.' },
@@ -54,12 +55,26 @@ export default function StartFreeTrialPage() {
               <Link href="/" className="hover:text-brand">Home</Link> / <span className="text-ink">Start free trial</span>
             </nav>
             <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-dark shadow-sm ring-1 ring-brand/15">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />Free trial · set up with your own rules
+              <Sparkles className="h-3.5 w-3.5" aria-hidden />7-day free trial · set up with your own rules
             </p>
-            <h1 className="h1">Start your free <span className="text-brand">GreenHR</span> trial</h1>
+            <h1 className="h1">Try <span className="text-brand">GreenHR</span> free for <span className="whitespace-nowrap text-accent">7 days</span></h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
               Pick the modules you want, choose a time for a short setup call, and try attendance, leave and payroll on your own company, not a demo account.
             </p>
+
+            <dl className="mt-7 grid max-w-xl grid-cols-3 overflow-hidden rounded-2xl border border-line bg-white/80 text-center backdrop-blur">
+              {[
+                { value: '7 days', label: 'free trial' },
+                { value: '2 min', label: 'to fill the form' },
+                { value: 'EN · हिंदी', label: 'setup call' },
+              ].map((item, index) => (
+                <div key={item.label} className={`px-3 py-4 ${index ? 'border-l border-line' : ''}`}>
+                  <dt className="sr-only">{item.label}</dt>
+                  <dd className={`text-xl font-bold sm:text-2xl ${index === 0 ? 'text-accent' : 'text-ink'}`}>{item.value}</dd>
+                  <dd className="mt-0.5 text-xs text-ink-soft">{item.label}</dd>
+                </div>
+              ))}
+            </dl>
 
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {TRY.map((item) => (
@@ -94,7 +109,7 @@ export default function StartFreeTrialPage() {
         </div>
       </section>
 
-      <FaqList faqs={FAQS} title="Free trial: common questions" />
+      <FaqList faqs={FAQS} title="7-day free trial: common questions" />
     </>
   );
 }

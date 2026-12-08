@@ -72,7 +72,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'startups-smes', name: 'Startups & MSMEs', keyword: 'HRMS for small business',
     needs: ['Moving from Excel and WhatsApp to one system', 'Payroll compliance without a big HR team', 'Low setup effort', 'Room to grow as headcount rises'],
     features: ['payroll-software', 'attendance-management-software', 'employee-self-service-portal', 'core-hr-software'],
-    faqs: [{ q: 'Is there a free trial for small businesses?', a: 'Yes. You can start a trial by registering your company on GreenHR.' }],
+    faqs: [{ q: 'Is there a free trial for small businesses?', a: 'Yes. Start a 7-day free trial from the Start free trial page: pick the modules you want and a time for a short setup call.' }],
   },
 ];
 

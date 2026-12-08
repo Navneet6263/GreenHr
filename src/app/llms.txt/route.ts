@@ -35,6 +35,11 @@ ${list(HINDI_TOOLS.map((item) => ({ path: `/hi/${item.slug}`, title: item.name, 
 ${list(STATES.map((state) => ({ path: statePath(state), title: `HRMS software in ${state.name}`, text: state.industries.slice(0, 3).join(', ') })))}
 ${list(CITIES.map((city) => ({ path: cityPath(city), title: `HRMS software in ${city.name}`, text: city.industries.slice(0, 3).join(', ') })))}
 
+## Guides and formats
+- [New labour codes: what changes for employers](${SITE_URL}/new-labour-codes)
+- [Salary slip generator](${SITE_URL}/salary-slip-generator)
+- [Offer letter format](${SITE_URL}/offer-letter-format)
+
 ## Get started
 - [Book a demo](${SITE_URL}/contact)
 - [Free HRMS software: every module free for 7 days](${SITE_URL}/free-hrms-software)

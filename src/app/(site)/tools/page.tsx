@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Calculator, HeartPulse, Landmark, PiggyBank, Receipt, Sparkles, Wallet } from 'lucide-react';
+import { Calculator, FileSignature, FileText, HeartPulse, Landmark, PiggyBank, Receipt, Sparkles, Wallet } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { FactTiles, IconCards, PageHero } from '@/components/PageHero';
 import { CtaBand, FaqList } from '@/components/Sections';
@@ -30,6 +30,8 @@ const TOOL_CARDS = [
   { href: '/gratuity-calculator', icon: <Landmark className="h-5 w-5" />, title: 'Gratuity calculator', text: 'Gratuity amount and eligibility on leaving.', bullets: ['15 × years ÷ 26 formula', `Fixed-term staff after ${RULES.gratuityYearsFixedTerm} year`, `Capped at ₹${RULES.gratuityCap / 100_000} lakh`] },
   { href: '/esi-calculator', icon: <HeartPulse className="h-5 w-5" />, title: 'ESI calculator', text: 'ESIC eligibility and monthly contribution.', bullets: [`Covered up to ₹${n(RULES.esiCeiling)} gross`, '0.75% employee, 3.25% employer', `Exemption up to ₹${RULES.esiExemptDailyWage}/day`] },
   { href: '/professional-tax', icon: <Receipt className="h-5 w-5" />, title: 'Professional tax by state', text: 'Slabs and a PT calculator for every state and UT.', bullets: [`${levying} states and UTs that levy PT`, 'Special months like February ₹300', 'States with no PT listed too'] },
+  { href: '/salary-slip-generator', icon: <FileText className="h-5 w-5" />, title: 'Salary slip generator', tag: 'New', text: 'Fill in a month’s pay and print a clean payslip.', bullets: ['Loss of pay worked out', 'Net pay in words', 'Print or save as PDF'] },
+  { href: '/offer-letter-format', icon: <FileSignature className="h-5 w-5" />, title: 'Offer letter format', tag: 'New', text: 'An offer letter that fills itself in as you type.', bullets: ['CTC in figures and words', 'Probation and notice terms', 'Print on your letterhead'] },
 ];
 
 const RULE_ROWS = [

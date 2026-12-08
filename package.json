@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node src/lib/calc.test.ts && node src/lib/pt.test.ts && node src/lib/trial.test.ts",
+    "test": "node src/lib/calc.test.ts && node src/lib/pt.test.ts && node src/lib/trial.test.ts && node src/lib/numberWords.test.ts",
     "db:check": "node --env-file-if-exists=.env.local scripts/db-check.ts",
     "db:setup": "node --env-file-if-exists=.env.local scripts/db-setup.ts",
     "leads": "node --env-file-if-exists=.env.local scripts/leads.ts",

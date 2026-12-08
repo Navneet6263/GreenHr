@@ -39,6 +39,9 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/hi/gratuity-calculator` | ग्रेच्युटी कैलकुलेटर | ग्रेच्युटी कैलकुलेटर: ग्रेच्युटी कैसे निकालें (फॉर्मूला और पात्रता) |
 | `/esi-calculator` | ESI calculator | ESI Calculator: Employee & Employer ESIC Contribution |
 | `/hi/esi-calculator` | ESI कैलकुलेटर | ESI कैलकुलेटर: ESIC योगदान कैसे कैलकुलेट करें |
+| `/salary-slip-generator` | salary slip generator | Salary Slip Generator: Free Payslip Format & PDF \| GreenHR |
+| `/offer-letter-format` | offer letter format | Offer Letter Format: Free Template You Can Fill & Print \| GreenHR |
+| `/new-labour-codes` | new labour codes | New Labour Codes: What Changes for Employers and HR \| GreenHR |
 | `/professional-tax` | professional tax slab | Professional Tax Slab Rates by State (FY 2026-27) \| GreenHR |
 | `/professional-tax/andhra-pradesh` | professional tax in Andhra Pradesh | Professional Tax in Andhra Pradesh: Slab Rates FY 2026-27 |
 | `/professional-tax/assam` | professional tax in Assam | Professional Tax in Assam: Slab Rates FY 2026-27 |
@@ -73,6 +76,7 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/professional-tax/chandigarh` | professional tax in Chandigarh | Professional Tax in Chandigarh: Applicable or Not? |
 | `/professional-tax/dadra-and-nagar-haveli-and-daman-and-diu` | professional tax in Dadra and Nagar Haveli and Daman and Diu | Professional Tax in Dadra and Nagar Haveli and Daman and Diu: Applicable or Not? |
 | `/professional-tax/delhi` | professional tax in Delhi | Professional Tax in Delhi: Applicable or Not? |
+| `/professional-tax/jammu-and-kashmir` | professional tax in Jammu and Kashmir | Professional Tax in Jammu and Kashmir: Applicable or Not? |
 | `/professional-tax/ladakh` | professional tax in Ladakh | Professional Tax in Ladakh: Applicable or Not? |
 | `/professional-tax/lakshadweep` | professional tax in Lakshadweep | Professional Tax in Lakshadweep: Applicable or Not? |
 | `/hrms-software` | HRMS software by state | HRMS Software by State & City in India \| GreenHR |

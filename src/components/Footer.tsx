@@ -59,7 +59,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} {BRAND.company} All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li><Link href="/free-hrms-software" className="hover:text-white">Free HRMS software</Link></li>
-            <li><a href={TRIAL_URL} className="hover:text-white" data-track="trial_click">Start free trial</a></li>
+            <li><a href={TRIAL_URL} target="_blank" rel="noopener" className="hover:text-white" data-track="trial_click">Start free trial</a></li>
             {LOGINS.map((item) => <li key={item.key}><a href={item.href} rel="nofollow" className="hover:text-white" data-track={`login_${item.key}_click`}>{item.label} ({item.tag})</a></li>)}
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
             <li><Link href="/hi" hrefLang="hi-IN" lang="hi" className="hover:text-white">हिंदी</Link></li>

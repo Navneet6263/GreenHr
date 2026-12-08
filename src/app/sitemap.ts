@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/site';
 import { TOOLS } from '@/lib/tools';
 
 // Bump this date whenever page content changes, so Google re-crawls (don't fake it with "now").
-const UPDATED = new Date('2026-12-08');
+const UPDATED = new Date('2026-12-09');
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/tools', 0.8),
     ...TOOLS.flatMap((item) => pair(`/${item.slug}`, `/hi/${item.slug}`, 0.9)),
     page('/professional-tax', 0.8),
-    ...PT_STATES.filter((state) => state.confidence !== 'low').map((state) => page(`/professional-tax/${state.slug}`, state.levies ? 0.7 : 0.5)),
+    ...PT_STATES.map((state) => page(`/professional-tax/${state.slug}`, state.levies ? 0.7 : 0.5)),
     page('/hrms-software', 0.8),
     ...STATES.map((state) => page(statePath(state), 0.7)),
     ...CITIES.map((city) => page(cityPath(city), 0.7)),

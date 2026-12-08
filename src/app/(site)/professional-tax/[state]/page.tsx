@@ -23,6 +23,11 @@ const find = (slug: string) => PT_STATES.find((state) => state.slug === slug);
 const basisText = { monthly: 'per month', 'half-yearly': 'per half-year', annual: 'per year', none: '' } as const;
 
 function copy(state: PtState) {
+  if (!state.levies && state.confidence === 'low') return {
+    title: `Professional Tax in ${state.name}: Applicable or Not?`,
+    description: `Is professional tax deducted from salary in ${state.name} (${state.hindi})? What the state law says, what employers do in practice, and what to confirm.`,
+    h1: `Is there professional tax in ${state.name}?`,
+  };
   if (!state.levies) return {
     title: `Professional Tax in ${state.name}: Applicable or Not?`,
     description: `${state.name} (${state.hindi}) does not levy professional tax on salaried employees. See what employers in ${state.name} deduct instead and check PT rules for other states.`,
@@ -56,8 +61,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = `/professional-tax/${state.slug}`;
   return {
     title: { absolute: c.title }, description: c.description, alternates: { canonical: path }, openGraph: og(c.title, c.description, path),
-    // Not sure enough to rank with: keep the page for users, out of Google.
-    ...(state.confidence === 'low' ? { robots: { index: false, follow: true } } : {}),
     keywords: [`professional tax in ${state.name}`, `professional tax ${state.name}`, `${state.name} professional tax slab`, `PT in ${state.name}`, `${state.name} PT rates ${RULES.financialYear}`, `${state.hindi} प्रोफेशनल टैक्स`],
   };
 }

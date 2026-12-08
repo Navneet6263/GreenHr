@@ -95,7 +95,7 @@ export default function FreeHrmsPage() {
               face and geo attendance, leave, KPIs and the employee app, set up on your own company.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={TRIAL_URL} className="btn-primary bg-accent px-6 py-3.5 text-base shadow-lg shadow-accent/30 hover:bg-accent/90" data-track="trial_click">
+              <a href={TRIAL_URL} target="_blank" rel="noopener" className="btn-primary bg-accent px-6 py-3.5 text-base shadow-lg shadow-accent/30 hover:bg-accent/90" data-track="trial_click">
                 Start {TRIAL_DAYS}-day free trial<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
               </a>
               <Link href="/contact" className="btn-outline-light px-6 py-3.5 text-base" data-track="demo_click"><CalendarCheck className="mr-2 h-4 w-4" aria-hidden />Book a demo</Link>
@@ -208,7 +208,7 @@ export default function FreeHrmsPage() {
                 <li key={point} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-brand-soft p-0.5 text-brand" aria-hidden /><span className="text-ink">{point}</span></li>
               ))}
             </ul>
-            <a href={TRIAL_URL} className="mt-8 inline-flex items-center gap-1 font-semibold text-brand hover:gap-2" data-track="trial_click">Try it free for {TRIAL_DAYS} days <ArrowRight className="h-4 w-4 transition-all" aria-hidden /></a>
+            <a href={TRIAL_URL} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-1 font-semibold text-brand hover:gap-2" data-track="trial_click">Try it free for {TRIAL_DAYS} days <ArrowRight className="h-4 w-4 transition-all" aria-hidden /></a>
           </div>
         </div>
       </section>
@@ -237,7 +237,7 @@ export default function FreeHrmsPage() {
             ))}
           </ol>
           <div className="mt-10 flex flex-col items-center gap-4">
-            <a href={TRIAL_URL} className="btn-primary bg-accent px-8 py-4 text-base shadow-lg shadow-accent/30 hover:bg-accent/90" data-track="trial_click">
+            <a href={TRIAL_URL} target="_blank" rel="noopener" className="btn-primary bg-accent px-8 py-4 text-base shadow-lg shadow-accent/30 hover:bg-accent/90" data-track="trial_click">
               Register &amp; start {TRIAL_DAYS}-day free trial<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
             </a>
             <p className="text-sm text-ink-soft">

@@ -4,8 +4,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The SQL Server driver must run as plain Node, not bundled.
   serverExternalPackages: ['mssql', 'tedious'],
-  // WebP only: AVIF encoding on first request was slow enough to stall pages (photos are already WebP).
-  images: { formats: ['image/webp'] },
+  // Images are resized ahead of time (npm run images) and picked by our own loader: Next's on-demand optimizer
+  // stalled on some sizes (first request for a 640px city photo never finished).
+  images: { loader: 'custom', loaderFile: './src/lib/imageLoader.ts' },
   // Old greencall.in HRMS URLs should 301 here once this site is live (set that up on the old server).
   // Old or mistyped URLs people (or Google) may still have. Permanent redirect, so search engines drop the old URL.
   async redirects() {

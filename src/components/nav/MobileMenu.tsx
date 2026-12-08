@@ -63,7 +63,7 @@ export function MobileMenu({ sections, links, trial }: Props) {
           </nav>
           <div className="fixed inset-x-0 bottom-0 grid grid-cols-2 gap-3 border-t border-line bg-white p-4">
             <Link href="/contact" onClick={close} className="btn-outline py-3" data-track="demo_click">Book demo</Link>
-            <a href={trial.href} className="btn-primary py-3" data-track="trial_click">Free trial · {trial.days} days</a>
+            <a href={trial.href} target="_blank" rel="noopener" className="btn-primary py-3" data-track="trial_click">Free trial · {trial.days} days</a>
           </div>
         </div>
       )}

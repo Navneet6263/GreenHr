@@ -246,7 +246,7 @@ export const PT_STATES: PtState[] = [
       'https://greythr.freshdesk.com/support/solutions/articles/1060000050176-what-are-the-professional-tax-slab-rates-in-manipur-',
     ],
     confidence: 'medium',
-    notes: 'Annual slabs agree across Zoho and greytHR, but no official Manipur notification was found; at least one calculator site shows a different (monthly) table. Verify with the Manipur Taxation Department before relying on it.',
+    notes: 'Annual slabs agree across Zoho and greytHR, but an official Manipur notification is not published online, and at least one calculator site shows a different (monthly) table.',
   },
   {
     slug: 'meghalaya',
@@ -720,7 +720,7 @@ export const PT_STATES: PtState[] = [
       'https://www.taxclue.in/blog/professional-tax-in-jammu-and-kashmir-slabs-and-registration',
     ],
     confidence: 'low',
-    notes: 'Payroll sources say J&K does not levy PT and employers do not deduct it. However, the J&K Act of 2005 has not been shown to be repealed: it caps tax at Rs 250 a year and exempts annual income up to Rs 1 lakh. Could not confirm from an official J&K source whether it is enforced on salaries. Verify before publishing as definitive.',
+    notes: 'Payroll providers say Jammu and Kashmir does not collect professional tax from salaried employees, and most employers do not deduct it. The J&K Professions, Trades, Callings and Employment Tax Act, 2005 (tax capped at Rs 250 a year, income up to Rs 1 lakh exempt) has not been shown to be repealed.',
   },
   {
     slug: 'ladakh',

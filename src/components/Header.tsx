@@ -20,7 +20,7 @@ export function Header() {
           <Link href="/contact" className="btn-outline hidden whitespace-nowrap sm:inline-flex" data-track="demo_click">
             <CalendarCheck className="mr-1.5 h-4 w-4" aria-hidden />Book demo
           </Link>
-          <a href={TRIAL_URL} className="btn-primary px-3 whitespace-nowrap shadow-md shadow-brand/20 sm:px-4" data-track="trial_click">
+          <a href={TRIAL_URL} target="_blank" rel="noopener" className="btn-primary px-3 whitespace-nowrap shadow-md shadow-brand/20 sm:px-4" data-track="trial_click">
             <span className="sm:hidden">Free trial</span>
             <span className="hidden sm:inline">Start free trial</span>
             <span className="ml-2 hidden rounded-md bg-white/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wide uppercase sm:inline">{TRIAL_DAYS} days</span>

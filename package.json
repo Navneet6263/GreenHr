@@ -12,7 +12,8 @@
     "db:check": "node --env-file-if-exists=.env.local scripts/db-check.ts",
     "db:setup": "node --env-file-if-exists=.env.local scripts/db-setup.ts",
     "leads": "node --env-file-if-exists=.env.local scripts/leads.ts",
-    "seo:check": "node scripts/seo-check.ts"
+    "seo:check": "node scripts/seo-check.ts",
+    "images": "node scripts/image-sizes.ts"
   },
   "dependencies": {
     "lucide-react": "^1.85.0",

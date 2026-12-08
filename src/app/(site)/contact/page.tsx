@@ -38,7 +38,7 @@ export default function ContactPage() {
         title="Book a free HRMS demo on your own HR setup"
         subtitle="Share a few details and the GreenHR team will call you to plan a demo around your shifts, leave rules and salary structures."
         points={['Payroll with PF, ESIC, PT, TDS', 'Face & geo-fenced attendance', 'Labour-code ready']}
-        actions={<p className="text-sm text-ink-soft">Prefer to try it yourself? <a href={TRIAL_URL} className="font-semibold text-brand" data-track="trial_click">Start a 7-day free trial →</a></p>}
+        actions={<p className="text-sm text-ink-soft">Prefer to try it yourself? <a href={TRIAL_URL} target="_blank" rel="noopener" className="font-semibold text-brand" data-track="trial_click">Start a 7-day free trial →</a></p>}
         aside={<LeadForm interests={LEAD_INTERESTS} />} />
 
       <section className="py-20">

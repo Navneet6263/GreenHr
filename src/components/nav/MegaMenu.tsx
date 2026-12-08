@@ -61,7 +61,7 @@ function Panel({ section }: { section: MenuSection }) {
         </div>
         <div className="flex items-center justify-between gap-4 border-t border-line bg-canvas px-6 py-3.5 text-sm">
           <Link href={section.href} className="inline-flex items-center gap-1.5 font-semibold text-brand hover:gap-2.5">{section.all}<ArrowRight className="h-4 w-4 transition-all" aria-hidden /></Link>
-          <a href={TRIAL_URL} className="inline-flex items-center gap-2 text-ink-soft hover:text-brand" data-track="trial_click">
+          <a href={TRIAL_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-ink-soft hover:text-brand" data-track="trial_click">
             <Gift className="h-4 w-4 text-accent" aria-hidden />Try every module free for {TRIAL_DAYS} days
           </a>
         </div>

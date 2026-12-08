@@ -6,7 +6,7 @@ export function LaunchBar() {
   return (
     <div className="bg-navy-deep text-white">
       <div className="wrap flex h-9 items-center justify-between gap-4 text-xs">
-        <a href={TRIAL_URL} className="group flex min-w-0 items-center gap-2" data-track="launchbar_click">
+        <a href={TRIAL_URL} target="_blank" rel="noopener" className="group flex min-w-0 items-center gap-2" data-track="launchbar_click">
           <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase">New</span>
           <span className="truncate text-white/85 group-hover:text-white">
             <span className="hidden sm:inline">GreenHR is here: HRMS &amp; payroll built for India’s new labour codes. </span>

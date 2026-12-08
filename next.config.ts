@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
     return [
       { source: '/pricing', destination: '/contact', permanent: true },
       { source: '/pricing/:path*', destination: '/contact', permanent: true },
+      // Free trial = company registration for now (it emails the login ID and password). Temporary, so the
+      // /start-free-trial page can come back when the registration API is ready. Keep in sync with TRIAL_URL in src/lib/site.ts.
+      { source: '/start-free-trial', destination: 'https://greencall.in/company_registration.aspx', permanent: false },
     ];
   },
   async headers() {

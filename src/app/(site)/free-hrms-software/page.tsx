@@ -1,20 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  ArrowRight, BadgeCheck, Calculator, CalendarCheck, Check, CircleHelp, Gift, Languages, ShieldCheck, Smartphone, Sparkles, X,
+  ArrowRight, BadgeCheck, Building2, Calculator, CalendarCheck, Check, CircleHelp, Gift, LogIn, MailCheck, Smartphone, Sparkles, X,
 } from 'lucide-react';
 import { Demo } from '@/components/demos/Demo';
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { JsonLd } from '@/components/JsonLd';
 import { FaqList } from '@/components/Sections';
-import { TrialForm } from '@/components/trial/TrialForm';
 import type { Faq } from '@/lib/featureTypes';
 import { FEATURES } from '@/lib/features';
 import { og } from '@/lib/meta';
 import { breadcrumbLd, faqLd, softwareLd } from '@/lib/schema';
-import { BRAND, TRIAL_DAYS } from '@/lib/site';
+import { BRAND, LOGINS, TRIAL_DAYS, TRIAL_URL } from '@/lib/site';
 import { TOOLS } from '@/lib/tools';
-import { TRIAL_LISTS } from '@/lib/trialLists';
 
 // SEO landing page for "free HRMS software" searches. Honest framing: every module free for 7 days,
 // HR calculators free forever. Never call the product "free forever".
@@ -48,17 +46,17 @@ const COMPARE = [
   { label: 'Custom leave types + auto-credit', basic: 'Limited', greenhr: true },
   { label: 'Form A–D registers, labour codes', basic: false, greenhr: true },
   { label: 'Employee app (Android, iOS, Web)', basic: 'Limited', greenhr: true },
-  { label: 'Setup on your own rules, in English or Hindi', basic: false, greenhr: true },
+  { label: 'Every module during the trial', basic: false, greenhr: true },
 ];
 
 const FAQS: Faq[] = [
   { q: 'Is GreenHR free HRMS software?', a: `GreenHR is free to try for ${TRIAL_DAYS} days with every module: payroll, attendance, leave, performance, onboarding and the employee app. After the trial you pick a paid plan to keep using it. The HR calculators on this site (salary, PF, ESI, gratuity, professional tax) are free for everyone, always.` },
   { q: `What happens after the ${TRIAL_DAYS}-day free trial?`, a: 'The GreenHR team talks you through the plans that fit your headcount and modules. You decide only after you have seen it run your own attendance, leave and payroll.' },
-  { q: 'Is there a free HRMS for small businesses in India?', a: `Small teams can try GreenHR free for ${TRIAL_DAYS} days. Choose "1-50" employees in the form and pick only the modules you need, such as attendance, leave and payroll.` },
+  { q: 'Is there a free HRMS for small businesses in India?', a: `Small teams can try GreenHR free for ${TRIAL_DAYS} days. Register your company, and start with the modules you need first, such as attendance, leave and payroll.` },
   { q: 'Is there free payroll software with PF and ESIC?', a: 'Payroll with PF, ESIC, professional tax and TDS is part of the GreenHR free trial. To check one salary quickly, use the free salary, PF and ESI calculators.' },
   { q: 'Can I try face attendance and geo-fencing for free?', a: 'Yes. Face-verified attendance and geo-fenced punch-in are included in the trial, so your team can use them on their own phones.' },
   { q: 'Do I have to install anything?', a: `No. GreenHR runs in the browser, and employees use the app (${BRAND.apps}).` },
-  { q: 'Can the setup be done in Hindi?', a: 'Yes. Choose Hindi as the call language in the trial form.' },
+  { q: 'How do I start the free trial?', a: 'Register your company on GreenHR. Your login ID and password come to your email, and you can start using every module right away.' },
 ];
 
 function Mark({ value }: { value: boolean | string }) {
@@ -97,14 +95,14 @@ export default function FreeHrmsPage() {
               face and geo attendance, leave, KPIs and the employee app, set up on your own company.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#start" className="btn-primary bg-accent px-6 py-3.5 text-base shadow-lg shadow-accent/30 hover:bg-accent/90" data-track="trial_click">
+              <a href={TRIAL_URL} className="btn-primary bg-accent px-6 py-3.5 text-base shadow-lg shadow-accent/30 hover:bg-accent/90" data-track="trial_click">
                 Start {TRIAL_DAYS}-day free trial<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
               </a>
               <Link href="/contact" className="btn-outline-light px-6 py-3.5 text-base" data-track="demo_click"><CalendarCheck className="mr-2 h-4 w-4" aria-hidden />Book a demo</Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
               <li className="flex items-center gap-1.5"><Check className="h-4 w-4 text-teal-300" aria-hidden />All {FEATURES.length} modules</li>
-              <li className="flex items-center gap-1.5"><Languages className="h-4 w-4 text-teal-300" aria-hidden />Setup in English or हिंदी</li>
+              <li className="flex items-center gap-1.5"><MailCheck className="h-4 w-4 text-teal-300" aria-hidden />Login ID by email</li>
               <li className="flex items-center gap-1.5"><Smartphone className="h-4 w-4 text-teal-300" aria-hidden />{BRAND.apps}</li>
             </ul>
           </div>
@@ -210,26 +208,44 @@ export default function FreeHrmsPage() {
                 <li key={point} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-brand-soft p-0.5 text-brand" aria-hidden /><span className="text-ink">{point}</span></li>
               ))}
             </ul>
-            <a href="#start" className="mt-8 inline-flex items-center gap-1 font-semibold text-brand hover:gap-2" data-track="trial_click">Try it free for {TRIAL_DAYS} days <ArrowRight className="h-4 w-4 transition-all" aria-hidden /></a>
+            <a href={TRIAL_URL} className="mt-8 inline-flex items-center gap-1 font-semibold text-brand hover:gap-2" data-track="trial_click">Try it free for {TRIAL_DAYS} days <ArrowRight className="h-4 w-4 transition-all" aria-hidden /></a>
           </div>
         </div>
       </section>
 
-      {/* Form */}
+      {/* Start: company registration (sends login ID + password by email) */}
       <section id="start" className="relative isolate scroll-mt-20 overflow-hidden bg-linear-to-b from-brand-soft via-white to-white py-20">
         <div aria-hidden className="absolute top-10 left-1/2 -z-10 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-brand/10 blur-3xl" />
-        <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
-          <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+        <div className="wrap">
+          <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">Start in 2 minutes</p>
             <h2 className="h2 mt-2">Get your {TRIAL_DAYS}-day free GreenHR trial</h2>
-            <p className="mt-4 text-ink-soft">Tell us about your company, pick the modules and a time for a short setup call. The team sets it up with your own leave rules, shifts and salary structure.</p>
-            <ul className="mt-6 space-y-3 text-sm text-ink">
-              <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-brand" aria-hidden />Your details are used only for your trial</li>
-              <li className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-brand" aria-hidden />Empanelled with {BRAND.empanelment.join(' & ')}</li>
-            </ul>
-            <p className="mt-6 text-sm text-ink-soft">Questions? Call <a href={BRAND.phoneHref} className="font-semibold text-brand" data-track="call_click">{BRAND.phone}</a> or email <a href={`mailto:${BRAND.email}`} className="font-semibold text-brand">{BRAND.email}</a>.</p>
+            <p className="mt-4 text-ink-soft">Register your company once. Your login ID and password arrive by email, and the {TRIAL_DAYS} days start with every module switched on.</p>
           </div>
-          <div className="min-w-0"><TrialForm lists={TRIAL_LISTS} /></div>
+          <ol className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
+            {[
+              { icon: <Building2 className="h-5 w-5" aria-hidden />, title: 'Register your company', text: 'Company name, contact person and a few basic details.' },
+              { icon: <MailCheck className="h-5 w-5" aria-hidden />, title: 'Get your login by email', text: 'Your login ID and password are sent to the email you register with.' },
+              { icon: <LogIn className="h-5 w-5" aria-hidden />, title: 'Log in and start', text: `Sign in to the HR panel, add employees and try every module for ${TRIAL_DAYS} days.` },
+            ].map((step, index) => (
+              <li key={step.title} className="relative rounded-2xl border border-line bg-white p-6 shadow-sm">
+                <span aria-hidden className="absolute top-5 right-6 text-4xl font-bold text-brand/10">0{index + 1}</span>
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand text-white">{step.icon}</span>
+                <h3 className="mt-5 font-semibold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10 flex flex-col items-center gap-4">
+            <a href={TRIAL_URL} className="btn-primary bg-accent px-8 py-4 text-base shadow-lg shadow-accent/30 hover:bg-accent/90" data-track="trial_click">
+              Register &amp; start {TRIAL_DAYS}-day free trial<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+            </a>
+            <p className="text-sm text-ink-soft">
+              Already registered? <a href={LOGINS[1].href} rel="nofollow" className="font-semibold text-brand" data-track="login_hr_click">Company login</a>
+              {' · '}Questions? Call <a href={BRAND.phoneHref} className="font-semibold text-brand" data-track="call_click">{BRAND.phone}</a>
+            </p>
+            <p className="flex items-center gap-2 text-xs text-ink-soft"><BadgeCheck className="h-4 w-4 text-brand" aria-hidden />Empanelled with {BRAND.empanelment.join(' & ')}</p>
+          </div>
         </div>
       </section>
 

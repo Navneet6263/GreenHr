@@ -3,8 +3,9 @@ import { BadgeCheck, Mail, MapPin, Phone } from 'lucide-react';
 import { FEATURES } from '@/lib/features';
 import { INDUSTRIES } from '@/lib/industries';
 import { cityBySlug, cityPath } from '@/lib/locations';
-import { BRAND, TRIAL_PATH } from '@/lib/site';
+import { BRAND, LOGINS, TRIAL_URL } from '@/lib/site';
 import { TOOLS } from '@/lib/tools';
+import { AppBadges } from './AppBadges';
 import { Logo } from './Logo';
 
 // Every feature, industry, top city and tool is linked here, so each page gets internal links from the whole site.
@@ -37,6 +38,8 @@ export function Footer() {
             <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/70">
               <BadgeCheck className="h-4 w-4 text-teal-300" aria-hidden />Empanelled with {BRAND.empanelment.join(' & ')}
             </p>
+            <p className="mt-8 text-xs font-semibold tracking-widest text-white uppercase">Get the GreenHR app</p>
+            <AppBadges className="mt-3" />
           </div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-8">
@@ -56,7 +59,8 @@ export function Footer() {
           <p>© {new Date().getFullYear()} {BRAND.company} All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li><Link href="/free-hrms-software" className="hover:text-white">Free HRMS software</Link></li>
-            <li><Link href={TRIAL_PATH} className="hover:text-white" data-track="trial_click">Start free trial</Link></li>
+            <li><a href={TRIAL_URL} className="hover:text-white" data-track="trial_click">Start free trial</a></li>
+            {LOGINS.map((item) => <li key={item.key}><a href={item.href} rel="nofollow" className="hover:text-white" data-track={`login_${item.key}_click`}>{item.label} ({item.tag})</a></li>)}
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
             <li><Link href="/hi" hrefLang="hi-IN" lang="hi" className="hover:text-white">हिंदी</Link></li>
           </ul>

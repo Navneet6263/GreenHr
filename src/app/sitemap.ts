@@ -33,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...STATES.map((state) => page(statePath(state), 0.7)),
     ...CITIES.map((city) => page(cityPath(city), 0.7)),
     page('/free-hrms-software', 0.9),
-    page('/start-free-trial', 0.8),
     page('/contact', 0.6),
   ];
 }

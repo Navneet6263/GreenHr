@@ -38,7 +38,7 @@ ${list(CITIES.map((city) => ({ path: cityPath(city), title: `HRMS software in ${
 ## Get started
 - [Book a demo](${SITE_URL}/contact)
 - [Free HRMS software: every module free for 7 days](${SITE_URL}/free-hrms-software)
-- [Start a 7-day free trial](${SITE_URL}/start-free-trial)
+- [Start a 7-day free trial (company registration)](https://greencall.in/company_registration.aspx)
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

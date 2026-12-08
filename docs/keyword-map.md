@@ -126,5 +126,4 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/hrms-software/bihar/patna` | HRMS software in Patna | HRMS Software in Patna: HR & Payroll \| GreenHR |
 | `/hrms-software/jharkhand/jamshedpur` | HRMS software in Jamshedpur | HRMS Software in Jamshedpur: HR & Payroll \| GreenHR |
 | `/free-hrms-software` | free HRMS software | Free HRMS Software in India: 7-Day Free Trial \| GreenHR |
-| `/start-free-trial` | HRMS free trial | HRMS Free Trial: Try GreenHR Free for 7 Days |
 | `/contact` | HRMS demo | Book a Free HRMS Demo \| Contact GreenHR |

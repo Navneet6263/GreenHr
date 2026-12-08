@@ -72,7 +72,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'startups-smes', name: 'Small Businesses & MSMEs', keyword: 'HRMS for small business',
     needs: ['Moving from Excel and WhatsApp to one system', 'Payroll compliance without a big HR team', 'Low setup effort', 'Room to grow as headcount rises'],
     features: ['payroll-software', 'attendance-management-software', 'employee-self-service-portal', 'core-hr-software'],
-    faqs: [{ q: 'Is there a free trial for small businesses?', a: 'Yes. Start a 7-day free trial from the Start free trial page: pick the modules you want and a time for a short setup call.' }],
+    faqs: [{ q: 'Is there a free trial for small businesses?', a: 'Yes. Register your company for a 7-day free trial; the login ID and password come to your email.' }],
   },
 ];
 

@@ -2,12 +2,26 @@
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://greenhr.in').replace(/\/$/, '');
 
-/** Start free trial: our own multi-step form, saved to SQL Server (dbo.greenhr_web_trials). */
-export const TRIAL_PATH = '/start-free-trial';
-/** Length of the free trial, in days (shown on buttons and the trial page). */
+/**
+ * Start free trial = GreenHR's company registration. It emails the login ID and password, so for now every
+ * "Start free trial" button goes there. Our own trial form (/start-free-trial, dbo.greenhr_web_trials) is kept
+ * in the code but switched off until the registration API is ready: then point TRIAL_URL back to '/start-free-trial'
+ * and remove the redirect in next.config.ts.
+ */
+export const TRIAL_URL = 'https://greencall.in/company_registration.aspx';
+/** Length of the free trial, in days (shown on buttons). */
 export const TRIAL_DAYS = 7;
-// Login link is switched off for now (no Login button on the site). When the real app login URL is known,
-// add it back here and in Header.tsx / Footer.tsx.
+
+/** App logins (from the GreenHR team, Dec 2026). */
+export const LOGINS = [
+  { key: 'ess', label: 'Employee login', tag: 'ESS', text: 'Payslips, leave and attendance', href: 'https://greencall.co.in/MyEss/' },
+  { key: 'hr', label: 'Company login', tag: 'HR', text: 'HR, payroll and admin', href: 'https://greencall.co.in/HRIS/' },
+] as const;
+
+export const APP_LINKS = {
+  android: 'https://play.google.com/store/apps/details?id=com.gc.tech&hl=en_IN',
+  ios: 'https://apps.apple.com/in/app/greenhr/id6760700218',
+};
 export const DEMO_URL = '/contact';
 
 export const BRAND = {

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Phone, Plus } from 'lucide-react';
 import type { Faq } from '@/lib/features';
-import { BRAND, TRIAL_DAYS, TRIAL_PATH } from '@/lib/site';
+import { BRAND, TRIAL_DAYS, TRIAL_URL } from '@/lib/site';
 
 /** Primary = book a demo (jumps to the on-page form when there is one), secondary = start a trial. */
 export function CtaButtons({ dark = false, demoHref = '/contact', lang = 'en' }: { dark?: boolean; demoHref?: string; lang?: 'en' | 'hi' }) {
@@ -9,7 +9,7 @@ export function CtaButtons({ dark = false, demoHref = '/contact', lang = 'en' }:
   return (
     <div className="flex flex-wrap gap-3">
       <Link href={demoHref} className="btn-primary px-5 py-3" data-track="demo_click">{hi ? 'फ्री डेमो बुक करें' : 'Book a free demo'}</Link>
-      <Link href={TRIAL_PATH} className={`${dark ? 'btn-outline-light' : 'btn-outline'} px-5 py-3`} data-track="trial_click">{hi ? `${TRIAL_DAYS} दिन का फ्री ट्रायल` : `Start ${TRIAL_DAYS}-day free trial`}</Link>
+      <a href={TRIAL_URL} className={`${dark ? 'btn-outline-light' : 'btn-outline'} px-5 py-3`} data-track="trial_click">{hi ? `${TRIAL_DAYS} दिन का फ्री ट्रायल` : `Start ${TRIAL_DAYS}-day free trial`}</a>
     </div>
   );
 }

@@ -23,6 +23,8 @@ body { background: #ffffff; color: var(--color-ink); }
   .h1 { @apply text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl; }
   .h2 { @apply text-2xl font-bold tracking-tight text-ink sm:text-3xl; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-widest text-brand; }
+  /* Below-the-fold blocks: the browser skips their layout and paint until they scroll near, so pages open faster on phones. */
+  .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
   .card { @apply rounded-xl border border-line bg-white p-5 transition-colors; }
   .btn-primary { @apply inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark; }
   .btn-outline { @apply inline-flex items-center justify-center rounded-lg border border-brand px-4 py-2.5 text-sm font-semibold text-brand hover:bg-brand-soft; }

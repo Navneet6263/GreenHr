@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  CalendarDays, ChevronLeft, ChevronRight, Database, Download, Inbox, LogOut, Mail, MessageCircle, Phone, Search, TrendingUp,
+  CalendarDays, ChevronLeft, ChevronRight, Database, Download, Inbox, Mail, MessageCircle, Phone, Search, TrendingUp,
 } from 'lucide-react';
-import { Logo } from '@/components/Logo';
 import { requireAdmin } from '@/lib/adminAuth';
 import { dbConfigured } from '@/lib/db';
 import { LEAD_INTERESTS } from '@/lib/features';
 import {
   type LeadFilter, type LeadRow, type LeadStats, PAGE_SIZE, RANGES, describeDbError, formatIst, leadStats, listLeads, parseFilter,
 } from '@/lib/leadsAdmin';
-import { logout } from '../actions';
+import { AdminHeader } from '../AdminHeader';
+import { Empty, ErrorCard, SetupCard } from '../AdminParts';
 
 export const metadata: Metadata = { title: 'Leads' };
 export const dynamic = 'force-dynamic';
@@ -47,20 +47,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-line bg-white/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <Logo height={24} />
-            <span className="hidden rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand sm:inline">Leads inbox</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <span className="hidden text-ink-soft sm:inline">{admin.username}</span>
-            <form action={logout}>
-              <button type="submit" className="btn-ghost"><LogOut className="mr-1.5 h-4 w-4" aria-hidden />Sign out</button>
-            </form>
-          </div>
-        </div>
-      </header>
+      <AdminHeader active="leads" username={admin.username} />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {!dbConfigured() ? <SetupCard /> : error ? <ErrorCard message={error} /> : data && (
@@ -258,39 +245,3 @@ function Pager({ filter, total }: { filter: LeadFilter & { page: number }; total
   );
 }
 
-function Empty({ filtered }: { filtered: boolean }) {
-  return (
-    <div className="mt-4 rounded-2xl border border-dashed border-line bg-white px-6 py-16 text-center">
-      <Inbox className="mx-auto h-10 w-10 text-ink-soft/50" aria-hidden />
-      <p className="mt-3 font-semibold text-ink">{filtered ? 'No leads match these filters' : 'No leads yet'}</p>
-      <p className="mt-1 text-sm text-ink-soft">{filtered ? 'Try a longer date range or clear the search.' : 'Demo requests from the website will show up here.'}</p>
-    </div>
-  );
-}
-
-function SetupCard() {
-  const steps = [
-    'Fill DB_SERVER, DB_NAME, DB_USER and DB_PASSWORD in .env.local (or the server’s environment).',
-    'Run npm run db:check to test the connection.',
-    'Run npm run db:setup to create the dbo.Leads table (skipped if it already exists).',
-    'Restart the site. New demo requests will appear here.',
-  ];
-  return (
-    <div className="mx-auto max-w-2xl rounded-2xl border border-line bg-white p-8">
-      <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand"><Database className="h-5 w-5" aria-hidden /></span>
-      <h1 className="mt-4 text-xl font-bold text-ink">Database not connected yet</h1>
-      <p className="mt-1 text-sm text-ink-soft">The website is not saving leads until SQL Server is set up. The form shows visitors a “call us” message meanwhile.</p>
-      <ol className="mt-6 list-decimal space-y-2 pl-5 text-sm text-ink">{steps.map((step) => <li key={step}>{step}</li>)}</ol>
-    </div>
-  );
-}
-
-function ErrorCard({ message }: { message: string }) {
-  return (
-    <div className="mx-auto max-w-2xl rounded-2xl border border-accent/30 bg-white p-8">
-      <h1 className="text-xl font-bold text-ink">Could not load leads</h1>
-      <p className="mt-2 text-sm text-ink">{message}</p>
-      <p className="mt-4 text-sm text-ink-soft">Run <code>npm run db:check</code> on the server for details.</p>
-    </div>
-  );
-}

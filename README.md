@@ -26,14 +26,25 @@ The website stores **inquiry leads only**, in one table, `dbo.Leads`.
 
 Each lead stores name, phone (+91…), email, company, employee band, the module asked about, message, the page it was sent from, the first landing page, the referrer and UTM tags. If the DB settings are missing or the server is down, the form shows the phone and email instead of losing the lead silently. The same phone within 10 minutes is saved only once.
 
-## Leads inbox (`/admin/leads`)
+## Free trial (`/start-free-trial`)
 
-Private page for the sales team: today / 7 / 30 day counts, top sources and modules asked about, search by name, phone, company or email, date and interest filters, one-tap Call and WhatsApp, and **Export CSV** (opens in Excel, Hindi names included).
+Three-step form (company → contact → modules + setup-call date and time slot, IST, Mon–Sat, next 21 days). Saved to `dbo.TrialRequests` (`sql/002_create_trial_requests.sql`) through `/api/trial`, with the same origin check, honeypot, rate limit (3 per 10 minutes per IP) and a 10-minute duplicate check on phone or email. The visitor gets a reference number (GHR-T00042) and an "Add to calendar" file. Every "Start free trial" button links here; the old greencall.in registration link and the Login button are removed for now.
 
+Files: `src/app/(site)/start-free-trial/page.tsx`, `src/components/trial/TrialForm.tsx`, `src/lib/trialOptions.ts` (choices + validation, tested in `src/lib/trial.test.ts`), `src/lib/trial.ts` (insert).
+
+## Leads inbox (`/admin/leads`, `/admin/trials`)
+
+Private pages for the sales team. **Demo leads**: today / 7 / 30 day counts, top sources and modules asked about, search by name, phone, company or email, date and interest filters, one-tap Call and WhatsApp, and **Export CSV** (opens in Excel, Hindi names included).
+
+- **Trial requests**: same filters and CSV, plus the list of setup calls booked for the next 7 days.
 - Set `ADMIN_USERNAME`, `ADMIN_PASSWORD` (10+ characters) and `ADMIN_SESSION_SECRET` (32+ random characters) in the environment. Login stays off until all three are set.
 - Sign-in uses a signed, httpOnly cookie for 8 hours. 5 wrong tries lock that IP for 15 minutes.
 - `/admin` is blocked in `robots.txt`, sent with `noindex` and `no-store`, and has no link from the public site.
 - Terminal alternative: `npm run leads` (latest 20) or `npm run leads -- 100`.
+
+## Deploy
+
+Server steps, nginx config and the update commands: [docs/deploy.md](docs/deploy.md).
 
 ## Where things are
 

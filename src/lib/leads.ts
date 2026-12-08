@@ -1,8 +1,9 @@
 import { getPool, sql } from './db';
+import { EMPLOYEE_BANDS, normalisePhone } from './phone.ts';
 
 // Lead validation and storage. The website writes leads only; nothing else goes to the database.
 
-export const EMPLOYEE_BANDS = ['1-50', '51-200', '201-500', '501-1000', '1000+'] as const;
+export { EMPLOYEE_BANDS, normalisePhone };
 
 export type Lead = {
   name: string; phone: string; email: string | null; company: string; employees: string | null; interest: string | null; message: string | null;
@@ -13,15 +14,6 @@ export type Lead = {
 
 const text = (value: unknown, max: number) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : '');
 const optional = (value: unknown, max: number) => text(value, max) || null;
-
-/** Indian mobile or landline → +91XXXXXXXXXX. Returns null when it doesn't look like a real number. */
-export function normalisePhone(raw: string): string | null {
-  let digits = raw.replace(/\D/g, '');
-  if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
-  if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
-  if (digits.length !== 10 || /^(\d)\1{9}$/.test(digits)) return null;
-  return `+91${digits}`;
-}
 
 export function validateLead(body: Record<string, unknown>, interests: string[]): { lead: Lead } | { error: string } {
   const name = text(body.name, 100);

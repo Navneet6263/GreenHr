@@ -6,7 +6,8 @@ import { PageHero } from '@/components/PageHero';
 import { LEAD_INTERESTS } from '@/lib/features';
 import { og } from '@/lib/meta';
 import { breadcrumbLd } from '@/lib/schema';
-import { BRAND, SIGNUP_URL } from '@/lib/site';
+import Link from 'next/link';
+import { BRAND, TRIAL_PATH } from '@/lib/site';
 
 const DESCRIPTION = `Book a free GreenHR HRMS demo, or talk to the team in Noida. Call ${BRAND.phone} or email ${BRAND.email}.`;
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 const STEPS = [
   { icon: <MessageSquare className="h-5 w-5" aria-hidden />, title: 'Tell us about your team', text: 'Headcount, locations, shifts and how you run payroll today.' },
   { icon: <PlayCircle className="h-5 w-5" aria-hidden />, title: 'See it on your setup', text: 'Face attendance, leave rules and one-click payroll, shown with your structure.' },
-  { icon: <Rocket className="h-5 w-5" aria-hidden />, title: 'Start when you’re ready', text: 'Register your company for a free trial and move your employee data in.' },
+  { icon: <Rocket className="h-5 w-5" aria-hidden />, title: 'Start when you’re ready', text: 'Start a free trial set up with your own rules, and move your employee data in.' },
 ];
 
 const CONTACT = [
@@ -37,7 +38,7 @@ export default function ContactPage() {
         title="See GreenHR running on your own HR setup"
         subtitle="Share a few details and the GreenHR team will call you to plan a demo around your shifts, leave rules and salary structures."
         points={['Payroll with PF, ESIC, PT, TDS', 'Face & geo-fenced attendance', 'Labour-code ready']}
-        actions={<p className="text-sm text-ink-soft">Prefer to try it yourself? <a href={SIGNUP_URL} rel="nofollow" className="font-semibold text-brand" data-track="trial_click">Start a free trial →</a></p>}
+        actions={<p className="text-sm text-ink-soft">Prefer to try it yourself? <Link href={TRIAL_PATH} className="font-semibold text-brand" data-track="trial_click">Start a free trial →</Link></p>}
         aside={<LeadForm interests={LEAD_INTERESTS} />} />
 
       <section className="py-20">

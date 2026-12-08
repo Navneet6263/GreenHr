@@ -46,7 +46,7 @@ export function parseFilter(params: Record<string, string | string[] | undefined
 }
 
 /** LIKE pattern that treats %, _ and [ typed by the user as plain characters. */
-const likePattern = (value: string) => `%${value.replace(/[[%_]/g, (ch) => `[${ch}]`)}%`;
+export const likePattern = (value: string) => `%${value.replace(/[[%_]/g, (ch) => `[${ch}]`)}%`;
 
 function whereClause(request: sql.Request, filter: LeadFilter): string {
   const parts: string[] = [];
@@ -130,8 +130,8 @@ export function describeDbError(error: unknown): string {
   const e = error as { code?: string; number?: number; message?: string };
   if (e.code === 'ELOGIN') return 'SQL Server refused the login. Check DB_USER and DB_PASSWORD.';
   if (e.code === 'ESOCKET' || e.code === 'ETIMEOUT') return 'Could not reach SQL Server. Check DB_SERVER, DB_PORT / DB_INSTANCE, the firewall, and that TCP/IP is enabled.';
-  if (e.number === 208) return 'The table dbo.Leads does not exist in this database yet. Run: npm run db:setup';
-  if (e.number === 229) return 'The DB login is missing SELECT permission on dbo.Leads.';
+  if (e.number === 208) return 'A table this page needs (dbo.Leads or dbo.TrialRequests) does not exist yet. Run: npm run db:setup';
+  if (e.number === 229) return 'The DB login is missing SELECT permission on dbo.Leads or dbo.TrialRequests.';
   if (e.number === 4060) return 'The database in DB_NAME was not found, or this login cannot open it.';
   return `Database error${e.code ? ` (${e.code})` : ''}${e.number ? ` #${e.number}` : ''}.`;
 }

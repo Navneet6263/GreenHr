@@ -2,10 +2,10 @@
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://greenhr.in').replace(/\/$/, '');
 
-/** Real GreenHR app login. TODO: put the exact login URL in .env.local as NEXT_PUBLIC_LOGIN_URL. */
-export const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_URL || 'https://www.greencall.in/';
-/** Start trial = the existing company registration form on greencall.in. */
-export const SIGNUP_URL = process.env.NEXT_PUBLIC_SIGNUP_URL || 'https://www.greencall.in/company_registration.aspx';
+/** Start free trial: our own multi-step form, saved to SQL Server (dbo.TrialRequests). */
+export const TRIAL_PATH = '/start-free-trial';
+// Login link is switched off for now (no Login button on the site). When the real app login URL is known,
+// add it back here and in Header.tsx / Footer.tsx.
 export const DEMO_URL = '/contact';
 
 export const BRAND = {
@@ -13,9 +13,10 @@ export const BRAND = {
   tagline: 'Hire to Retire HRMS for Indian businesses',
   company: 'Green Call Technology Pvt. Ltd.',
   companyUrl: 'https://www.greencall.in',
-  email: 'reachus@greencall.in',
-  phone: '+91-120-3101985',
-  phoneHref: 'tel:+911203101985',
+  email: 'care@greenhr.in',
+  // Helpline shown everywhere on the site (header strip, footer, contact, forms, schema).
+  phone: '+91 95604 06444',
+  phoneHref: 'tel:+919560406444',
   address: {
     street: 'A-43, Sector 67',
     city: 'Noida',

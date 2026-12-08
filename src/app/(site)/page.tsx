@@ -36,6 +36,7 @@ export default function HomePage() {
         <div className="wrap relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white/80 px-3 py-1 text-xs font-medium text-brand-dark shadow-sm">
+              <span className="rounded-full bg-accent px-1.5 py-px text-[10px] font-bold tracking-wider text-white uppercase">New</span>
               <Sparkles className="h-3.5 w-3.5" aria-hidden /> AI-enabled · New labour codes ready
             </p>
             <h1 className="h1 mt-5">HRMS software that runs your HR <span className="text-accent">on autopilot</span></h1>
@@ -87,7 +88,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="cv-auto py-20">
         <div className="wrap">
           <div className="mb-12 max-w-2xl">
             <p className="eyebrow">A month on GreenHR</p>
@@ -121,7 +122,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="cv-auto py-20">
         <div className="wrap grid gap-12 lg:grid-cols-2">
           <div>
             <h2 className="h2 mb-2">HRMS for your industry</h2>
@@ -140,7 +141,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="pb-20">
+      <section className="cv-auto pb-20">
         <div className="wrap">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div><p className="eyebrow">Across India</p><h2 className="h2 mt-2">State rules, handled wherever you are</h2></div>

@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { SESSION_COOKIE, readSessionValue } from '@/lib/adminAuth';
+import { csvFile } from '@/lib/csv';
 import { dbConfigured } from '@/lib/db';
 import { describeDbError, exportLeads, formatIst, parseFilter } from '@/lib/leadsAdmin';
 
@@ -11,13 +12,6 @@ const COLUMNS = [
   'SourcePage', 'LandingPage', 'Referrer', 'UtmSource', 'UtmMedium', 'UtmCampaign', 'UtmTerm', 'UtmContent', 'Language',
 ] as const;
 
-/** CSV cell: quoted, and a leading = + - @ is neutralised so Excel never runs it as a formula. */
-function cell(value: unknown): string {
-  let text = value === null || value === undefined ? '' : String(value);
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
-  return `"${text.replace(/"/g, '""')}"`;
-}
-
 export async function GET(request: NextRequest) {
   if (!readSessionValue(request.cookies.get(SESSION_COOKIE)?.value)) return new Response('Unauthorized', { status: 401 });
   if (!dbConfigured()) return new Response('Database is not configured.', { status: 503 });
@@ -25,14 +19,8 @@ export async function GET(request: NextRequest) {
   const filter = parseFilter(Object.fromEntries(request.nextUrl.searchParams));
   try {
     const rows = await exportLeads(filter);
-    const lines = [COLUMNS.join(',')];
-    for (const row of rows) {
-      const record: Record<string, unknown> = { ...row, ReceivedIST: formatIst(row.CreatedAt) };
-      lines.push(COLUMNS.map((column) => cell(record[column])).join(','));
-    }
     const stamp = new Date().toISOString().slice(0, 10);
-    // BOM so Excel opens Hindi names and ₹ correctly.
-    return new Response(`﻿${lines.join('\r\n')}\r\n`, {
+    return new Response(csvFile(COLUMNS, rows.map((row) => ({ ...row, ReceivedIST: formatIst(row.CreatedAt) }))), {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
         'Content-Disposition': `attachment; filename="greenhr-leads-${filter.range}-${stamp}.csv"`,

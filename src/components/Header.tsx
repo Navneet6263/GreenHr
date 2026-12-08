@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { LOGIN_URL, NAV, SIGNUP_URL } from '@/lib/site';
+import { NAV, TRIAL_PATH } from '@/lib/site';
 import { Logo } from './Logo';
 
 export function Header() {
@@ -12,8 +12,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <Link href="/hi" hrefLang="hi-IN" lang="hi" className="btn-ghost hidden text-ink-soft md:inline-flex">हिंदी</Link>
-          <a href={LOGIN_URL} className="btn-ghost" rel="nofollow" data-track="login_click">Login</a>
-          <a href={SIGNUP_URL} className="btn-primary hidden sm:inline-flex" rel="nofollow" data-track="trial_click">Start free trial</a>
+          <Link href={TRIAL_PATH} className="btn-primary" data-track="trial_click"><span className="sm:hidden">Free trial</span><span className="hidden sm:inline">Start free trial</span></Link>
         </div>
       </div>
       <nav aria-label="Main mobile" className="wrap flex gap-4 overflow-x-auto pb-2 text-sm text-ink-soft lg:hidden">

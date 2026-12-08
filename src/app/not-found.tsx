@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { LaunchBar } from '@/components/LaunchBar';
 
 // Lives outside the (site) group, so it renders the site header and footer itself.
 export default function NotFound() {
   return (
     <>
+      <LaunchBar />
       <Header />
       <main>
         <section className="py-24 text-center">

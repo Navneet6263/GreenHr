@@ -3,7 +3,7 @@ import { BadgeCheck, Mail, MapPin, Phone } from 'lucide-react';
 import { FEATURES } from '@/lib/features';
 import { INDUSTRIES } from '@/lib/industries';
 import { cityBySlug, cityPath } from '@/lib/locations';
-import { BRAND, LOGIN_URL } from '@/lib/site';
+import { BRAND, TRIAL_PATH } from '@/lib/site';
 import { TOOLS } from '@/lib/tools';
 import { Logo } from './Logo';
 
@@ -23,7 +23,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-navy-deep text-white">
+    <footer className="cv-auto bg-navy-deep text-white [contain-intrinsic-size:auto_640px]">
       <div className="wrap">
         <div className="grid gap-12 pt-16 pb-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -55,7 +55,7 @@ export function Footer() {
         <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {BRAND.company} All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            <li><a href={LOGIN_URL} rel="nofollow" className="hover:text-white" data-track="login_click">Login</a></li>
+            <li><Link href={TRIAL_PATH} className="hover:text-white" data-track="trial_click">Start free trial</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
             <li><Link href="/hi" hrefLang="hi-IN" lang="hi" className="hover:text-white">हिंदी</Link></li>
             <li><a href="/sitemap.xml" className="hover:text-white">Sitemap</a></li>

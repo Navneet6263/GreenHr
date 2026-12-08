@@ -37,6 +37,7 @@ ${list(CITIES.map((city) => ({ path: cityPath(city), title: `HRMS software in ${
 
 ## Get started
 - [Book a demo](${SITE_URL}/contact)
+- [Start a free trial](${SITE_URL}/start-free-trial)
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

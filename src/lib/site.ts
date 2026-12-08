@@ -46,11 +46,3 @@ export const BRAND = {
   apps: 'Web, Android and iOS',
 };
 
-export const NAV = [
-  { href: '/features', label: 'Features' },
-  { href: '/features/payroll-software', label: 'Payroll' },
-  { href: '/hrms-for', label: 'Industries' },
-  { href: '/hrms-software', label: 'Cities' },
-  { href: '/tools', label: 'Free tools' },
-  { href: '/contact', label: 'Contact' },
-];

@@ -25,8 +25,8 @@ export function LoginMenu() {
   return (
     <div ref={root} className="relative">
       <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={(event) => { setTop(event.currentTarget.getBoundingClientRect().bottom + 8); setOpen(!open); }}
-        className={`btn-ghost gap-1 px-2.5 sm:px-3 ${open ? 'text-brand' : ''}`}>
-        <LogIn className="h-4 w-4" aria-hidden />Login<ChevronDown className={`h-3.5 w-3.5 transition ${open ? 'rotate-180' : ''}`} aria-hidden />
+        aria-label="Login" className={`btn-ghost gap-1 px-2 whitespace-nowrap sm:px-3 ${open ? 'text-brand' : ''}`}>
+        <LogIn className="h-4 w-4" aria-hidden /><span className="sr-only sm:not-sr-only">Login</span><ChevronDown className={`h-3.5 w-3.5 transition ${open ? 'rotate-180' : ''}`} aria-hidden />
       </button>
       {open && (
         <div role="menu" style={{ '--menu-top': `${top}px` } as React.CSSProperties}

@@ -66,7 +66,7 @@ Server steps, nginx config and the update commands: [docs/deploy.md](docs/deploy
 | Home page FAQs and "why" | `src/lib/home.ts` |
 | JSON-LD schema | `src/lib/schema.ts` |
 | Sitemap / robots / share image | `src/app/sitemap.ts`, `robots.ts`, `opengraph-image.tsx` |
-| Inquiry form → SQL Server | `src/components/LeadForm.tsx`, `src/app/api/leads/route.ts`, `src/lib/leads.ts`, `src/lib/db.ts` |
+| Inquiry form → SQL Server | `src/components/QuickDemoForm.tsx` (one question at a time, voice input via `src/lib/voice.ts`), floating button `src/components/FloatingDemo.tsx`, `src/app/api/leads/route.ts`, `src/lib/leads.ts`, `src/lib/db.ts` |
 | Leads inbox (admin) | `src/app/admin/`, `src/lib/adminAuth.ts`, `src/lib/leadsAdmin.ts`; DB scripts in `scripts/` |
 | Public page shell (header + footer) | `src/app/(site)/layout.tsx`. All public pages live in `src/app/(site)/`; the folder name does not appear in URLs |
 | Feature pages content | `src/lib/features-pay.ts`, `features-time.ts`, `features-people.ts` |

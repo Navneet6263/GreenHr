@@ -1,9 +1,10 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, CircleCheck, MessageCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, CircleCheck, MessageCircle, Mic, Square } from 'lucide-react';
 import { firstTouch, track } from './Analytics';
 import { EMPLOYEE_BANDS, normalisePhone } from '@/lib/phone';
+import { cleanSpokenText, listenOnce, speechSupported, spokenToDigits } from '@/lib/voice';
 
 // "One question at a time" demo form. Tap answers first, the phone number last: people finish short steps,
 // and leave long forms half-filled. Saves to /api/leads like the old form.
@@ -28,6 +29,7 @@ const T = {
     fail: 'Could not send right now. Please call or email us.', doneTitle: 'Demo request received', doneText: (p: string) => `The GreenHR team will contact you on +91 ${p} to fix a time.`,
     wa: 'Chat with us on WhatsApp now', waText: (need: string, size: string, name: string, company: string) => `Hi GreenHR, I just booked a demo.\nNeed: ${need}\nEmployees: ${size}\nName: ${name}\nCompany: ${company}`,
     about: 'About', change: 'change',
+    voiceHint: 'Tap the mic and say it instead of typing.', listening: 'Listening… speak now', micBlocked: 'Microphone is blocked. Please type instead.', micFail: 'Didn’t catch that. Tap the mic and try again.', speak: (f: string) => `Speak ${f}`,
   },
   hi: {
     eyebrow: 'एक बार में एक सवाल', step: (n: number, of: number) => `स्टेप ${n} / ${of}`,
@@ -38,6 +40,7 @@ const T = {
     fail: 'अभी भेजा नहीं जा सका। कृपया कॉल या ईमेल करें।', doneTitle: 'डेमो अनुरोध मिल गया', doneText: (p: string) => `GreenHR टीम समय तय करने के लिए +91 ${p} पर संपर्क करेगी।`,
     wa: 'अभी WhatsApp पर बात करें', waText: (need: string, size: string, name: string, company: string) => `नमस्ते GreenHR, मैंने अभी डेमो बुक किया है।\nज़रूरत: ${need}\nकर्मचारी: ${size}\nनाम: ${name}\nकंपनी: ${company}`,
     about: 'विषय', change: 'बदलें',
+    voiceHint: 'टाइप करने की जगह माइक दबाकर बोलें।', listening: 'सुन रहे हैं… अब बोलें', micBlocked: 'माइक की अनुमति बंद है। कृपया टाइप करें।', micFail: 'सुनाई नहीं दिया। माइक दबाकर फिर से बोलें।', speak: (f: string) => `${f} बोलें`,
   },
 };
 
@@ -45,6 +48,31 @@ const STEPS = 4;
 const chip = (on: boolean) =>
   `rounded-xl border px-3 py-3 text-sm font-medium transition focus-visible:ring-4 focus-visible:ring-brand/20 ${on ? 'border-brand bg-brand text-white shadow-md shadow-brand/20' : 'border-line bg-white text-ink hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-sm'}`;
 const input = 'w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm text-ink outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10';
+
+/** Mic button inside a text field. Fills the field with what the person says; hidden where the browser can't do speech. */
+function MicButton({ lang, label, onText, onState }: { lang: Lang; label: string; onText: (text: string) => void; onState: (state: 'listening' | 'idle' | 'blocked' | 'failed') => void }) {
+  const [supported, setSupported] = useState(false);
+  const [listening, setListening] = useState(false);
+  const stop = useRef<() => void>(() => {});
+  useEffect(() => { setSupported(speechSupported()); return () => stop.current(); }, []);
+  if (!supported) return null;
+  return (
+    <button type="button" aria-label={label} aria-pressed={listening}
+      onClick={() => {
+        if (listening) { stop.current(); return; }
+        const session = listenOnce(lang === 'hi' ? 'hi-IN' : 'en-IN');
+        stop.current = session.stop;
+        setListening(true); onState('listening'); track('voice_input', { field: label });
+        session.result
+          .then((text) => { onText(text); onState('idle'); })
+          .catch((error: Error) => onState(error.message === 'not-allowed' || error.message === 'service-not-allowed' ? 'blocked' : 'failed'))
+          .finally(() => setListening(false));
+      }}
+      className={`absolute top-1/2 right-1.5 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg transition ${listening ? 'animate-pulse bg-accent text-white' : 'text-brand hover:bg-brand-soft'}`}>
+      {listening ? <Square className="h-3.5 w-3.5 fill-current" aria-hidden /> : <Mic className="h-4.5 w-4.5" aria-hidden />}
+    </button>
+  );
+}
 
 export function QuickDemoForm({ defaultInterest, lang = 'en', whatsapp = '' }: { defaultInterest?: string; lang?: Lang; whatsapp?: string }) {
   const t = T[lang];
@@ -57,6 +85,10 @@ export function QuickDemoForm({ defaultInterest, lang = 'en', whatsapp = '' }: {
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle');
+  const [voice, setVoice] = useState<'listening' | 'idle' | 'blocked' | 'failed'>('idle');
+  const [canSpeak, setCanSpeak] = useState(false);
+  useEffect(() => { setCanSpeak(speechSupported()); }, []);
+  const voiceState = (state: typeof voice) => { setVoice(state); if (state === 'listening') setError(''); };
   const honeypot = useRef<HTMLInputElement>(null);
 
   const label = (value: string) => NEEDS.find((item) => item.value === value)?.[lang] ?? value;
@@ -142,8 +174,14 @@ export function QuickDemoForm({ defaultInterest, lang = 'en', whatsapp = '' }: {
         )}
         {step === 2 && (
           <div className="mt-5 space-y-3">
-            <label className="block text-xs font-medium text-ink-soft">{t.name}<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" autoFocus className={`${input} mt-1`} /></label>
-            <label className="block text-xs font-medium text-ink-soft">{t.company}<input value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" className={`${input} mt-1`} /></label>
+            <label className="block text-xs font-medium text-ink-soft">{t.name}
+              <span className="relative mt-1 block"><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" autoFocus className={`${input} pr-12`} />
+                <MicButton lang={lang} label={t.speak(t.name)} onText={(text) => setName(cleanSpokenText(text))} onState={voiceState} /></span>
+            </label>
+            <label className="block text-xs font-medium text-ink-soft">{t.company}
+              <span className="relative mt-1 block"><input value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" className={`${input} pr-12`} />
+                <MicButton lang={lang} label={t.speak(t.company)} onText={(text) => setCompany(cleanSpokenText(text))} onState={voiceState} /></span>
+            </label>
           </div>
         )}
         {step === 3 && (
@@ -151,12 +189,20 @@ export function QuickDemoForm({ defaultInterest, lang = 'en', whatsapp = '' }: {
             <label className="block text-xs font-medium text-ink-soft">{t.phone}
               <span className="mt-1 flex overflow-hidden rounded-xl border border-line bg-white transition focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/10">
                 <span className="grid place-items-center border-r border-line bg-canvas px-3 text-sm text-ink-soft">+91</span>
-                <input type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel-national" autoFocus placeholder="98XXXXXXXX" className="w-full px-3.5 py-3 text-base outline-none" />
+                <span className="relative block w-full">
+                  <input type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel-national" autoFocus placeholder="98XXXXXXXX" className="w-full px-3.5 py-3 pr-12 text-base outline-none" />
+                  <MicButton lang={lang} label={t.speak(t.phone)} onText={(text) => { const digits = spokenToDigits(text); setPhone(digits.length > 10 ? digits.slice(-10) : digits); }} onState={voiceState} />
+                </span>
               </span>
             </label>
           </div>
         )}
 
+        {canSpeak && (step === 2 || step === 3) && (
+          <p className={`mt-3 flex items-center gap-1.5 text-xs ${voice === 'listening' ? 'font-semibold text-accent' : 'text-ink-soft'}`}>
+            <Mic className="h-3.5 w-3.5 shrink-0" aria-hidden />{voice === 'listening' ? t.listening : voice === 'blocked' ? t.micBlocked : voice === 'failed' ? t.micFail : t.voiceHint}
+          </p>
+        )}
         <input ref={honeypot} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         {error && <p role="alert" className="mt-3 text-sm text-red-600">{error}</p>}
 

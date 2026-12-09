@@ -77,7 +77,7 @@ export function Footer() {
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
               {BRAND.tagline}. Attendance, leave, payroll and labour-code compliance in one system, built by {BRAND.company.replace(/\.$/, '')}.
             </p>
-            <p className="mt-5 flex gap-2.5 text-sm text-white/60"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden /><address className="not-italic">{BRAND.address.full}</address></p>
+            <div className="mt-5 flex gap-2.5 text-sm text-white/60"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" aria-hidden /><address className="not-italic">{BRAND.address.full}</address></div>
             <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5 text-xs text-white/75 ring-1 ring-white/10">
               <BadgeCheck className="h-4 w-4 text-teal-300" aria-hidden />Empanelled with {BRAND.empanelment.join(' & ')}
             </p>

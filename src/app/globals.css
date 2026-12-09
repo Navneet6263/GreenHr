@@ -101,4 +101,6 @@ body { background: #ffffff; color: var(--color-ink); }
 
 /* One-question-at-a-time form: each step slides in. */
 @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { [class*='animate-[fade-up'] { animation: none !important; } }
+/* Floating "Book a demo" button: rests, then gives a small double bounce every 6 seconds. */
+@keyframes nudge { 0%, 78%, 100% { transform: translateY(0); } 84% { transform: translateY(-10px); } 90% { transform: translateY(0); } 95% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { [class*='animate-[fade-up'], [class*='animate-[nudge'], .animate-ping { animation: none !important; } }

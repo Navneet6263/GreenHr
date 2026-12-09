@@ -95,6 +95,7 @@ export function SalarySlip() {
       {/* Form */}
       <div className="min-w-0 space-y-6 rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-6 print:hidden">
         <p className="flex items-center gap-2 rounded-xl bg-brand-soft px-3 py-2 text-xs text-brand-dark"><Lock className="h-4 w-4 shrink-0" aria-hidden />Everything stays in your browser. Nothing you type is sent or saved.</p>
+        <p role="note" className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"><strong>This is a sample salary slip and calculator only.</strong> Every company has its own salary structure, PF and ESI rules and policies, so change the rows and amounts to match yours. It is not a substitute for the slip issued by an employer.</p>
         <div className="grid gap-3 sm:grid-cols-2">
           {FIELDS.map((field) => (
             <label key={field.key} className={`block text-xs font-medium text-ink ${field.wide ? 'sm:col-span-2' : ''}`}>{field.label}
@@ -159,7 +160,7 @@ export function SalarySlip() {
             <span className="text-xl font-bold tabular-nums">₹{money(totals.net)}</span>
             <span className="w-full text-xs text-white/85">{rupeesInWords(totals.net)}</span>
           </div>
-          <p className="px-6 pb-5 text-[11px] text-ink-soft">This is a computer-generated payslip and does not need a signature.</p>
+          <p className="px-6 pb-5 text-[11px] text-ink-soft">Sample salary slip format. Salary structures and deductions differ from company to company; the employer’s payroll records are final.</p>
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3 print:hidden">
           <button type="button" onClick={() => window.print()} className="btn-primary px-5 py-3" data-track="payslip_print"><Printer className="mr-2 h-4 w-4" aria-hidden />Print / Save as PDF</button>

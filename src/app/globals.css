@@ -88,12 +88,13 @@ body { background: #ffffff; color: var(--color-ink); }
 
 /* ---- print: only the generated document (payslip, offer letter) ---- */
 @media print {
-  @page { margin: 12mm; }
+  /* Zero page margin stops the browser printing the page URL, title and date in the header/footer. */
+  @page { margin: 0; }
   /* Hide everything except the document, what is inside it, and its ancestors (so no blank pages). */
   body *:not(.print-area):not(.print-area *):not(:has(.print-area)) { display: none !important; }
   body *:has(.print-area) {
     position: static !important; display: block !important; margin: 0 !important; padding: 0 !important;
     max-width: none !important; border: 0 !important; box-shadow: none !important; background: none !important;
   }
-  .print-area { width: 100% !important; border: 0 !important; box-shadow: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .print-area { width: 100% !important; padding: 14mm !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

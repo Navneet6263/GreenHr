@@ -49,3 +49,31 @@ assert.equal(low2.employee, 0);
 assert.equal(low2.employer, 130);
 
 console.log('calc tests passed');
+
+// ---- old regime, HRA, comparison ----
+{
+  const { oldRegimeTax, hraExemption, compareRegimes, slabBreakdown, OLD_REGIME } = await import('./calc.ts');
+  assert.equal(oldRegimeTax(500_000), 0, '87A: nil up to 5 lakh');
+  assert.equal(oldRegimeTax(750_000), 65_000, '12,500 + 50,000 = 62,500 + 4% cess');
+  assert.equal(oldRegimeTax(1_000_000), 117_000);
+  assert.equal(oldRegimeTax(750_000, 'senior'), 62_400);
+  assert.equal(oldRegimeTax(750_000, 'superSenior'), 52_000);
+  assert.equal(oldRegimeTax(500_001), Math.round(12_500.05 * 1.04), 'no marginal relief for 87A in the old regime');
+  // Surcharge 10% above 50 lakh, with marginal relief just above the threshold.
+  const at50 = 12_500 + 100_000 + 4_000_000 * 0.3;
+  assert.equal(oldRegimeTax(5_010_000), Math.round(Math.min((at50 + 3_000) * 1.1, at50 + 10_000) * 1.04));
+  assert.deepEqual(slabBreakdown(600_000, OLD_REGIME.slabs.below60).map((r) => r.tax), [0, 12_500, 20_000]);
+
+  assert.equal(hraExemption({ salary: 600_000, hra: 240_000, rent: 300_000, city50: true }).exempt, 240_000);
+  assert.equal(hraExemption({ salary: 600_000, hra: 240_000, rent: 200_000, city50: true }).exempt, 140_000);
+  assert.equal(hraExemption({ salary: 600_000, hra: 300_000, rent: 400_000, city50: false }).exempt, 240_000, '40% cap outside the 8 cities');
+  assert.equal(hraExemption({ salary: 600_000, hra: 240_000, rent: 50_000, city50: true }).exempt, 0, 'rent below 10% of salary');
+
+  const c = compareRegimes({ gross: 1_500_000, age: 'below60', hraExempt: 0, sec80C: 150_000, sec80DSelf: 25_000, sec80DParents: 0, homeLoanInterest: 0, nps80CCD1B: 0, professionalTax: 2_500 });
+  assert.equal(c.new.taxable, 1_425_000);
+  assert.equal(c.old.taxable, 1_500_000 - 50_000 - 2_500 - 150_000 - 25_000);
+  assert.equal(c.better, 'new');
+  const capped = compareRegimes({ gross: 1_500_000, age: 'below60', hraExempt: 0, sec80C: 999_999, sec80DSelf: 999_999, sec80DParents: 999_999, homeLoanInterest: 999_999, nps80CCD1B: 999_999, professionalTax: 99_999 });
+  assert.equal(capped.old.taxable, 1_500_000 - 50_000 - 2_500 - 150_000 - 25_000 - 50_000 - 200_000 - 50_000, 'deductions are capped');
+  console.log('old regime / HRA tests passed');
+}

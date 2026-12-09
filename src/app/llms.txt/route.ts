@@ -37,6 +37,9 @@ ${list(CITIES.map((city) => ({ path: cityPath(city), title: `HRMS software in ${
 
 ## Guides and formats
 - [New labour codes: what changes for employers](${SITE_URL}/new-labour-codes)
+- [How to choose HRMS software in India](${SITE_URL}/how-to-choose-hrms-software)
+- [Income tax calculator: old vs new regime, monthly TDS](${SITE_URL}/income-tax-calculator)
+- [HRA calculator with the 2026 eight-city rule](${SITE_URL}/hra-calculator)
 - [Salary slip generator](${SITE_URL}/salary-slip-generator)
 - [Offer letter format](${SITE_URL}/offer-letter-format)
 

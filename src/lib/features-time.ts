@@ -99,7 +99,7 @@ export const TIME_FEATURES: Feature[] = [
     description: 'Track field sales and service staff with GreenHR: live route on the map, geo-tagged visits, distance travelled and attendance linked to HR and payroll.',
     h1: 'Field employee tracking app: see where your team has really been',
     intro: 'Day start, every customer visit and the route between them are recorded with location. Managers see it on a map; travel and attendance flow into HR automatically.',
-    keywords: ['field employee tracking app', 'field force tracking app', 'employee location tracking app', 'sales team tracking app', 'field staff attendance app'],
+    keywords: ['field employee tracking app', 'employee tracking app', 'employee tracking software', 'field force tracking app', 'employee location tracking app', 'sales team tracking app', 'field staff attendance app'],
     points: [
       { title: 'Route map', text: 'The day’s route with geo-tagged points on the map.' },
       { title: 'Visit log', text: 'Every visit time-stamped with its location.' },
@@ -107,6 +107,12 @@ export const TIME_FEATURES: Feature[] = [
       { title: 'Attendance from the field', text: 'Day start and end count as attendance.' },
     ],
     steps: ['Employee starts the day on the app', 'Visits are geo-tagged', 'Manager sees the route', 'Travel and attendance reach HR'],
-    faqs: [{ q: 'Does GreenHR show the route field employees took?', a: 'Yes. Field tracking shows the route with geo-tagged visit points.' }],
+    faqs: [
+      { q: 'Does GreenHR show the route field employees took?', a: 'Yes. Field tracking shows the day’s route on a map, with a time-stamped, geo-tagged point for every visit.' },
+      { q: 'Which teams use field employee tracking?', a: 'Sales representatives, service engineers, collection agents, delivery staff, merchandisers and supervisors who move between sites. Anyone whose work happens away from a desk.' },
+      { q: 'Is it legal to track employees’ location in India?', a: 'Tracking for work is common, but do it openly: tell employees in writing what is tracked, when and why, take their consent, and track only during working hours. India’s Digital Personal Data Protection Act expects clear notice and consent for personal data such as location.' },
+      { q: 'Can the distance travelled be used for travel claims?', a: 'Yes. The kilometres for the day are recorded with the route, so travel allowance can be checked against what actually happened instead of what was written on a form.' },
+      { q: 'Does field attendance count for payroll?', a: 'Yes. Starting and ending the day on the app counts as attendance, and it reaches payroll along with leave and office attendance.' },
+    ],
   },
 ];

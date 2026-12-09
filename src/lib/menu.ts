@@ -41,11 +41,12 @@ export const MENU: MenuSection[] = [
   {
     key: 'tools', label: 'Free tools', href: '/tools', all: 'All free tools',
     groups: [
-      { title: 'Calculators', links: [...TOOLS.map((tool) => ({ href: `/${tool.slug}`, label: tool.name, text: tool.short })), { href: '/professional-tax', label: 'Professional tax by state', text: 'Slab rates and a PT calculator for every state.' }] },
+      { title: 'Calculators', links: [...TOOLS.map((tool) => ({ href: `/${tool.slug}`, label: tool.name, text: tool.short })), { href: '/income-tax-calculator', label: 'Income tax calculator', text: 'Old vs new regime and monthly TDS.' }, { href: '/hra-calculator', label: 'HRA calculator', text: 'Exempt HRA with the 2026 8-city rule.' }, { href: '/professional-tax', label: 'Professional tax by state', text: 'Slab rates and a PT calculator for every state.' }] },
       { title: 'Formats & guides', links: [
         { href: '/salary-slip-generator', label: 'Salary slip generator', text: 'Fill in and print a payslip.' },
         { href: '/offer-letter-format', label: 'Offer letter format', text: 'An offer letter, ready to print.' },
         { href: '/new-labour-codes', label: 'New labour codes guide', text: 'What changed for employers.' },
+        { href: '/how-to-choose-hrms-software', label: 'How to choose HRMS', text: 'Checklist and demo questions.' },
         { href: '/free-hrms-software', label: 'Free HRMS software', text: 'Every module free for 7 days.' },
       ] },
       { title: 'हिंदी में', links: HINDI_TOOLS.map((tool) => ({ href: `/hi/${tool.slug}`, label: tool.name })) },

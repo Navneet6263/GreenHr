@@ -35,13 +35,16 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/hi/salary-calculator` | सैलरी कैलकुलेटर | सैलरी कैलकुलेटर 2026-27: CTC से इन-हैंड सैलरी हिंदी में |
 | `/pf-calculator` | PF calculator | PF Calculator: Employee & Employer EPF, EPS Contribution |
 | `/hi/pf-calculator` | PF कैलकुलेटर | PF कैलकुलेटर: PF कैसे कैलकुलेट करें (कर्मचारी और कंपनी का हिस्सा) |
-| `/gratuity-calculator` | gratuity calculator | Gratuity Calculator: Formula, Eligibility & Amount |
+| `/gratuity-calculator` | gratuity calculator | Gratuity Calculator: Formula, Eligibility & the 1-Year Rule |
 | `/hi/gratuity-calculator` | ग्रेच्युटी कैलकुलेटर | ग्रेच्युटी कैलकुलेटर: ग्रेच्युटी कैसे निकालें (फॉर्मूला और पात्रता) |
 | `/esi-calculator` | ESI calculator | ESI Calculator: Employee & Employer ESIC Contribution |
 | `/hi/esi-calculator` | ESI कैलकुलेटर | ESI कैलकुलेटर: ESIC योगदान कैसे कैलकुलेट करें |
+| `/income-tax-calculator` | income tax calculator | Income Tax Calculator FY 2026-27: Old vs New Regime & TDS \| GreenHR |
+| `/hra-calculator` | HRA calculator | HRA Calculator 2026: HRA Exemption with the New 8-City Rule \| GreenHR |
 | `/salary-slip-generator` | salary slip generator | Salary Slip Generator: Free Payslip Format & PDF \| GreenHR |
 | `/offer-letter-format` | offer letter format | Offer Letter Format: Free Template You Can Fill & Print \| GreenHR |
 | `/new-labour-codes` | new labour codes | New Labour Codes: What Changes for Employers and HR \| GreenHR |
+| `/how-to-choose-hrms-software` | how to choose HRMS software | How to Choose HRMS Software in India: Checklist & Questions \| GreenHR |
 | `/professional-tax` | professional tax slab | Professional Tax Slab Rates by State (FY 2026-27) \| GreenHR |
 | `/professional-tax/andhra-pradesh` | professional tax in Andhra Pradesh | Professional Tax in Andhra Pradesh: Slab Rates FY 2026-27 |
 | `/professional-tax/assam` | professional tax in Assam | Professional Tax in Assam: Slab Rates FY 2026-27 |

@@ -41,6 +41,7 @@ const COMPONENTS: [string, string][] = [
 
 const FAQS: Faq[] = [
   { q: 'How do I make a salary slip?', a: 'Type the company and employee details, the earnings and the deductions for the month in the form above. The payslip on the right updates as you type. Click "Print / Save as PDF" and choose "Save as PDF" in the print window.' },
+  { q: 'Is this a real salary slip?', a: 'No. It is a sample format and calculator to help HR teams lay out a payslip. Salary structures differ from company to company, and only the slip issued by the employer from its payroll counts as the official record.' },
   { q: 'Is this salary slip format accepted by banks?', a: 'The layout has everything a bank usually looks for: employer, employee, month, earnings, deductions and net pay in figures and words. Some banks also want the slip on company letterhead with a signature and seal, so print it that way if they ask.' },
   { q: 'Do you save the salary details I type?', a: 'No. The generator runs entirely in your browser. Nothing is sent to GreenHR or stored anywhere, and closing the page clears it.' },
   { q: 'Do I have to give employees a salary slip?', a: 'Give one every month. Employees need payslips for loans, visas, rent agreements and income tax returns, and wage rules for many establishments require wage slips. Check the rules that apply to your state and sector; an electronic payslip is fine for most purposes.' },

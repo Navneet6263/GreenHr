@@ -4,6 +4,7 @@ import { FeatureIcon } from '@/components/FeatureIcon';
 import { IndustryIcon } from '@/components/IndustryIcon';
 import { MENU, MENU_LINKS, type MenuGroup, type MenuLink, type MenuSection } from '@/lib/menu';
 import { TRIAL_DAYS, TRIAL_URL } from '@/lib/site';
+import { MenuCloser } from './MenuCloser';
 
 // Desktop (xl+) mega menu. Pure CSS: opens on hover and on keyboard focus (focus-within), so it needs no JavaScript
 // and every link is in the HTML for Google. The panel is positioned against the header's .wrap (relative).
@@ -54,7 +55,7 @@ function Group({ group }: { group: MenuGroup }) {
 
 function Panel({ section }: { section: MenuSection }) {
   return (
-    <div className="invisible absolute inset-x-0 top-full z-50 pt-2 opacity-0 transition duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+    <div className="invisible absolute inset-x-0 top-full z-50 pt-2 opacity-0 transition duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 group-data-closed/nav:invisible! group-data-closed/nav:opacity-0!">
       <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-2xl shadow-navy/15">
         <div className={`grid gap-6 p-6 ${SECTION_GRID[section.key] ?? 'grid-cols-3'}`}>
           {section.groups.map((group) => <Group key={group.title} group={group} />)}
@@ -74,7 +75,7 @@ export function MegaMenu() {
   const [features, industries, cities, tools] = MENU;
   const order: (MenuSection | { href: string; label: string })[] = [features, MENU_LINKS[0], industries, cities, tools, MENU_LINKS[1]];
   return (
-    <nav aria-label="Main" className="hidden h-full items-center gap-0.5 text-sm text-ink-soft xl:flex">
+    <MenuCloser className="group/nav hidden h-full items-center gap-0.5 text-sm text-ink-soft xl:flex">
       {order.map((entry) => ('groups' in entry ? (
         <div key={entry.key} className="group flex h-full items-center">
           <Link href={entry.href} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 whitespace-nowrap transition group-hover:text-brand hover:text-brand">
@@ -85,6 +86,6 @@ export function MegaMenu() {
       ) : (
         <Link key={entry.href} href={entry.href} className="rounded-lg px-2.5 py-2 whitespace-nowrap transition hover:text-brand">{entry.label}</Link>
       )))}
-    </nav>
+    </MenuCloser>
   );
 }

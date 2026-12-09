@@ -45,6 +45,7 @@ export function OfferLetter() {
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
       <div className="min-w-0 space-y-5 rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-6 print:hidden">
         <p className="flex items-center gap-2 rounded-xl bg-brand-soft px-3 py-2 text-xs text-brand-dark"><Lock className="h-4 w-4 shrink-0" aria-hidden />Everything stays in your browser. Nothing you type is sent or saved.</p>
+        <p role="note" className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"><strong>Sample format.</strong> Offer terms differ by company and role. Edit the wording to match your policies, and have it checked before you send it.</p>
         <div className="grid gap-3 sm:grid-cols-2">
           {TEXT_FIELDS.map((field) => (
             <label key={field.key} className={`block text-xs font-medium text-ink ${field.wide ? 'sm:col-span-2' : ''}`}>{field.label}

@@ -126,3 +126,107 @@ export function esi({ gross, daysWorked, disabled }: EsiInput) {
 }
 
 export const inr =(value: number) => '₹' + Math.round(value).toLocaleString('en-IN');
+
+// ---------- Old tax regime, HRA, and old vs new comparison (income tax / TDS calculator) ----------
+
+export type AgeGroup = 'below60' | 'senior' | 'superSenior';
+
+export const OLD_REGIME = {
+  standardDeduction: 50_000,
+  // Section 87A under the old regime: tax up to ₹12,500 is rebated when taxable income is ₹5 lakh or less.
+  rebateLimit: 500_000,
+  rebateMax: 12_500,
+  slabs: {
+    below60: [[250_000, 0], [500_000, 0.05], [1_000_000, 0.2], [Infinity, 0.3]],
+    senior: [[300_000, 0], [500_000, 0.05], [1_000_000, 0.2], [Infinity, 0.3]],
+    superSenior: [[500_000, 0], [1_000_000, 0.2], [Infinity, 0.3]],
+  } as Record<AgeGroup, [number, number][]>,
+  // Old regime keeps the 37% surcharge above ₹5 crore (the new regime stops at 25%).
+  surcharge: [[5_000_000, 0.1], [10_000_000, 0.15], [20_000_000, 0.25], [50_000_000, 0.37]] as [number, number][],
+  limits: { sec80C: 150_000, sec80DSelf: 25_000, sec80DSelfSenior: 50_000, sec80DParents: 50_000, homeLoanInterest: 200_000, nps80CCD1B: 50_000, professionalTax: 2_500 },
+};
+
+/** HRA: 50% of salary in these cities (Income-tax Rules 2026, from 1 April 2026), 40% elsewhere. Old regime only. */
+export const HRA_50_CITIES = ['Mumbai', 'Delhi', 'Kolkata', 'Chennai', 'Bengaluru', 'Hyderabad', 'Pune', 'Ahmedabad'];
+
+/** Tax on slabs, then surcharge with marginal relief, before cess. */
+function slabsWithSurcharge(taxable: number, slabs: [number, number][], surcharge: [number, number][], rebate: (tax: number) => number) {
+  const slabTax = (income: number) => {
+    let tax = 0, lower = 0;
+    for (const [upper, rate] of slabs) {
+      if (income > lower) tax += (Math.min(income, upper) - lower) * rate;
+      lower = upper;
+    }
+    return tax;
+  };
+  let tax = rebate(slabTax(taxable));
+  for (let i = surcharge.length - 1; i >= 0; i--) {
+    const [threshold, rate] = surcharge[i];
+    if (taxable > threshold) {
+      const lowerRate = i > 0 ? surcharge[i - 1][1] : 0;
+      tax = Math.min(tax * (1 + rate), slabTax(threshold) * (1 + lowerRate) + (taxable - threshold));
+      break;
+    }
+  }
+  return tax;
+}
+
+/** Income tax under the old regime, with the 87A rebate, surcharge (marginal relief) and 4% cess. */
+export function oldRegimeTax(taxable: number, age: AgeGroup = 'below60'): number {
+  if (taxable <= 0) return 0;
+  const tax = slabsWithSurcharge(taxable, OLD_REGIME.slabs[age], OLD_REGIME.surcharge,
+    (t) => (taxable <= OLD_REGIME.rebateLimit ? Math.max(0, t - OLD_REGIME.rebateMax) : t));
+  return round(tax * (1 + RULES.cess));
+}
+
+/** Slab-by-slab tax (before rebate, surcharge and cess), for showing the working. */
+export function slabBreakdown(taxable: number, slabs: [number, number][]) {
+  const rows: { from: number; to: number; rate: number; tax: number }[] = [];
+  let lower = 0;
+  for (const [upper, rate] of slabs) {
+    if (taxable > lower) rows.push({ from: lower, to: Math.min(taxable, upper), rate, tax: round((Math.min(taxable, upper) - lower) * rate) });
+    lower = upper;
+  }
+  return rows;
+}
+
+export type HraInput = { salary: number; hra: number; rent: number; city50: boolean };
+
+/** Exempt HRA = least of: HRA received, rent − 10% of salary, 50% / 40% of salary. Salary = basic + DA. Same period for all. */
+export function hraExemption({ salary, hra, rent, city50 }: HraInput) {
+  const actual = round(hra);
+  const rentMinus10 = round(Math.max(0, rent - 0.1 * salary));
+  const share = round((city50 ? 0.5 : 0.4) * salary);
+  const exempt = Math.max(0, Math.min(actual, rentMinus10, share));
+  return { actual, rentMinus10, share, exempt, taxable: round(hra - exempt) };
+}
+
+export type RegimeInput = {
+  gross: number; age: AgeGroup; hraExempt: number; sec80C: number; sec80DSelf: number; sec80DParents: number;
+  homeLoanInterest: number; nps80CCD1B: number; professionalTax: number;
+};
+
+/** Annual tax under both regimes for a salaried person. Old regime takes the deductions; the new one only the standard deduction. */
+export function compareRegimes(input: RegimeInput) {
+  const l = OLD_REGIME.limits;
+  const pos = (value: number) => Math.max(0, value || 0);
+  const oldDeductions = {
+    standard: OLD_REGIME.standardDeduction,
+    hra: pos(input.hraExempt),
+    professionalTax: Math.min(pos(input.professionalTax), l.professionalTax),
+    sec80C: Math.min(pos(input.sec80C), l.sec80C),
+    sec80D: Math.min(pos(input.sec80DSelf), input.age === 'below60' ? l.sec80DSelf : l.sec80DSelfSenior) + Math.min(pos(input.sec80DParents), l.sec80DParents),
+    homeLoan: Math.min(pos(input.homeLoanInterest), l.homeLoanInterest),
+    nps: Math.min(pos(input.nps80CCD1B), l.nps80CCD1B),
+  };
+  const oldTaxable = Math.max(0, input.gross - Object.values(oldDeductions).reduce((sum, value) => sum + value, 0));
+  const newTaxable = Math.max(0, input.gross - RULES.standardDeduction);
+  const oldTax = oldRegimeTax(oldTaxable, input.age);
+  const newTax = incomeTax(newTaxable);
+  return {
+    old: { taxable: round(oldTaxable), tax: oldTax, monthly: round(oldTax / 12), deductions: oldDeductions },
+    new: { taxable: round(newTaxable), tax: newTax, monthly: round(newTax / 12) },
+    better: newTax <= oldTax ? ('new' as const) : ('old' as const),
+    saving: Math.abs(oldTax - newTax),
+  };
+}

@@ -86,11 +86,11 @@ const TOOLS_LIST: Tool[] = [
     slug: 'gratuity-calculator', calc: 'gratuity', lang: 'en', altPath: '/hi/gratuity-calculator',
     name: 'Gratuity calculator',
     short: 'Gratuity amount and eligibility for permanent and fixed-term staff.',
-    title: 'Gratuity Calculator: Formula, Eligibility & Amount',
+    title: 'Gratuity Calculator: Formula, Eligibility & the 1-Year Rule',
     description: 'Free gratuity calculator: gratuity = last wage × 15 × years ÷ 26. Check eligibility for permanent (5 years) and fixed-term (1 year) employees under the labour codes.',
     h1: 'Gratuity calculator',
     intro: 'Enter your last monthly basic + DA and years of service to see your gratuity amount and whether you are eligible.',
-    keywords: ['gratuity calculator', 'gratuity calculation formula', 'gratuity eligibility', 'gratuity for fixed term employees', 'how to calculate gratuity', 'gratuity calculator India'],
+    keywords: ['gratuity calculator', 'gratuity after 1 year', 'gratuity new rules', 'gratuity calculation formula', 'gratuity eligibility', 'gratuity for fixed term employees', 'how to calculate gratuity', 'gratuity calculator India'],
     feature: 'core-hr-software',
     sections: [
       { heading: 'Gratuity formula', body: [
@@ -103,6 +103,7 @@ const TOOLS_LIST: Tool[] = [
       ] },
     ],
     faqs: [
+      { q: 'Is gratuity now paid after 1 year for everyone?', a: `No. The one-year rule in the Code on Social Security is for fixed-term (contract) employees, who get gratuity pro rata after ${RULES.gratuityYearsFixedTerm} year. Permanent employees still need ${RULES.gratuityYearsPermanent} years of continuous service, except on death or disablement. Many news headlines missed this difference.` },
       { q: 'Is gratuity paid before 5 years?', a: 'For permanent employees, generally no, except on death or disablement. Fixed-term employees are eligible after one year of service under the Code on Social Security.' },
       { q: 'Which salary is used for gratuity?', a: 'The last drawn basic + DA. Under the labour codes, this cannot be less than half of total pay.' },
       { q: 'What is the maximum gratuity?', a: `Gratuity is capped at ₹${(RULES.gratuityCap / 100_000).toFixed(0)} lakh.` },

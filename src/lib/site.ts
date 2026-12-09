@@ -11,6 +11,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://greenhr.in
 export const TRIAL_URL = 'https://greencall.in/company_registration.aspx';
 /** Length of the free trial, in days (shown on buttons). */
 export const TRIAL_DAYS = 7;
+/** WhatsApp number for the "chat with us" button after a demo request, digits with country code (e.g. 919560406444). Empty = button hidden. */
+export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, '');
 
 /** App logins (from the GreenHR team, Dec 2026). */
 export const LOGINS = [

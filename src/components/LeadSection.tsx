@@ -1,7 +1,6 @@
 import { Check, Mail, Phone } from 'lucide-react';
-import { LEAD_INTERESTS } from '@/lib/features';
-import { BRAND } from '@/lib/site';
-import { LeadForm } from './LeadForm';
+import { BRAND, WHATSAPP_NUMBER } from '@/lib/site';
+import { QuickDemoForm } from './QuickDemoForm';
 
 const COPY = {
   en: { eyebrow: 'Free demo', title: 'See GreenHR on your own data', text: 'A walkthrough built around your shifts, leave rules and salary structures. No obligation.',
@@ -30,7 +29,7 @@ export function LeadSection({ interest, lang = 'en', title }: { interest?: strin
             <a href={`mailto:${BRAND.email}`} className="flex items-center gap-2 hover:text-white" data-track="email_click"><Mail className="h-4 w-4" aria-hidden />{BRAND.email}</a>
           </div>
         </div>
-        <div className="text-ink"><LeadForm interests={LEAD_INTERESTS} defaultInterest={interest} lang={lang} /></div>
+        <div className="text-ink"><QuickDemoForm defaultInterest={interest} lang={lang} whatsapp={WHATSAPP_NUMBER} /></div>
       </div>
     </section>
   );

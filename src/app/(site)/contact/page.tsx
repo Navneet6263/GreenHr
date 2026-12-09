@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import { CalendarCheck, Mail, MapPin, MessageSquare, Phone, PlayCircle, Rocket } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
-import { LeadForm } from '@/components/LeadForm';
+import { QuickDemoForm } from '@/components/QuickDemoForm';
 import { PageHero } from '@/components/PageHero';
-import { LEAD_INTERESTS } from '@/lib/features';
 import { og } from '@/lib/meta';
 import { breadcrumbLd } from '@/lib/schema';
-import { BRAND, TRIAL_URL } from '@/lib/site';
+import { BRAND, TRIAL_URL, WHATSAPP_NUMBER } from '@/lib/site';
 
 const DESCRIPTION = `Book a free GreenHR HRMS demo, or talk to the team in Noida. Call ${BRAND.phone} or email ${BRAND.email}.`;
 
@@ -39,7 +38,7 @@ export default function ContactPage() {
         subtitle="Share a few details and the GreenHR team will call you to plan a demo around your shifts, leave rules and salary structures."
         points={['Payroll with PF, ESIC, PT, TDS', 'Face & geo-fenced attendance', 'Labour-code ready']}
         actions={<p className="text-sm text-ink-soft">Prefer to try it yourself? <a href={TRIAL_URL} target="_blank" rel="noopener" className="font-semibold text-brand" data-track="trial_click">Start a 7-day free trial →</a></p>}
-        aside={<LeadForm interests={LEAD_INTERESTS} />} />
+        aside={<QuickDemoForm whatsapp={WHATSAPP_NUMBER} />} />
 
       <section className="py-20">
         <div className="wrap">

@@ -98,3 +98,7 @@ body { background: #ffffff; color: var(--color-ink); }
   }
   .print-area { width: 100% !important; padding: 14mm !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* One-question-at-a-time form: each step slides in. */
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [class*='animate-[fade-up'] { animation: none !important; } }

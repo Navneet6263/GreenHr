@@ -30,8 +30,8 @@ const FAQS: Faq[] = [
 ];
 
 const SOURCES = [
-  { label: 'Business Today: draft Income-tax Rules 2026 and HRA', href: 'https://www.businesstoday.in/personal-finance/tax/story/draft-income-tax-rules-2026-whats-changing-in-hra-exemption-for-salaried-employees-515538-2026-02-10' },
-  { label: 'Moneylife: HRA exemption extended to 8 cities from 1 April', href: 'https://www.moneylife.in/article/new-income-tax-rules-from-1st-april-hra-exemption-extended-to-8-cities-fewer-forms-but-landlord-disclosure-now-mandatory/79998.html' },
+  { label: 'CBDT: Income-tax Rules, 2026 (notified 20 March 2026, in force from 1 April 2026)', href: 'https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf' },
+  { label: 'Income Tax Department: salaried individuals (exemptions and regimes)', href: 'https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1' },
 ];
 
 export default function HraPage() {

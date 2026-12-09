@@ -41,8 +41,9 @@ const FAQS: Faq[] = [
 ];
 
 const SOURCES = [
-  { label: 'Bajaj Finserv: income tax slabs FY 2026-27, old and new regime', href: 'https://www.bajajfinserv.in/investments/income-tax-slabs' },
-  { label: 'Business Today: income tax slabs FY 2026-27 under the new rules', href: 'https://www.businesstoday.in/personal-finance/tax/story/income-tax-slabs-fy-2026-27-will-rates-change-from-april-1-under-new-tax-rules-details-523303-2026-04-01' },
+  { label: 'Income Tax Department: tax slabs and rebate for salaried individuals', href: 'https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1' },
+  { label: 'Income Tax Department: senior and super senior citizens', href: 'https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2' },
+  { label: 'Income Tax India: deductions allowable to taxpayers', href: 'https://wm.incometaxindia.gov.in/w/deductions-allowable-to-tax-payer' },
 ];
 
 export default function IncomeTaxPage() {

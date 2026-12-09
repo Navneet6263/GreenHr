@@ -51,10 +51,11 @@ const FAQS: Faq[] = [
 ];
 
 const SOURCES = [
-  { label: 'Ministry of Labour & Employment: labour codes press release (PIB)', href: 'https://labour.gov.in/sites/default/files/pib2192463.pdf' },
-  { label: 'EY: New labour codes implemented, effective 21 November 2025', href: 'https://www.ey.com/en_in/technical/alerts-hub/2025/11/new-labour-codes-implemented-across-the-country-effective-21-november-2025' },
-  { label: 'KPMG: Implementation of labour codes, what changes', href: 'https://kpmg.com/in/en/blogs/2025/12/implementation-of-labour-codes-what-changes-and-road-ahead.html' },
-  { label: 'LiveLaw: Two working days, Code on Wages and final settlement', href: 'https://www.livelaw.in/articles/two-working-days-code-wages-employee-final-settlement-552780' },
+  { label: 'PIB: Government makes the four labour codes effective (21 Nov 2025)', href: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463' },
+  { label: 'Ministry of Labour & Employment: Compliance handbook for employers under the four labour codes', href: 'https://www.labour.gov.in/static/uploads/2026/02/83978455025732b99b0165def80ab171.pdf' },
+  { label: 'Ministry of Labour & Employment: FAQs on the labour codes and central rules', href: 'https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf' },
+  { label: 'India Code: The Code on Wages, 2019 (official text)', href: 'https://www.indiacode.nic.in/handle/123456789/15793' },
+  { label: 'PIB: Gratuity for fixed-term employees under the Code on Social Security', href: 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251122702601.pdf' },
 ];
 
 export default function LabourCodesPage() {

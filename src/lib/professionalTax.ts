@@ -473,7 +473,7 @@ export const PT_STATES: PtState[] = [
     ],
     annualMax: 2500,
     act: 'Puducherry Municipalities Act, 1973 and Puducherry Village and Commune Panchayats Act, 1973 (as amended 2017)',
-    authorityUrl: 'https://pdymun.in',
+    authorityUrl: 'https://finance.py.gov.in/sites/default/files/proftaxgo04jul17.pdf',
     sourceUrls: [
       'https://finance.py.gov.in/sites/default/files/proftaxgo04jul17.pdf',
       'https://greythr.freshdesk.com/support/solutions/articles/1060000050171-what-are-the-professional-tax-slab-rates-in-puducherry-',

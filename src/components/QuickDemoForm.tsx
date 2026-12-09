@@ -29,7 +29,7 @@ const T = {
     fail: 'Could not send right now. Please call or email us.', doneTitle: 'Demo request received', doneText: (p: string) => `The GreenHR team will contact you on +91 ${p} to fix a time.`,
     wa: 'Chat with us on WhatsApp now', waText: (need: string, size: string, name: string, company: string) => `Hi GreenHR, I just booked a demo.\nNeed: ${need}\nEmployees: ${size}\nName: ${name}\nCompany: ${company}`,
     about: 'About', change: 'change',
-    voiceHint: 'Tap the mic and say it instead of typing.', listening: 'Listening… speak now', micBlocked: 'Microphone is blocked. Please type instead.', micFail: 'Didn’t catch that. Tap the mic and try again.', speak: (f: string) => `Speak ${f}`,
+    voiceHint: 'Tap the mic and say it instead of typing.', voiceAhead: 'No typing needed: you can speak your name and number in the next steps.', listening: 'Listening… speak now', micBlocked: 'Microphone is blocked. Please type instead.', micFail: 'Didn’t catch that. Tap the mic and try again.', speak: (f: string) => `Speak ${f}`,
   },
   hi: {
     eyebrow: 'एक बार में एक सवाल', step: (n: number, of: number) => `स्टेप ${n} / ${of}`,
@@ -40,7 +40,7 @@ const T = {
     fail: 'अभी भेजा नहीं जा सका। कृपया कॉल या ईमेल करें।', doneTitle: 'डेमो अनुरोध मिल गया', doneText: (p: string) => `GreenHR टीम समय तय करने के लिए +91 ${p} पर संपर्क करेगी।`,
     wa: 'अभी WhatsApp पर बात करें', waText: (need: string, size: string, name: string, company: string) => `नमस्ते GreenHR, मैंने अभी डेमो बुक किया है।\nज़रूरत: ${need}\nकर्मचारी: ${size}\nनाम: ${name}\nकंपनी: ${company}`,
     about: 'विषय', change: 'बदलें',
-    voiceHint: 'टाइप करने की जगह माइक दबाकर बोलें।', listening: 'सुन रहे हैं… अब बोलें', micBlocked: 'माइक की अनुमति बंद है। कृपया टाइप करें।', micFail: 'सुनाई नहीं दिया। माइक दबाकर फिर से बोलें।', speak: (f: string) => `${f} बोलें`,
+    voiceHint: 'टाइप करने की जगह माइक दबाकर बोलें।', voiceAhead: 'टाइप करने की ज़रूरत नहीं: अगले स्टेप में नाम और नंबर बोलकर भरें।', listening: 'सुन रहे हैं… अब बोलें', micBlocked: 'माइक की अनुमति बंद है। कृपया टाइप करें।', micFail: 'सुनाई नहीं दिया। माइक दबाकर फिर से बोलें।', speak: (f: string) => `${f} बोलें`,
   },
 };
 
@@ -198,6 +198,9 @@ export function QuickDemoForm({ defaultInterest, lang = 'en', whatsapp = '' }: {
           </div>
         )}
 
+        {canSpeak && step < 2 && (
+          <p className="mt-4 flex items-center gap-2 rounded-xl bg-brand-soft px-3 py-2 text-xs text-brand-dark"><Mic className="h-4 w-4 shrink-0" aria-hidden />{t.voiceAhead}</p>
+        )}
         {canSpeak && (step === 2 || step === 3) && (
           <p className={`mt-3 flex items-center gap-1.5 text-xs ${voice === 'listening' ? 'font-semibold text-accent' : 'text-ink-soft'}`}>
             <Mic className="h-3.5 w-3.5 shrink-0" aria-hidden />{voice === 'listening' ? t.listening : voice === 'blocked' ? t.micBlocked : voice === 'failed' ? t.micFail : t.voiceHint}

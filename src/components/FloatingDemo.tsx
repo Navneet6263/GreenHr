@@ -47,15 +47,19 @@ export function FloatingDemo({ whatsapp }: { whatsapp: string }) {
     <div className="print:hidden">
       {open && (
         <div role="dialog" aria-label={hi ? 'फ्री डेमो बुक करें' : 'Book a free demo'}
-          className="fixed inset-x-3 bottom-24 z-30 max-h-[calc(100dvh-8rem)] animate-[fade-up_.25s_ease-out] overflow-y-auto rounded-3xl sm:inset-x-auto sm:right-6 sm:w-[400px]">
-          <div className="flex items-center justify-between rounded-t-3xl bg-navy px-5 py-4 text-white">
+          // Never taller than the space between the header (launch bar + header ≈ 100px) and the button, so the title bar is
+          // always visible below the header; only the form scrolls on short screens. Stays under the header and mobile menu.
+          className="fixed inset-x-3 bottom-24 z-30 flex max-h-[calc(100dvh-12.75rem)] animate-[fade-up_.25s_ease-out] flex-col overflow-hidden rounded-3xl shadow-2xl shadow-navy/25 sm:inset-x-auto sm:right-6 sm:w-[400px]">
+          <div className="flex shrink-0 items-center justify-between bg-navy px-5 py-4 text-white">
             <div>
               <p className="font-semibold">{hi ? 'फ्री डेमो बुक करें' : 'Book a free demo'}</p>
               <p className="text-xs text-white/70">{hi ? '4 छोटे सवाल, 1 मिनट से कम' : '4 quick questions, under a minute'}</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid h-8 w-8 place-items-center rounded-full text-white/80 hover:bg-white/10 hover:text-white"><X className="h-4 w-4" aria-hidden /></button>
           </div>
-          <div className="[&>form]:rounded-t-none [&>div]:rounded-t-none"><QuickDemoForm lang={hi ? 'hi' : 'en'} whatsapp={whatsapp} /></div>
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-white [&>form]:rounded-none [&>form]:border-0 [&>form]:shadow-none [&>div]:rounded-none [&>div]:border-0 [&>div]:shadow-none">
+            <QuickDemoForm lang={hi ? 'hi' : 'en'} whatsapp={whatsapp} />
+          </div>
         </div>
       )}
 

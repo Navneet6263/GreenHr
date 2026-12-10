@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, BookOpenCheck, Check, ExternalLink, Scale } from 'lucide-react';
+import { JumpLinks } from '@/components/article/JumpLinks';
+import { ReadingProgress } from '@/components/article/ReadingProgress';
 import { JsonLd } from '@/components/JsonLd';
 import { FactTiles, PageHero } from '@/components/PageHero';
 import { FaqList, LinkGrid } from '@/components/Sections';
@@ -81,7 +83,9 @@ export default function LabourCodesPage() {
           { value: '50%', label: 'minimum wage share of pay' },
         ]} />} />
 
-      <section className="py-16">
+      <ReadingProgress />
+      <JumpLinks items={[{ id: 'codes', label: 'The four codes' }, { id: 'changes', label: '9 changes for HR' }, { id: 'example', label: '50% wage example' }, { id: 'faq', label: 'Questions' }, { id: 'sources', label: 'Sources' }]} />
+      <section id="codes" className="scroll-mt-24 py-16">
         <div className="wrap">
           <h2 className="h2">The four codes in one minute</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -95,12 +99,12 @@ export default function LabourCodesPage() {
         </div>
       </section>
 
-      <section className="cv-auto bg-canvas py-16">
+      <section id="changes" className="cv-auto scroll-mt-24 bg-canvas py-16">
         <div className="wrap">
           <h2 className="h2 max-w-2xl">Nine changes HR has to act on</h2>
           <ol className="mt-8 space-y-4">
             {CHANGES.map((change, index) => (
-              <li key={change.title} className="grid gap-4 rounded-2xl border border-line bg-white p-6 md:grid-cols-[auto_1fr_1fr]">
+              <li key={change.title} className="reveal grid gap-4 rounded-2xl border border-line bg-white p-6 md:grid-cols-[auto_1fr_1fr]">
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-sm font-bold text-white">{index + 1}</span>
                 <div>
                   <h3 className="font-semibold text-ink">{change.title}</h3>
@@ -113,7 +117,7 @@ export default function LabourCodesPage() {
         </div>
       </section>
 
-      <section className="cv-auto py-16">
+      <section id="example" className="cv-auto scroll-mt-24 py-16">
         <div className="wrap grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="eyebrow">Worked example</p>
@@ -151,9 +155,9 @@ export default function LabourCodesPage() {
         </div>
       </section>
 
-      <div className="bg-canvas"><FaqList faqs={FAQS} title="New labour codes: questions from HR" /></div>
+      <div className="bg-canvas"><FaqList id="faq" faqs={FAQS} title="New labour codes: questions from HR" /></div>
 
-      <section className="cv-auto py-12">
+      <section id="sources" className="cv-auto scroll-mt-24 py-12">
         <div className="wrap">
           <h2 className="text-lg font-semibold text-ink">Sources</h2>
           <p className="mt-1 text-sm text-ink-soft">Last checked {UPDATED}. Central and state rules are still being notified; we update this page as they come out.</p>

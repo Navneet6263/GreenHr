@@ -45,6 +45,7 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/offer-letter-format` | offer letter format | Offer Letter Format: Free Template You Can Fill & Print \| GreenHR |
 | `/new-labour-codes` | new labour codes | New Labour Codes: What Changes for Employers and HR \| GreenHR |
 | `/how-to-choose-hrms-software` | how to choose HRMS software | How to Choose HRMS Software in India: Checklist & Questions \| GreenHR |
+| `/hr-glossary` | HR glossary | HR Glossary: 38 HR & Payroll Terms Explained \| GreenHR |
 | `/professional-tax` | professional tax slab | Professional Tax Slab Rates by State (FY 2026-27) \| GreenHR |
 | `/professional-tax/andhra-pradesh` | professional tax in Andhra Pradesh | Professional Tax in Andhra Pradesh: Slab Rates FY 2026-27 |
 | `/professional-tax/assam` | professional tax in Assam | Professional Tax in Assam: Slab Rates FY 2026-27 |

@@ -13,7 +13,8 @@ export function LocationHero({ photo, crumbs, chip, title, intro, points, aside 
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white">
-      {photo && <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="-z-20 object-cover" />}
+      {/* Sits under a 90% navy overlay, so a smaller file looks the same and loads much faster (LCP on phones). */}
+      {photo && <Image src={photo.src} alt={photo.alt} fill priority fetchPriority="high" sizes="(max-width: 768px) 50vw, 75vw" className="-z-20 object-cover" />}
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/90 to-navy/55" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-navy to-transparent" />
       <div className="wrap grid items-center gap-12 pt-10 pb-28 sm:pt-14 sm:pb-36 lg:grid-cols-[1.1fr_1fr]">
@@ -111,7 +112,7 @@ export function ChallengeGrid({ title, challenges }: { title: string; challenges
 /** Photo card linking to a city or state page. */
 export function PhotoCard({ href, photo, title, subtitle, badge }: { href: string; photo?: CityPhoto; title: string; subtitle?: string; badge?: string }) {
   return (
-    <Link href={href} className="group relative block aspect-4/3 overflow-hidden rounded-2xl bg-navy ring-1 ring-line">
+    <Link href={href} className="reveal group relative block aspect-4/3 overflow-hidden rounded-2xl bg-navy ring-1 ring-line">
       {photo && <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-105" />}
       <div aria-hidden className="absolute inset-0 bg-linear-to-t from-navy via-navy/45 to-navy/10" />
       {badge && <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-brand-dark shadow"><Check className="h-3 w-3" aria-hidden />{badge}</span>}

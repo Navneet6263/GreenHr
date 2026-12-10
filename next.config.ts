@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['mssql', 'tedious'],
   // Images are resized ahead of time (npm run images) and picked by our own loader: Next's on-demand optimizer
   // stalled on some sizes (first request for a 640px city photo never finished).
-  images: { loader: 'custom', loaderFile: './src/lib/imageLoader.ts' },
+  // 480 added so phones can pick the 480px city photo (most sit under a dark overlay).
+  images: { loader: 'custom', loaderFile: './src/lib/imageLoader.ts', deviceSizes: [480, 640, 750, 828, 1080, 1200, 1920] },
   // Old greencall.in HRMS URLs should 301 here once this site is live (set that up on the old server).
   // Old or mistyped URLs people (or Google) may still have. Permanent redirect, so search engines drop the old URL.
   async redirects() {

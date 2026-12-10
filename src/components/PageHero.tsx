@@ -72,7 +72,7 @@ export function IconCards({ items, columns = 3 }: { items: { href: string; icon:
   return (
     <div className={`grid gap-4 ${cols}`}>
       {items.map((item) => (
-        <Link key={item.href} href={item.href} className="group relative flex flex-col rounded-2xl border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-xl hover:shadow-navy/5">
+        <Link key={item.href} href={item.href} className="reveal group relative flex flex-col rounded-2xl border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-xl hover:shadow-navy/5">
           {item.tag && <span className="absolute top-5 right-5 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-200">{item.tag}</span>}
           <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand transition group-hover:bg-brand group-hover:text-white">{item.icon}</span>
           <h3 className="mt-5 text-lg font-semibold text-ink">{item.title}</h3>

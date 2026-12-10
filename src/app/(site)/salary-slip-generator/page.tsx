@@ -52,7 +52,7 @@ const FAQS: Faq[] = [
 export default function SalarySlipPage() {
   const appLd = {
     '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Salary slip generator', url: `${SITE_URL}${PATH}`, description: DESCRIPTION, inLanguage: 'en-IN',
-    applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true, dateModified: RULES.checkedOn, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
     publisher: { '@id': `${SITE_URL}/#organization` },
   };
   return (

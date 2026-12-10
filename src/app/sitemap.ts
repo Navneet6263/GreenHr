@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/offer-letter-format', 0.8),
     page('/new-labour-codes', 0.8),
     page('/how-to-choose-hrms-software', 0.8),
+    page('/hr-glossary', 0.7),
     page('/professional-tax', 0.8),
     ...PT_STATES.map((state) => page(`/professional-tax/${state.slug}`, state.levies ? 0.7 : 0.5)),
     page('/hrms-software', 0.8),

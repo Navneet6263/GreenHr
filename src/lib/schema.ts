@@ -1,5 +1,5 @@
 import type { Faq } from './features';
-import { BRAND, SITE_URL } from './site';
+import { APP_LINKS, BRAND, SITE_URL } from './site';
 
 // Structured data (JSON-LD). Google uses it for rich results and to understand who runs the site.
 
@@ -17,8 +17,26 @@ export const organizationLd = () => ({
     '@type': 'PostalAddress', streetAddress: BRAND.address.street, addressLocality: BRAND.address.city,
     addressRegion: BRAND.address.region, postalCode: BRAND.address.postalCode, addressCountry: BRAND.address.country,
   },
-  sameAs: [BRAND.companyUrl],
+  contactPoint: [{ '@type': 'ContactPoint', telephone: BRAND.phone, email: BRAND.email, contactType: 'customer support', areaServed: 'IN' },
+    { '@type': 'ContactPoint', telephone: BRAND.phone, email: BRAND.email, contactType: 'sales', areaServed: 'IN' }],
+  // Official profiles of the same company and product, so Google can tie them together.
+  sameAs: [BRAND.companyUrl, APP_LINKS.android, APP_LINKS.ios],
 });
+
+/** The GreenHR employee app on Google Play and the App Store. */
+export const mobileAppLd = () => [
+  { os: 'ANDROID', url: APP_LINKS.android },
+  { os: 'IOS', url: APP_LINKS.ios },
+].map((app) => ({
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: `${BRAND.name} employee app`,
+  operatingSystem: app.os,
+  applicationCategory: 'BusinessApplication',
+  url: app.url,
+  description: 'Face-verified attendance, leave, payslips and HR requests for GreenHR employees.',
+  publisher: { '@id': `${SITE_URL}/#organization` },
+}));
 
 export const websiteLd = () => ({
   '@context': 'https://schema.org',

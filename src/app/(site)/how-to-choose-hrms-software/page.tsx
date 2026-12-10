@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ClipboardCheck, MessageSquareQuote, TriangleAlert } from 'lucide-react';
+import { JumpLinks } from '@/components/article/JumpLinks';
+import { ReadingProgress } from '@/components/article/ReadingProgress';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHero } from '@/components/PageHero';
 import { FaqList, LinkGrid } from '@/components/Sections';
@@ -74,12 +76,14 @@ export default function ChooseHrmsPage() {
         subtitle="Every vendor’s demo looks good. This guide helps you see past it: what to check, what to ask in the demo, the warning signs, and how to run a trial that tells you something."
         points={['10-point checklist', 'Questions for the demo', 'Red flags to watch']} />
 
-      <section className="py-16">
+      <ReadingProgress />
+      <JumpLinks items={[{ id: 'checklist', label: '10-point checklist' }, { id: 'demo-questions', label: 'Demo questions & red flags' }, { id: 'faq', label: 'Questions' }]} />
+      <section id="checklist" className="scroll-mt-24 py-16">
         <div className="wrap">
           <h2 className="h2">The 10-point checklist</h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-2">
             {CHECKLIST.map(([title, text], index) => (
-              <li key={title} className="flex gap-4 rounded-2xl border border-line bg-white p-6">
+              <li key={title} className="reveal flex gap-4 rounded-2xl border border-line bg-white p-6">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white">{index + 1}</span>
                 <div><h3 className="font-semibold text-ink">{title}</h3><p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{text}</p></div>
               </li>
@@ -88,7 +92,7 @@ export default function ChooseHrmsPage() {
         </div>
       </section>
 
-      <section className="cv-auto bg-canvas py-16">
+      <section id="demo-questions" className="cv-auto scroll-mt-24 bg-canvas py-16">
         <div className="wrap grid gap-8 lg:grid-cols-2">
           <div className="rounded-3xl border border-line bg-white p-7">
             <p className="flex items-center gap-2 font-semibold text-ink"><MessageSquareQuote className="h-5 w-5 text-brand" aria-hidden />Ask these in every demo</p>
@@ -123,7 +127,7 @@ export default function ChooseHrmsPage() {
         </div>
       </section>
 
-      <div className="bg-canvas"><FaqList faqs={FAQS} title="Choosing HRMS software: questions" /></div>
+      <div className="bg-canvas"><FaqList id="faq" faqs={FAQS} title="Choosing HRMS software: questions" /></div>
       <LinkGrid title="Useful next reads" links={[
         { href: '/features', label: 'GreenHR features', text: 'Every module, in one system.' },
         { href: '/free-hrms-software', label: 'Free HRMS software', text: `Every module free for ${TRIAL_DAYS} days.` },

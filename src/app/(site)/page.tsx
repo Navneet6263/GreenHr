@@ -14,7 +14,7 @@ import { PhotoCard } from '@/components/location/LocationParts';
 import { cityBySlug, cityPath, photoFor, ptBadge } from '@/lib/locations';
 
 const HOME_CITIES = ['noida', 'mumbai', 'bengaluru', 'hyderabad'];
-import { faqLd, softwareLd } from '@/lib/schema';
+import { faqLd, mobileAppLd, softwareLd } from '@/lib/schema';
 import { BRAND } from '@/lib/site';
 import { TOOLS } from '@/lib/tools';
 
@@ -30,7 +30,7 @@ export default function HomePage() {
   const showcase = SHOWCASE.map((slug) => featureBySlug(slug)).filter((item): item is Feature => Boolean(item));
   return (
     <>
-      <JsonLd data={[softwareLd(HOME_DESCRIPTION, '/', FEATURES.map((item) => item.name)), faqLd(HOME_FAQS)]} />
+      <JsonLd data={[softwareLd(HOME_DESCRIPTION, '/', FEATURES.map((item) => item.name)), faqLd(HOME_FAQS), ...mobileAppLd()]} />
 
       <section className="relative overflow-hidden">
         <div aria-hidden className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" style={gridBg} />

@@ -47,6 +47,7 @@ export const MENU: MenuSection[] = [
         { href: '/offer-letter-format', label: 'Offer letter format', text: 'An offer letter, ready to print.' },
         { href: '/new-labour-codes', label: 'New labour codes guide', text: 'What changed for employers.' },
         { href: '/how-to-choose-hrms-software', label: 'How to choose HRMS', text: 'Checklist and demo questions.' },
+        { href: '/hr-glossary', label: 'HR glossary', text: 'CTC, LOP, UAN and more, in plain words.' },
         { href: '/free-hrms-software', label: 'Free HRMS software', text: 'Every module free for 7 days.' },
       ] },
       { title: 'हिंदी में', links: HINDI_TOOLS.map((tool) => ({ href: `/hi/${tool.slug}`, label: tool.name })) },

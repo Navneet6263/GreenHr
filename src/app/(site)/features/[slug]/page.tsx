@@ -9,7 +9,7 @@ import { CtaButtons, Crumbs, FaqList, LinkGrid } from '@/components/Sections';
 import { FEATURES, featureBySlug } from '@/lib/features';
 import { INDUSTRIES } from '@/lib/industries';
 import { og } from '@/lib/meta';
-import { breadcrumbLd, faqLd, softwareLd } from '@/lib/schema';
+import { breadcrumbLd, faqLd, mobileAppLd, softwareLd } from '@/lib/schema';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -38,7 +38,7 @@ export default async function FeaturePage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={[softwareLd(feature.description, path, feature.points.map((point) => point.title)), faqLd(feature.faqs),
+      <JsonLd data={[softwareLd(feature.description, path, feature.points.map((point) => point.title)), faqLd(feature.faqs), ...(feature.slug === 'employee-self-service-portal' ? mobileAppLd() : []),
         breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features' }, { name: feature.name, path }])]} />
 
       <section className="relative overflow-hidden bg-linear-to-b from-brand-soft via-white to-white">

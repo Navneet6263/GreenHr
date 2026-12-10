@@ -104,3 +104,12 @@ body { background: #ffffff; color: var(--color-ink); }
 /* Floating "Book a demo" button: rests, then gives a small double bounce every 6 seconds. */
 @keyframes nudge { 0%, 78%, 100% { transform: translateY(0); } 84% { transform: translateY(-10px); } 90% { transform: translateY(0); } 95% { transform: translateY(-5px); } }
 @media (prefers-reduced-motion: reduce) { [class*='animate-[fade-up'], [class*='animate-[nudge'], .animate-ping { animation: none !important; } }
+
+/* ---- scroll reveal: cards fade up as they enter the screen (Chrome/Edge 115+; other browsers just show them) ---- */
+@keyframes reveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal, .card { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@media print { .reveal, .card { animation: none !important; opacity: 1 !important; transform: none !important; } }

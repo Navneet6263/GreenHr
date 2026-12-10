@@ -49,7 +49,7 @@ const SOURCES = [
 export default function IncomeTaxPage() {
   const appLd = {
     '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Income tax calculator', url: `${SITE_URL}${PATH}`, description: DESCRIPTION, inLanguage: 'en-IN',
-    applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, dateModified: RULES.checkedOn, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
     publisher: { '@id': `${SITE_URL}/#organization` },
   };
   return (

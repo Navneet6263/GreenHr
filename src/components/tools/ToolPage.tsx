@@ -60,7 +60,7 @@ export function ToolPage({ slug, lang = 'en' }: { slug: string; lang?: Lang }) {
   const siblings = (lang === 'hi' ? HINDI_TOOLS : TOOLS).filter((item) => item.slug !== slug);
   const appLd = {
     '@context': 'https://schema.org', '@type': 'WebApplication', name: tool.name, url: `${SITE_URL}${path}`, description: tool.description, inLanguage: lang === 'hi' ? 'hi-IN' : 'en-IN',
-    applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, dateModified: RULES.checkedOn, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
     publisher: { '@id': `${SITE_URL}/#organization` },
   };
   return (

@@ -29,10 +29,10 @@ const FAQ_COPY = {
 };
 
 /** FAQ: heading + help on the left, accordion cards on the right. <details> keeps every answer in the HTML for Google, with no JavaScript. */
-export function FaqList({ faqs, title = 'Frequently asked questions', lang = 'en' }: { faqs: Faq[]; title?: string; lang?: 'en' | 'hi' }) {
+export function FaqList({ faqs, title = 'Frequently asked questions', lang = 'en', id }: { faqs: Faq[]; title?: string; lang?: 'en' | 'hi'; id?: string }) {
   const t = FAQ_COPY[lang];
   return (
-    <section className="py-20">
+    <section id={id} className="scroll-mt-24 py-20">
       <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <p className="eyebrow">{t.eyebrow}</p>
@@ -45,7 +45,7 @@ export function FaqList({ faqs, title = 'Frequently asked questions', lang = 'en
         </div>
         <div className="space-y-3">
           {faqs.map((item, index) => (
-            <details key={item.q} open={index === 0} className="group rounded-2xl border border-line bg-white px-5 transition open:border-brand/30 open:shadow-lg open:shadow-navy/5 sm:px-6">
+            <details key={item.q} open={index === 0} className="reveal group rounded-2xl border border-line bg-white px-5 transition open:border-brand/30 open:shadow-lg open:shadow-navy/5 sm:px-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left font-semibold text-ink [&::-webkit-details-marker]:hidden">
                 <span>{item.q}</span>
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-soft text-brand transition group-open:rotate-45 group-open:bg-brand group-open:text-white" aria-hidden>
@@ -79,7 +79,7 @@ export function LinkGrid({ title, links }: { title: string; links: { href: strin
         <h2 className="h2 mb-6">{title}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="group block rounded-2xl border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-xl hover:shadow-navy/5">
+            <Link key={link.href} href={link.href} className="reveal group block rounded-2xl border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-xl hover:shadow-navy/5">
               <p className="flex items-center justify-between gap-3 font-semibold text-ink">{link.label}<span className="text-brand transition group-hover:translate-x-1" aria-hidden>→</span></p>
               {link.text && <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{link.text}</p>}
             </Link>

@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
     return [
       { source: '/pricing', destination: '/contact', permanent: true },
       { source: '/pricing/:path*', destination: '/contact', permanent: true },
+      // URLs of the previous owner's site on this domain (a PHP site, until about 2023), so any old links land on a real page.
+      { source: '/index.php/custom/index', destination: '/', permanent: true },
+      { source: '/index.php/custom/features', destination: '/features', permanent: true },
+      { source: '/index.php/custom/contact', destination: '/contact', permanent: true },
+      { source: '/index.php/custom/pricing', destination: '/contact', permanent: true },
+      { source: '/index.php/:path*', destination: '/', permanent: true },
+      { source: '/index.php', destination: '/', permanent: true },
       // Free trial = company registration for now (it emails the login ID and password). Temporary, so the
       // /start-free-trial page can come back when the registration API is ready. Keep in sync with TRIAL_URL in src/lib/site.ts.
       { source: '/start-free-trial', destination: 'https://greencall.in/company_registration.aspx', permanent: false },

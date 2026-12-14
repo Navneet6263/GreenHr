@@ -5,8 +5,10 @@
 # files planted on it (/byidsbaa.php, /.well-known/otreqhxh.php, /index.html.bak.bak). Source: Moz Link Explorer,
 # December 2026. The new site returns "410 Gone" for those URLs.
 #
-# Kept on purpose (NOT disavowed): greencall.in (our own company), beetroopshr.com (check it first; disavow only if spammy).
+# Kept on purpose (NOT disavowed): greencall.in (our own company).
+# beetroopshr.com added Dec 2026: the site does not load and its DNS does not answer, so its link has no value.
 
 domain:asianeuro.review
 domain:bbwdesires.review
 domain:8coint.com
+domain:beetroopshr.com

@@ -9,7 +9,7 @@ import { featureBySlug } from '@/lib/features';
 import { og } from '@/lib/meta';
 import { breadcrumbLd, faqLd } from '@/lib/schema';
 import { SITE_URL } from '@/lib/site';
-import { HINDI_TOOLS, TOOLS, toolBySlug, type Tool } from '@/lib/tools';
+import { HINDI_EXTRA_TOOLS, HINDI_TOOLS, TOOLS, toolBySlug, type Tool } from '@/lib/tools';
 import { EsiCalculator, GratuityCalculator, PfCalculator, SalaryCalculator } from './Calculators';
 
 type Lang = 'en' | 'hi';
@@ -94,7 +94,8 @@ export function ToolPage({ slug, lang = 'en' }: { slug: string; lang?: Lang }) {
       </article>
 
       <FaqList faqs={tool.faqs} title={`${tool.name}: ${ui.faqs}`} lang={lang} />
-      <LinkGrid title={ui.more} links={siblings.map((item) => ({ href: pathOf(item), label: item.name, text: item.short }))} />
+      <LinkGrid title={ui.more} links={[...siblings.map((item) => ({ href: pathOf(item), label: item.name, text: item.short })),
+        ...(lang === 'hi' ? HINDI_EXTRA_TOOLS.map((item) => ({ href: `/hi/${item.slug}`, label: item.name, text: item.short })) : [])]} />
       <CtaBand title={ui.ctaTitle} text={ui.ctaText} />
     </div>
   );

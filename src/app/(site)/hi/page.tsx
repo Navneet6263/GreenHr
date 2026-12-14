@@ -10,7 +10,7 @@ import { featureBySlug } from '@/lib/features';
 import { HI_FAQS, HI_FEATURES, HI_HOME } from '@/lib/home-hi';
 import { og } from '@/lib/meta';
 import { faqLd, softwareLd } from '@/lib/schema';
-import { HINDI_TOOLS } from '@/lib/tools';
+import { HINDI_EXTRA_TOOLS, HINDI_TOOLS } from '@/lib/tools';
 
 export const metadata: Metadata = {
   title: { absolute: `${HI_HOME.title} | GreenHR` },
@@ -63,7 +63,7 @@ export default function HindiHome() {
           <h2 className="h2 mb-2">फ्री पेरोल कैलकुलेटर हिंदी में</h2>
           <p className="mb-8 text-ink-soft">नए टैक्स साल और लेबर कोड के अनुसार अपडेटेड।</p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {HINDI_TOOLS.map((tool) => (
+            {[...HINDI_TOOLS, ...HINDI_EXTRA_TOOLS].map((tool) => (
               <Link key={tool.slug} href={`/hi/${tool.slug}`} className="card hover:border-brand">
                 <p className="flex items-center justify-between font-semibold text-ink">{tool.name}<ArrowRight className="h-4 w-4 text-brand" aria-hidden /></p>
                 <p className="mt-1 text-sm text-ink-soft">{tool.short}</p>

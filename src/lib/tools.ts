@@ -140,4 +140,9 @@ const TOOLS_LIST: Tool[] = [
 /** English tools, shown in menus and the sitemap. */
 export const TOOLS: Tool[] = TOOLS_LIST;
 export { HINDI_TOOLS };
+
+/** Hindi pages built outside the Tool template, listed wherever Hindi tools are linked. */
+export const HINDI_EXTRA_TOOLS = [
+  { slug: 'income-tax-calculator', name: 'इनकम टैक्स कैलकुलेटर', short: 'नई बनाम पुरानी व्यवस्था और हर महीने का TDS।' },
+];
 export const toolBySlug = (slug: string, lang: 'en' | 'hi' = 'en') => (lang === 'hi' ? HINDI_TOOLS : TOOLS).find((item) => item.slug === slug);

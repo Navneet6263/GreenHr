@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { CalendarClock, Calculator, FileSignature, FileText, HeartPulse, Home, Landmark, PiggyBank, Receipt, Scale, Sparkles, Wallet } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { FactTiles, IconCards, PageHero } from '@/components/PageHero';
-import { CtaBand, FaqList } from '@/components/Sections';
+import { CtaBand, FaqList, LinkGrid } from '@/components/Sections';
 import { esi, gratuity, inr, pfSplit, RULES, salaryBreakup } from '@/lib/calc';
 import { og } from '@/lib/meta';
 import { PT_STATES } from '@/lib/professionalTax';
 import { breadcrumbLd, faqLd } from '@/lib/schema';
-import { HINDI_TOOLS } from '@/lib/tools';
+import { HINDI_EXTRA_TOOLS, HINDI_TOOLS } from '@/lib/tools';
 
 const FY = `FY ${RULES.financialYear}`;
 const DESCRIPTION = `Free HR and payroll calculators for India, updated for ${FY}: CTC to in-hand salary, PF (EPF/EPS), gratuity, ESI and professional tax for every state.`;
@@ -119,12 +119,19 @@ export default function ToolsPage() {
         </div>
       </section>
 
+      <LinkGrid title="Guides for HR teams" links={[
+        { href: '/new-labour-codes', label: 'New labour codes guide', text: 'What changed for employers, and what to do about each change.' },
+        { href: '/how-to-choose-hrms-software', label: 'How to choose HRMS software', text: 'A 10-point checklist and the questions to ask in every demo.' },
+        { href: '/hr-glossary', label: 'HR glossary', text: 'CTC, LOP, UAN, Form 16 and more, in plain words.' },
+        { href: '/free-hrms-software', label: 'Free HRMS software', text: 'What you get free, and how to run a useful trial.' },
+      ]} />
+
       <section className="py-20" lang="hi">
         <div className="wrap">
           <h2 className="h2 mb-2">हिंदी में कैलकुलेटर</h2>
           <p className="mb-8 text-ink-soft">वही नियम, वही हिसाब, हिंदी में समझाया गया।</p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {HINDI_TOOLS.map((tool) => (
+            {[...HINDI_TOOLS, ...HINDI_EXTRA_TOOLS].map((tool) => (
               <Link key={tool.slug} href={`/hi/${tool.slug}`} className="rounded-2xl border border-line bg-white p-5 transition hover:border-brand hover:shadow-lg hover:shadow-navy/5">
                 <p className="font-semibold text-ink">{tool.name} →</p><p className="mt-1 text-sm text-ink-soft">{tool.short}</p>
               </Link>

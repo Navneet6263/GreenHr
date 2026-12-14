@@ -70,7 +70,8 @@ export default async function PtStatePage({ params }: Props) {
   if (!state) notFound();
   const c = copy(state);
   const path = `/professional-tax/${state.slug}`;
-  const others = PT_STATES.filter((item) => item.slug !== state.slug && item.levies).slice(0, 12);
+  // Every other state, so each state page links to all the rest (no page depends only on the hub for links).
+  const others = PT_STATES.filter((item) => item.slug !== state.slug);
   const qa = faqs(state);
 
   return (
@@ -120,7 +121,19 @@ export default async function PtStatePage({ params }: Props) {
         </div></section>
       )}
       <FaqList faqs={qa} title={`Professional tax in ${state.name}: FAQs`} />
-      <LinkGrid title="Professional tax in other states" links={others.map((item) => ({ href: `/professional-tax/${item.slug}`, label: item.name }))} />
+      <section className="cv-auto py-12">
+        <div className="wrap">
+          <h2 className="h2">Professional tax in other states</h2>
+          {([['States that charge professional tax', others.filter((item) => item.levies)], ['States and UTs with no professional tax', others.filter((item) => !item.levies)]] as [string, typeof others][]).map(([heading, list]) => (
+            <div key={heading} className="mt-6">
+              <p className="text-xs font-semibold tracking-wider text-ink-soft uppercase">{heading}</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {list.map((item) => <li key={item.slug}><Link href={`/professional-tax/${item.slug}`} className="inline-block rounded-full border border-line bg-white px-3 py-1.5 text-sm text-ink transition hover:border-brand hover:text-brand">{item.name}</Link></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
       <CtaBand title="Deduct PT for every state automatically" text="GreenHR payroll applies each state’s slabs, special months and annual caps." />
     </>
   );

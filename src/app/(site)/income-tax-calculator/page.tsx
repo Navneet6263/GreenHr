@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ExternalLink, Scale } from 'lucide-react';
+import { ArrowRight, ExternalLink, Languages, Scale } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHero } from '@/components/PageHero';
 import { FaqList, LinkGrid } from '@/components/Sections';
@@ -59,7 +59,8 @@ export default function IncomeTaxPage() {
         eyebrow={{ icon: <Scale className="h-3.5 w-3.5" aria-hidden />, text: `Free · ${FY} rules · old vs new` }}
         title={`Income tax calculator ${FY}: old vs new regime`}
         subtitle="Enter your yearly salary and the deductions you actually have. See the tax and monthly TDS under both regimes, which one costs less, and the slab-by-slab working."
-        points={['Both regimes side by side', 'Monthly TDS on salary', 'Deduction limits applied']} />
+        points={['Both regimes side by side', 'Monthly TDS on salary', 'Deduction limits applied']}
+        actions={<Link href="/hi/income-tax-calculator" hrefLang="hi-IN" lang="hi" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink-soft hover:border-brand hover:text-brand"><Languages className="h-3.5 w-3.5" aria-hidden />हिंदी में पढ़ें</Link>} />
 
       <section className="py-12"><div className="wrap"><IncomeTaxCalculator /></div></section>
 

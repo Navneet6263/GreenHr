@@ -4,12 +4,15 @@ import { FEATURES } from '@/lib/features';
 import { INDUSTRIES } from '@/lib/industries';
 import { cityBySlug, cityPath } from '@/lib/locations';
 import { BRAND, LOGINS, TRIAL_DAYS, TRIAL_URL } from '@/lib/site';
-import { TOOLS } from '@/lib/tools';
 import { AppBadges } from './AppBadges';
 import { Logo } from './Logo';
 
-// Every feature, industry, top city and tool is linked here, so each page gets internal links from the whole site.
-const FOOTER_CITIES = ['noida', 'gurugram', 'mumbai', 'pune', 'bengaluru', 'hyderabad', 'chennai', 'kolkata', 'ahmedabad'];
+// A short, curated footer: the 6 most important pages per column plus a link to the hub that lists the rest.
+// Every other page is still linked from the header mega menu and from its hub page (features, industries, cities, tools),
+// so nothing is orphaned. Keeping the footer short keeps it from looking like a keyword list and gives these links more weight.
+const FOOTER_FEATURES = ['payroll-software', 'attendance-management-software', 'face-recognition-attendance', 'leave-management-system', 'statutory-compliance-software', 'employee-self-service-portal'];
+const FOOTER_INDUSTRIES = ['manufacturing', 'it-companies', 'hospitals', 'retail', 'security-facility-services', 'startups-smes'];
+const FOOTER_CITIES = ['noida', 'gurugram', 'mumbai', 'bengaluru', 'pune', 'hyderabad'];
 
 type FooterLink = { href: string; label: string; external?: boolean; newTab?: boolean; lang?: string };
 
@@ -24,19 +27,34 @@ function FooterLinkItem({ link }: { link: FooterLink }) {
 export function Footer() {
   const cities: FooterLink[] = FOOTER_CITIES.map((slug) => cityBySlug(slug)).filter((city) => city !== undefined)
     .map((city) => ({ href: cityPath(city), label: city.name }));
+  const features: FooterLink[] = FOOTER_FEATURES.map((slug) => FEATURES.find((item) => item.slug === slug)).filter((item) => item !== undefined)
+    .map((item) => ({ href: `/features/${item.slug}`, label: item.name }));
+  const industries: FooterLink[] = FOOTER_INDUSTRIES.map((slug) => INDUSTRIES.find((item) => item.slug === slug)).filter((item) => item !== undefined)
+    .map((item) => ({ href: `/hrms-for/${item.slug}`, label: item.name }));
   const columns: { title: string; links: FooterLink[]; more?: FooterLink }[] = [
-    { title: 'Product', links: FEATURES.map((item) => ({ href: `/features/${item.slug}`, label: item.name })), more: { href: '/features', label: 'All features' } },
-    { title: 'Industries', links: INDUSTRIES.map((item) => ({ href: `/hrms-for/${item.slug}`, label: item.name })), more: { href: '/hrms-for', label: 'All industries' } },
-    { title: 'Cities', links: cities, more: { href: '/hrms-software', label: 'All states & cities' } },
-    { title: 'Free tools', links: [...TOOLS.map((item) => ({ href: `/${item.slug}`, label: item.name })), { href: '/income-tax-calculator', label: 'Income tax calculator' }, { href: '/hra-calculator', label: 'HRA calculator' }, { href: '/leave-encashment-calculator', label: 'Leave encashment calculator' }, { href: '/professional-tax', label: 'Professional tax by state' }, { href: '/salary-slip-generator', label: 'Salary slip generator' }, { href: '/offer-letter-format', label: 'Offer letter format' }, { href: '/new-labour-codes', label: 'New labour codes guide' }, { href: '/how-to-choose-hrms-software', label: 'How to choose HRMS' }, { href: '/hr-glossary', label: 'HR glossary' }, { href: '/free-hrms-software', label: 'Free HRMS software' }], more: { href: '/tools', label: 'All tools' } },
+    { title: 'Product', links: features, more: { href: '/features', label: 'All features' } },
+    { title: 'Industries', links: industries, more: { href: '/hrms-for', label: 'All industries' } },
+    { title: 'Popular cities', links: cities, more: { href: '/hrms-software', label: 'All states & cities' } },
+    {
+      title: 'Free tools',
+      links: [
+        { href: '/salary-calculator', label: 'Salary calculator' },
+        { href: '/income-tax-calculator', label: 'Income tax calculator' },
+        { href: '/pf-calculator', label: 'PF calculator' },
+        { href: '/gratuity-calculator', label: 'Gratuity calculator' },
+        { href: '/salary-slip-generator', label: 'Salary slip generator' },
+        { href: '/new-labour-codes', label: 'New labour codes guide' },
+      ],
+      more: { href: '/tools', label: 'All tools & guides' },
+    },
     {
       title: 'GreenHR',
       links: [
         { href: '/contact', label: 'Book a demo' },
         { href: TRIAL_URL, label: `Start ${TRIAL_DAYS}-day free trial`, external: true, newTab: true },
+        { href: '/free-hrms-software', label: 'Free HRMS software' },
         ...LOGINS.map((item) => ({ href: item.href, label: `${item.label} (${item.tag})`, external: true })),
         { href: '/hi', label: 'हिंदी में पढ़ें', lang: 'hi' },
-        { href: '/contact', label: 'Contact us' },
       ],
     },
   ];

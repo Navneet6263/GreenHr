@@ -48,7 +48,7 @@ Every page in the sitemap targets its own primary keyword: the first entry of it
 
 ```bash
 npm run seo:check                          # http://localhost:3000
-npm run seo:check -- https://greenhr.in    # live site
+npm run seo:check -- https://www.greenhr.in   # live site
 ```
 
 It fails if two pages share a keyword, or a title/H1 misses it, and writes the full list to [docs/keyword-map.md](docs/keyword-map.md).

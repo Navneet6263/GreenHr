@@ -1,4 +1,4 @@
-// npm run seo:check [-- https://greenhr.in]
+// npm run seo:check [-- https://www.greenhr.in]
 // Crawls every URL in the sitemap and checks the "one page = one keyword" rule:
 //   1. each page has a primary keyword (the first entry of <meta name="keywords">)
 //   2. no two pages share a primary keyword (no keyword cannibalisation)

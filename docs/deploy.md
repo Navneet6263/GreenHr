@@ -34,31 +34,31 @@ If SQL Server is on another machine, its firewall must allow 98.95.104.83 on por
 
 ## nginx: /etc/nginx/sites-available/greenhr.in
 
-HTTP/2, one canonical host (www → greenhr.in), and the real visitor IP for rate limits.
+HTTP/2, one canonical host (greenhr.in → www.greenhr.in), and the real visitor IP for rate limits.
 
 ```nginx
 server {
     listen 80;
     listen [::]:80;
     server_name greenhr.in www.greenhr.in;
-    return 301 https://greenhr.in$request_uri;
-}
-
-server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
-    server_name www.greenhr.in;
-    ssl_certificate /etc/letsencrypt/live/greenhr.in/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/greenhr.in/privkey.pem;
-    include /etc/letsencrypt/options-ssl-nginx.conf;
-    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
-    return 301 https://greenhr.in$request_uri;
+    return 301 https://www.greenhr.in$request_uri;
 }
 
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
     server_name greenhr.in;
+    ssl_certificate /etc/letsencrypt/live/greenhr.in/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/greenhr.in/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+    return 301 https://www.greenhr.in$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.greenhr.in;
     ssl_certificate /etc/letsencrypt/live/greenhr.in/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/greenhr.in/privkey.pem;
     include /etc/letsencrypt/options-ssl-nginx.conf;

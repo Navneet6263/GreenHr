@@ -1,6 +1,6 @@
 // One place for every brand fact and outside link. Change a link here and it changes across the site.
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://greenhr.in').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenhr.in').replace(/\/$/, '');
 
 /**
  * Start free trial = GreenHR's company registration. It emails the login ID and password, so for now every

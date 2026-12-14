@@ -77,3 +77,24 @@ console.log('calc tests passed');
   assert.equal(capped.old.taxable, 1_500_000 - 50_000 - 2_500 - 150_000 - 25_000 - 50_000 - 200_000 - 50_000, 'deductions are capped');
   console.log('old regime / HRA tests passed');
 }
+
+// ---- leave encashment ----
+{
+  const { leaveEncashment } = await import('./calc.ts');
+  const base = { lastWage: 60_000, averageWage: 57_000, leaveDays: 120, completedYears: 8, divisor: 30 as const, earlierExempt: 0, onExit: true };
+  const r = leaveEncashment(base);
+  assert.equal(r.amount, 240_000, '60,000 / 30 × 120');
+  assert.equal(r.limits!.leaveValue, 228_000, '57,000 / 30 × 120');
+  assert.equal(r.limits!.tenMonths, 570_000);
+  assert.equal(r.exempt, 228_000);
+  assert.equal(r.taxable, 12_000);
+  // Leave counted is capped at 30 days per completed year of service.
+  assert.equal(leaveEncashment({ ...base, leaveDays: 300, completedYears: 5 }).limits!.leaveValue, Math.round(57_000 / 30 * 150));
+  // 26-day divisor raises the amount paid, not the exemption.
+  assert.equal(leaveEncashment({ ...base, divisor: 26 }).amount, Math.round(60_000 / 26 * 120));
+  // Earlier exemptions reduce the 25 lakh cap.
+  assert.equal(leaveEncashment({ ...base, lastWage: 900_000, averageWage: 900_000, leaveDays: 300, completedYears: 30, earlierExempt: 2_400_000 }).exempt, 100_000);
+  // During service: fully taxable.
+  assert.deepEqual(leaveEncashment({ ...base, onExit: false }), { amount: 240_000, exempt: 0, taxable: 240_000, limits: null });
+  console.log('leave encashment tests passed');
+}

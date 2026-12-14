@@ -41,6 +41,7 @@ ${list(CITIES.map((city) => ({ path: cityPath(city), title: `HRMS software in ${
 - [HR glossary: HR and payroll terms explained](${SITE_URL}/hr-glossary)
 - [Income tax calculator: old vs new regime, monthly TDS](${SITE_URL}/income-tax-calculator)
 - [HRA calculator with the 2026 eight-city rule](${SITE_URL}/hra-calculator)
+- [Leave encashment calculator: amount and tax exemption](${SITE_URL}/leave-encashment-calculator)
 - [Salary slip generator](${SITE_URL}/salary-slip-generator)
 - [Offer letter format](${SITE_URL}/offer-letter-format)
 

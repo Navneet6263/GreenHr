@@ -35,7 +35,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden">
         <div aria-hidden className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" style={gridBg} />
         <div aria-hidden className="absolute -top-32 left-1/2 h-[480px] w-[880px] -translate-x-1/2 rounded-full bg-brand/15 blur-3xl" />
-        <div className="wrap relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr]">
+        <div className="wrap relative grid items-center gap-14 pt-10 pb-16 sm:pt-12 sm:pb-24 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white/80 px-3 py-1 text-xs font-medium text-brand-dark shadow-sm">
               <span className="rounded-full bg-accent px-1.5 py-px text-[10px] font-bold tracking-wider text-white uppercase">New</span>

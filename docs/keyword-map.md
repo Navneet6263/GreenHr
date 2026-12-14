@@ -40,7 +40,9 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/esi-calculator` | ESI calculator | ESI Calculator: Employee & Employer ESIC Contribution |
 | `/hi/esi-calculator` | ESI कैलकुलेटर | ESI कैलकुलेटर: ESIC योगदान कैसे कैलकुलेट करें |
 | `/income-tax-calculator` | income tax calculator | Income Tax Calculator FY 2026-27: Old vs New Regime & TDS \| GreenHR |
+| `/hi/income-tax-calculator` | इनकम टैक्स कैलकुलेटर | इनकम टैक्स कैलकुलेटर 2026-27: नई बनाम पुरानी व्यवस्था \| GreenHR |
 | `/hra-calculator` | HRA calculator | HRA Calculator 2026: HRA Exemption with the New 8-City Rule \| GreenHR |
+| `/leave-encashment-calculator` | leave encashment calculator | Leave Encashment Calculator: Amount & Tax Exemption \| GreenHR |
 | `/salary-slip-generator` | salary slip generator | Salary Slip Generator: Free Payslip Format & PDF \| GreenHR |
 | `/offer-letter-format` | offer letter format | Offer Letter Format: Free Template You Can Fill & Print \| GreenHR |
 | `/new-labour-codes` | new labour codes | New Labour Codes: What Changes for Employers and HR \| GreenHR |

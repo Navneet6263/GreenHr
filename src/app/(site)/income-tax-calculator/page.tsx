@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: `Income Tax Calculator ${FY}: Old vs New Regime & TDS | GreenHR` },
   description: DESCRIPTION,
   keywords: ['income tax calculator', 'TDS on salary calculator', 'old vs new tax regime calculator', `income tax calculator ${RULES.financialYear}`, 'salary tax calculator India', 'monthly TDS calculator'],
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, languages: { 'en-IN': PATH, 'hi-IN': '/hi/income-tax-calculator', 'x-default': PATH } },
   openGraph: og(`Income tax calculator ${FY}: old vs new regime`, DESCRIPTION, PATH),
 };
 

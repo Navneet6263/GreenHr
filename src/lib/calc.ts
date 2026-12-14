@@ -230,3 +230,38 @@ export function compareRegimes(input: RegimeInput) {
     saving: Math.abs(oldTax - newTax),
   };
 }
+
+// ---------- Leave encashment (amount + income tax exemption for non-government employees) ----------
+
+/** Cap on tax-free leave encashment over a career for non-government employees (from 1 April 2023). */
+export const LEAVE_ENCASHMENT_CAP = 2_500_000;
+
+export type LeaveEncashmentInput = {
+  /** Last drawn basic + DA per month: used for the amount the employer pays. */
+  lastWage: number;
+  /** Average basic + DA per month over the 10 months before leaving: used for the tax exemption. */
+  averageWage: number;
+  leaveDays: number;
+  completedYears: number;
+  /** Days the employer divides the monthly wage by: 30 or 26. */
+  divisor: 30 | 26;
+  /** Leave encashment already exempted earlier in the career. */
+  earlierExempt: number;
+  /** On retirement or resignation (exemption applies) vs during service (fully taxable). */
+  onExit: boolean;
+};
+
+export function leaveEncashment(input: LeaveEncashmentInput) {
+  const amount = round((Math.max(0, input.lastWage) / input.divisor) * Math.max(0, input.leaveDays));
+  if (!input.onExit) return { amount, exempt: 0, taxable: amount, limits: null };
+  const average = Math.max(0, input.averageWage);
+  const countedDays = Math.min(Math.max(0, input.leaveDays), 30 * Math.max(0, Math.floor(input.completedYears)));
+  const limits = {
+    received: amount,
+    leaveValue: round((average / 30) * countedDays),
+    tenMonths: round(average * 10),
+    cap: Math.max(0, LEAVE_ENCASHMENT_CAP - Math.max(0, input.earlierExempt)),
+  };
+  const exempt = Math.min(limits.received, limits.leaveValue, limits.tenMonths, limits.cap);
+  return { amount, exempt, taxable: amount - exempt, limits };
+}

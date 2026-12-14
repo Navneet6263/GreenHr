@@ -25,12 +25,13 @@ export function PageHero({ crumbs, eyebrow, title, subtitle, points, actions, as
     <section className="relative isolate overflow-hidden border-b border-line bg-linear-to-b from-brand-soft/70 via-white to-white">
       <div aria-hidden className="absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_65%)]" style={gridBg} />
       <div aria-hidden className="absolute -top-40 -right-40 -z-10 h-[420px] w-[420px] rounded-full bg-brand/15 blur-3xl" />
-      <div className={`wrap grid items-center gap-12 py-12 sm:py-16 ${aside ? 'lg:grid-cols-[1.1fr_1fr]' : ''}`}>
+      {/* Breadcrumb on its own row right under the header, so a tall aside (form, tiles) never pushes it down. */}
+      <nav aria-label="Breadcrumb" className="wrap pt-6 text-xs text-ink-soft sm:pt-8">
+        <Link href="/" className="hover:text-brand">Home</Link>
+        {crumbs.map((item) => <span key={item.label}> / {item.href ? <Link href={item.href} className="hover:text-brand">{item.label}</Link> : <span className="text-ink">{item.label}</span>}</span>)}
+      </nav>
+      <div className={`wrap grid items-start gap-12 pt-5 pb-12 sm:pb-16 ${aside ? 'lg:grid-cols-[1.1fr_1fr]' : ''}`}>
         <div className={aside ? '' : 'max-w-3xl'}>
-          <nav aria-label="Breadcrumb" className="mb-5 text-xs text-ink-soft">
-            <Link href="/" className="hover:text-brand">Home</Link>
-            {crumbs.map((item) => <span key={item.label}> / {item.href ? <Link href={item.href} className="hover:text-brand">{item.label}</Link> : <span className="text-ink">{item.label}</span>}</span>)}
-          </nav>
           {eyebrow && (
             <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-dark shadow-sm ring-1 ring-brand/15">
               {eyebrow.icon}{eyebrow.text}

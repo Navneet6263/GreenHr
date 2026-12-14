@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Calculator, FileSignature, FileText, HeartPulse, Home, Landmark, PiggyBank, Receipt, Scale, Sparkles, Wallet } from 'lucide-react';
+import { CalendarClock, Calculator, FileSignature, FileText, HeartPulse, Home, Landmark, PiggyBank, Receipt, Scale, Sparkles, Wallet } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { FactTiles, IconCards, PageHero } from '@/components/PageHero';
 import { CtaBand, FaqList } from '@/components/Sections';
@@ -32,6 +32,7 @@ const TOOL_CARDS = [
   { href: '/professional-tax', icon: <Receipt className="h-5 w-5" />, title: 'Professional tax by state', text: 'Slabs and a PT calculator for every state and UT.', bullets: [`${levying} states and UTs that levy PT`, 'Special months like February ₹300', 'States with no PT listed too'] },
   { href: '/income-tax-calculator', icon: <Scale className="h-5 w-5" />, title: 'Income tax calculator', tag: 'New', text: 'Old vs new regime, side by side, with monthly TDS.', bullets: ['80C, 80D, HRA, home loan', 'Lower regime highlighted', 'Slab-wise working'] },
   { href: '/hra-calculator', icon: <Home className="h-5 w-5" />, title: 'HRA calculator', tag: 'New', text: 'How much of your HRA is tax-free.', bullets: ['New 8-city 50% rule', 'Shows which limit applies', 'Old regime only'] },
+  { href: '/leave-encashment-calculator', icon: <CalendarClock className="h-5 w-5" />, title: 'Leave encashment calculator', tag: 'New', text: 'What unused leave is worth, and how much is tax-free.', bullets: ['30 or 26-day divisor', '₹25 lakh lifetime limit', 'All four limits shown'] },
   { href: '/salary-slip-generator', icon: <FileText className="h-5 w-5" />, title: 'Salary slip generator', tag: 'New', text: 'Fill in a month’s pay and print a clean payslip.', bullets: ['Loss of pay worked out', 'Net pay in words', 'Print or save as PDF'] },
   { href: '/offer-letter-format', icon: <FileSignature className="h-5 w-5" />, title: 'Offer letter format', tag: 'New', text: 'An offer letter that fills itself in as you type.', bullets: ['CTC in figures and words', 'Probation and notice terms', 'Print on your letterhead'] },
 ];

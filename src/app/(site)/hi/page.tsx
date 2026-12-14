@@ -26,7 +26,7 @@ export default function HindiHome() {
       <JsonLd data={[{ ...softwareLd(HI_HOME.description, '/hi'), inLanguage: 'hi-IN' }, faqLd(HI_FAQS)]} />
       <section className="relative overflow-hidden bg-linear-to-b from-brand-soft via-white to-white">
         <div aria-hidden className="absolute -top-32 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-brand/15 blur-3xl" />
-        <div className="wrap relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr]">
+        <div className="wrap relative grid items-center gap-14 pt-10 pb-16 sm:pt-12 sm:pb-24 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <Link href="/" hrefLang="en-IN" className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-ink-soft hover:border-brand hover:text-brand">
               <Languages className="h-3.5 w-3.5" aria-hidden />Read in English

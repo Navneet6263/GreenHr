@@ -79,7 +79,7 @@ export default function FreeHrmsPage() {
         <div aria-hidden className="absolute -top-40 -left-32 -z-10 h-[520px] w-[520px] rounded-full bg-brand/40 blur-3xl" />
         <div aria-hidden className="absolute -right-40 -bottom-40 -z-10 h-[460px] w-[460px] rounded-full bg-accent/25 blur-3xl" />
         <div aria-hidden className="absolute inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:22px_22px]" />
-        <div className="wrap grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr]">
+        <div className="wrap grid items-center gap-12 pt-8 pb-14 sm:pt-10 sm:pb-20 lg:grid-cols-[1.05fr_1fr]">
           <div className="min-w-0">
             <nav aria-label="Breadcrumb" className="mb-5 text-xs text-white/60">
               <Link href="/" className="hover:text-white">Home</Link> / <span className="text-white">Free HRMS software</span>

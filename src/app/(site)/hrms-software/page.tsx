@@ -22,7 +22,7 @@ export default function LocationsHub() {
   return (
     <>
       <section className="relative overflow-hidden bg-navy text-white">
-        <div className="wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
+        <div className="wrap grid items-center gap-12 pt-10 pb-16 sm:pt-12 sm:pb-24 lg:grid-cols-2">
           <div>
             <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/70"><Link href="/" className="hover:text-white">Home</Link> / <span className="text-white">HRMS software</span></nav>
             <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-5xl">HRMS software by state: HR and payroll for every part of India</h1>

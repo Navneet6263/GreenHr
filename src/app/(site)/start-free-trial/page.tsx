@@ -49,7 +49,7 @@ export default function StartFreeTrialPage() {
       <section className="relative isolate overflow-hidden border-b border-line bg-linear-to-b from-brand-soft/70 via-white to-white">
         <div aria-hidden className="absolute -top-40 -left-40 -z-10 h-[460px] w-[460px] rounded-full bg-brand/15 blur-3xl" />
         <div aria-hidden className="absolute top-1/3 -right-40 -z-10 h-[380px] w-[380px] rounded-full bg-accent/10 blur-3xl" />
-        <div className="wrap grid gap-10 py-10 sm:py-14 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+        <div className="wrap grid gap-10 pt-8 pb-10 sm:pt-10 sm:pb-14 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
           <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
             <nav aria-label="Breadcrumb" className="mb-5 text-xs text-ink-soft">
               <Link href="/" className="hover:text-brand">Home</Link> / <span className="text-ink">Start free trial</span>

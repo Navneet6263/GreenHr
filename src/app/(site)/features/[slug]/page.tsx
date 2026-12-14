@@ -43,7 +43,7 @@ export default async function FeaturePage({ params }: Props) {
 
       <section className="relative overflow-hidden bg-linear-to-b from-brand-soft via-white to-white">
         <div aria-hidden className="absolute -top-40 -right-32 h-96 w-96 rounded-full bg-brand/15 blur-3xl" />
-        <div className="wrap relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr]">
+        <div className="wrap relative grid items-center gap-12 pt-8 pb-14 sm:pt-10 sm:pb-20 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <Crumbs items={[{ label: 'Features', href: '/features' }, { label: feature.name }]} />
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-brand-dark shadow-sm ring-1 ring-brand/15">

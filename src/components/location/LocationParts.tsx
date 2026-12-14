@@ -17,7 +17,7 @@ export function LocationHero({ photo, crumbs, chip, title, intro, points, aside 
       {photo && <Image src={photo.src} alt={photo.alt} fill priority fetchPriority="high" sizes="(max-width: 768px) 50vw, 75vw" className="-z-20 object-cover" />}
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/90 to-navy/55" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-navy to-transparent" />
-      <div className="wrap grid items-center gap-12 pt-10 pb-28 sm:pt-14 sm:pb-36 lg:grid-cols-[1.1fr_1fr]">
+      <div className="wrap grid items-center gap-12 pt-8 pb-28 sm:pt-10 sm:pb-36 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/70">
             <Link href="/" className="hover:text-white">Home</Link>

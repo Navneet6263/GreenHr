@@ -1,0 +1,12 @@
+# Disavow file for greenhr.in — upload at https://search.google.com/search-console/disavow-links
+# (choose the greenhr.in property, then "Upload disavow list").
+#
+# Why: greenhr.in belonged to another company until ~2023 and that PHP site was hacked. These spam domains link to
+# files planted on it (/byidsbaa.php, /.well-known/otreqhxh.php, /index.html.bak.bak). Source: Moz Link Explorer,
+# December 2026. The new site returns "410 Gone" for those URLs.
+#
+# Kept on purpose (NOT disavowed): greencall.in (our own company), beetroopshr.com (check it first; disavow only if spammy).
+
+domain:asianeuro.review
+domain:bbwdesires.review
+domain:8coint.com

@@ -5,6 +5,8 @@
 //   3. the title contains the keyword as an exact phrase
 //   4. the H1 contains every word of the keyword
 //   5. titles and H1s are unique (title / description length is only a warning)
+//   6. every page's canonical tag points to itself (on the live site: on this exact host)
+//   7. live site only: the other host (www / no www) and http:// redirect here, so Google never sees two copies
 // Writes docs/keyword-map.md (page → keyword) when everything passes.
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -16,7 +18,9 @@ const decode = (text: string) => text
 /** Lower case, punctuation → spaces, so "Geo-fencing" matches "geo fencing". */
 const norm = (text: string) => ` ${text.toLowerCase().replace(/[-–—&:·|,()’'?!.]/g, ' ').replace(/\s+/g, ' ').trim()} `;
 
-type Page = { path: string; keyword: string; title: string; h1: string; description: string };
+type Page = { path: string; keyword: string; title: string; h1: string; description: string; canonical: string };
+const isLive = !/localhost|127\.0\.0\.1/.test(base);
+const trimSlash = (path: string) => path.replace(/\/$/, '') || '/';
 
 async function main(): Promise<number> {
   const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
@@ -31,6 +35,7 @@ async function main(): Promise<number> {
       title: pick(/<title>([^<]*)<\/title>/),
       h1: pick(/<h1[^>]*>([\s\S]*?)<\/h1>/),
       description: pick(/<meta name="description" content="([^"]*)"/),
+      canonical: pick(/<link rel="canonical" href="([^"]*)"/),
     });
   }
 
@@ -54,9 +59,36 @@ async function main(): Promise<number> {
     const h1 = norm(page.h1);
     const missing = norm(page.keyword).trim().split(' ').filter((word) => !h1.includes(word));
     if (missing.length) problems.push(`${page.path}: H1 "${page.h1}" is missing "${missing.join(' ')}" from "${page.keyword}"`);
+    if (!page.canonical) problems.push(`${page.path}: no canonical tag`);
+    else {
+      const canonical = new URL(page.canonical);
+      if (trimSlash(canonical.pathname) !== trimSlash(page.path)) problems.push(`${page.path}: canonical points to another page (${page.canonical})`);
+      if (isLive && canonical.origin !== new URL(base).origin) problems.push(`${page.path}: canonical host is ${canonical.origin}, site is ${base} (duplicate host)`);
+    }
     // Length only affects how much Google shows, not ranking: reported as warnings.
     if (page.title.length > 65) warnings.push(`${page.path}: title is ${page.title.length} characters (Google shows ~60)`);
     if (page.description.length < 70 || page.description.length > 165) warnings.push(`${page.path}: description is ${page.description.length} characters (Google shows ~155)`);
+  }
+
+  // www and no-www, or http and https, both serving pages = a duplicate site in Google. Each variant must redirect here.
+  if (isLive) {
+    const main = new URL(base);
+    const other = main.hostname.startsWith('www.') ? main.hostname.slice(4) : `www.${main.hostname}`;
+    for (const variant of [`https://${other}/features`, `http://${main.hostname}/features`, `http://${other}/features`]) {
+      try {
+        let url = variant;
+        for (let hop = 0; hop < 3; hop++) {
+          const response = await fetch(url, { redirect: 'manual' });
+          const next = response.headers.get('location');
+          if (response.status < 300 || response.status >= 400 || !next) break;
+          if (![301, 308].includes(response.status)) problems.push(`${url} redirects with ${response.status}, should be permanent (301/308)`);
+          url = new URL(next, url).toString();
+        }
+        if (new URL(url).origin !== main.origin) problems.push(`${variant} does not end on ${base} (ends at ${url}): duplicate host`);
+      } catch {
+        // Host not set up at all (no DNS or certificate): nothing is duplicated there.
+      }
+    }
   }
 
   console.log(`\nGreenHR · SEO check · ${base} · ${pages.length} pages\n`);

@@ -102,7 +102,7 @@ export default function SalarySlipPage() {
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <a href={TRIAL_URL} target="_blank" rel="noopener" className="btn-primary bg-white px-5 py-3 text-navy hover:bg-teal-50" data-track="trial_click">Try free for {TRIAL_DAYS} days</a>
-              <Link href="/features/payroll-software" className="btn-outline-light px-5 py-3">See payroll<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden /></Link>
+              <Link href="/features/payroll-software" className="btn-outline-light px-5 py-3">See payroll software<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden /></Link>
             </div>
           </div>
         </div>

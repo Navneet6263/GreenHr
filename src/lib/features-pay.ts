@@ -1,4 +1,5 @@
 import type { Feature } from './featureTypes';
+import { TRIAL_DAYS } from './site';
 
 // Payroll, compliance and core HR. Capabilities confirmed by the GreenHR team (Dec 2026).
 
@@ -8,24 +9,33 @@ export const PAY_FEATURES: Feature[] = [
     short: 'One-click payroll with provisional runs, PF, ESIC, PT and TDS worked out for you.',
     keyword: 'payroll software India',
     title: 'Payroll Software India: One-Click Payroll with PF, ESIC & TDS',
-    description: 'Run payroll in one click. GreenHR checks a provisional payroll first, then computes PF, ESIC, PT and TDS, generates payslips and pays salaries. Labour-code ready.',
-    h1: 'Payroll software for India: one-click, checked before it’s final',
-    intro: 'Attendance, leave and overtime arrive on their own. Review a provisional payroll, fix what looks off, then finalise the month with a single click. PF, ESIC, professional tax and TDS are included.',
-    keywords: ['payroll software', 'payroll software India', 'one click payroll', 'provisional payroll', 'payroll software with PF ESIC', 'salary processing software', 'payroll software for small business'],
+    description: 'Payroll software for Indian companies: attendance and leave flow in, you check a provisional payroll, then one click finalises salaries with PF, ESIC, PT and TDS. Labour-code ready.',
+    h1: 'Payroll software for India: PF, ESIC, PT and TDS, checked before payday',
+    intro: 'Attendance, leave and overtime arrive on their own. Review a provisional payroll, fix what looks off, then finalise the month with a single click. Statutory deductions, payslips and registers come out of the same run.',
+    keywords: ['payroll software', 'payroll software India', 'payroll management software', 'payroll processing software', 'online payroll software', 'salary software', 'payroll software for small business', 'payroll software with PF ESIC', 'one click payroll', 'provisional payroll'],
     points: [
       { title: 'One-click final payroll', text: 'Once the numbers look right, a single click locks the month, generates payslips and prepares salary transfer.' },
       { title: 'Provisional payroll', text: 'See the whole month’s payroll as a draft before closing it. Catch missed punches, unpaid leave or wrong arrears while there is still time.' },
       { title: 'PF, ESIC, PT and TDS', text: 'Statutory deductions are worked out on every run, including the 50% wage rule under the new labour codes.' },
       { title: 'No re-typing', text: 'Present days, leave, late marks and overtime flow straight in from GreenHR attendance and leave.' },
+      { title: 'Professional tax by state', text: 'Each employee’s PT follows the slabs of the state they work in, special months included, so multi-state payroll needs no side sheet.' },
+      { title: 'Old or new tax regime', text: 'Each employee’s chosen regime and declarations decide the monthly TDS, and it shows on the payslip.' },
       { title: 'Payslips and Form 16 on the app', text: 'Employees download their own payslips and Form 16, so HR isn’t asked for them every month.' },
-      { title: 'Salary structures that follow the rules', text: 'Build structures once, as per state and central rules, and reuse them in offer letters.' },
+      { title: 'Statutory registers from payroll', text: 'Form A, B, C and D registers are generated from the same live data, ready for an inspection.' },
+      { title: 'Salary structures that follow the rules', text: 'Build structures once, as per state and central rules, and reuse them in offer letters and full and final settlement.' },
     ],
     steps: ['Attendance and leave sync automatically', 'Review the provisional payroll', 'Click once to finalise', 'Payslips reach every employee’s app'],
     faqs: [
+      { q: 'What is payroll software?', a: 'Software that works out each employee’s monthly pay from salary structure, attendance and leave, deducts PF, ESIC, professional tax and TDS, and produces payslips and statutory reports. In India it also has to follow state-wise rules and the new labour codes.' },
       { q: 'What is provisional payroll?', a: 'A draft of the month’s payroll that HR can review before it is final. It shows every employee’s pay and deductions so mistakes are fixed before salaries are paid.' },
       { q: 'Is payroll really one click?', a: 'Yes. Once attendance and leave are synced and the provisional payroll is reviewed, finalising payroll, payslips and statutory deductions is a single action.' },
-      { q: 'Does GreenHR handle PF, ESIC, PT and TDS?', a: 'Yes. All four are calculated on every payroll run.' },
+      { q: 'Does GreenHR handle PF, ESIC, PT and TDS?', a: 'Yes. All four are calculated on every payroll run, for every eligible employee, and the working stays visible for each person.' },
       { q: 'Is it updated for the new labour codes?', a: 'Yes. GreenHR payroll applies the labour-code wage definition, where wages for PF and gratuity cannot fall below 50% of total pay.' },
+      { q: 'We have employees in more than one state. Does professional tax work?', a: 'Yes. Professional tax is deducted as per each state’s slabs, including the special months some states have, based on where the employee works.' },
+      { q: 'Can employees pick the old or the new tax regime?', a: 'Yes. Each employee’s regime and declarations are used to work out TDS month by month, and the figure appears on the payslip.' },
+      { q: 'Is GreenHR payroll suitable for a small business?', a: `Yes. Small teams that run payroll in Excel use the same features as large ones: attendance into payroll, statutory deductions and payslips on the app. Every module is free for ${TRIAL_DAYS} days, so you can see your own payroll before deciding.` },
+      { q: 'How do we move our payroll from Excel?', a: 'Share your employee list and salary structures. The GreenHR team moves your current records during setup and runs a provisional payroll with you to check the figures before you go live.' },
+      { q: 'How much does payroll software cost?', a: `It depends on the number of employees and the modules you use. Book a demo for a quote for your team, or start the ${TRIAL_DAYS}-day free trial first.` },
     ],
   },
   {

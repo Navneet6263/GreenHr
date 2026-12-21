@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { Demo } from '@/components/demos/Demo';
+import { PayrollDeepDive } from '@/components/feature/PayrollDeepDive';
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { JsonLd } from '@/components/JsonLd';
 import { LeadSection } from '@/components/LeadSection';
@@ -85,6 +86,8 @@ export default async function FeaturePage({ params }: Props) {
           </ol>
         </div>
       </section>
+
+      {feature.slug === 'payroll-software' && <PayrollDeepDive />}
 
       <FaqList faqs={feature.faqs} title={`${feature.name}: frequently asked questions`} />
       {industries.length > 0 && <LinkGrid title={`${feature.name} for your industry`} links={industries.map((item) => ({ href: `/hrms-for/${item.slug}`, label: `HRMS for ${item.name}` }))} />}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CalendarClock, Calculator, FileSignature, FileText, HeartPulse, Home, Landmark, PiggyBank, Receipt, Scale, Sparkles, Wallet } from 'lucide-react';
+import { CalendarClock, Calculator, FileSignature, FileText, HeartPulse, Home, Landmark, PiggyBank, Receipt, Scale, Wallet } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { FactTiles, IconCards, PageHero } from '@/components/PageHero';
 import { CtaBand, FaqList, LinkGrid } from '@/components/Sections';
@@ -90,7 +90,7 @@ export default function ToolsPage() {
   return (
     <>
       <JsonLd data={[faqLd(FAQS), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Free HR tools', path: '/tools' }])]} />
-      <PageHero crumbs={[{ label: 'Free HR tools' }]} eyebrow={{ icon: <Sparkles className="h-3.5 w-3.5" aria-hidden />, text: `Updated for ${FY}` }}
+      <PageHero crumbs={[{ label: 'Free HR tools' }]} eyebrow={{ icon: <Calculator className="h-3.5 w-3.5" aria-hidden />, text: `Updated for ${FY}` }}
         title="Free HR and payroll calculators for India"
         subtitle="Work out take-home salary, PF, gratuity, ESI and professional tax in seconds, on the same rules GreenHR payroll runs on. Free, no sign-up, nothing stored."
         points={['New tax regime', 'New labour codes', 'Every state’s PT']} aside={<Preview />}

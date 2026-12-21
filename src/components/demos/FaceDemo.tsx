@@ -49,16 +49,6 @@ export function FaceDemo({ className }: { className?: string }) {
               <p className="truncate text-[11px] font-semibold text-ink">Today’s attendance</p>
               <p className="shrink-0 text-[9px] text-ink-soft">Manager view</p>
             </div>
-            <div className="mt-2 grid grid-cols-3 gap-1.5 text-center">
-              {[['Present', '41', '42', 'text-brand-dark'], ['Late', '3', '3', 'text-amber-600'], ['Not in', '5', '4', 'text-ink-soft']].map(([label, before, after, tone]) => (
-                <div key={label} className="rounded-lg bg-canvas py-1.5">
-                  <p className={`relative h-4 text-sm font-bold ${tone}`}>
-                    {before === after ? before : <><span className="demo-h4 absolute inset-0">{before}</span><span className="demo-s4 absolute inset-0">{after}</span></>}
-                  </p>
-                  <p className="text-[9px] text-ink-soft">{label}</p>
-                </div>
-              ))}
-            </div>
             <ul className="mt-2 space-y-1 text-[10px]">
               <li className="relative flex items-center justify-between rounded-md px-1.5 py-1">
                 <span className="demo-s4 absolute inset-0 rounded-md bg-brand-soft ring-1 ring-brand/30" />

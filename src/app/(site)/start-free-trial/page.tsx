@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BadgeCheck, CalendarClock, Fingerprint, IndianRupee, MapPin, Phone, Settings2, Smartphone, Sparkles, UsersRound } from 'lucide-react';
+import { BadgeCheck, CalendarClock, Fingerprint, IndianRupee, MapPin, Phone, Settings2, ShieldCheck, Smartphone, UsersRound } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { FaqList } from '@/components/Sections';
 import { TrialForm } from '@/components/trial/TrialForm';
@@ -55,7 +55,7 @@ export default function StartFreeTrialPage() {
               <Link href="/" className="hover:text-brand">Home</Link> / <span className="text-ink">Start free trial</span>
             </nav>
             <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-dark shadow-sm ring-1 ring-brand/15">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />7-day free trial · set up with your own rules
+              <ShieldCheck className="h-3.5 w-3.5 text-brand" aria-hidden />7-day free trial · set up with your own rules
             </p>
             <h1 className="h1">Start your <span className="text-brand">HRMS</span> free trial: <span className="whitespace-nowrap text-accent">7 days</span> of GreenHR</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">

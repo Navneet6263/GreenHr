@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Lock, Plus, Printer, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
+import { Calculator, Lock, Plus, Printer, RotateCcw, Trash2 } from 'lucide-react';
 import { RULES } from '@/lib/calc';
 import { rupeesInWords } from '@/lib/numberWords';
 
@@ -112,7 +112,7 @@ export function SalarySlip() {
         <RowsEditor title="Earnings (₹ for the month)" rows={earnings} setRows={setEarnings} />
         <RowsEditor title="Deductions (₹)" rows={deductions} setRows={setDeductions} />
         <div className="flex flex-wrap gap-2 border-t border-line pt-5">
-          <button type="button" onClick={fillStatutory} className="btn-outline"><Sparkles className="mr-1.5 h-4 w-4" aria-hidden />Fill PF &amp; ESI</button>
+          <button type="button" onClick={fillStatutory} className="btn-outline"><Calculator className="mr-1.5 h-4 w-4" aria-hidden />Fill PF &amp; ESI</button>
           <button type="button" onClick={reset} className="btn-ghost text-ink-soft"><RotateCcw className="mr-1.5 h-4 w-4" aria-hidden />Reset</button>
         </div>
         <p className="text-xs text-ink-soft">Enter full-month amounts; loss of pay is worked out from the unpaid days. PF is 12% of basic up to ₹{RULES.pfWageCeiling.toLocaleString('en-IN')}; ESI is 0.75% of gross when gross is ₹{RULES.esiCeiling.toLocaleString('en-IN')} or less. Change any figure by hand if your rules differ.</p>

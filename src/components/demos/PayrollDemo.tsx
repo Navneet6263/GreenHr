@@ -1,7 +1,7 @@
 import { Frame, Tick } from './Frame';
 
 const STEPS = [
-  { label: 'Attendance & leave synced', detail: '248 employees · 30 days', step: 2 },
+  { label: 'Attendance & leave synced', detail: 'Every employee, full month', step: 2 },
   { label: 'PF · ESIC · PT · TDS computed', detail: 'As per new labour codes', step: 3 },
   { label: 'Provisional payroll reviewed', detail: 'Variance vs last month checked', step: 4 },
   { label: 'Payslips generated', detail: 'Shared on app & WhatsApp', step: 5 },
@@ -16,7 +16,7 @@ export function PayrollDemo({ className }: { className?: string }) {
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold text-ink">November payroll</p>
-            <p className="truncate text-[10px] text-ink-soft">248 employees · 3 locations</p>
+            <p className="truncate text-[10px] text-ink-soft">All employees · all locations</p>
           </div>
           <span className="demo-press inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-[11px] font-semibold text-white shadow-md">
             <svg viewBox="0 0 16 16" className="h-3 w-3" fill="currentColor"><path d="M4 2.5v11l9-5.5z" /></svg>
@@ -47,7 +47,7 @@ export function PayrollDemo({ className }: { className?: string }) {
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold">Payroll done in 1 click</p>
-            <p className="truncate text-[10px] text-white/70">Net pay ₹1.24 Cr · 248 payslips · bank file ready</p>
+            <p className="truncate text-[10px] text-white/70">Net pay worked out · payslips ready</p>
           </div>
         </div>
       </div>

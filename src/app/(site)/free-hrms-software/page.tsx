@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  ArrowRight, BadgeCheck, Building2, Calculator, CalendarCheck, Check, CircleHelp, Gift, LogIn, MailCheck, Smartphone, Sparkles, X,
+  ArrowRight, BadgeCheck, Building2, Calculator, CalendarCheck, Check, CircleHelp, Gift, LogIn, MailCheck, ShieldCheck, Smartphone, X,
 } from 'lucide-react';
 import { Demo } from '@/components/demos/Demo';
 import { FeatureIcon } from '@/components/FeatureIcon';
@@ -120,7 +120,7 @@ export default function FreeHrmsPage() {
           <div className="mt-12 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
             <div className="rounded-3xl border border-line bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between gap-4">
-                <p className="flex items-center gap-2 font-semibold text-ink"><Sparkles className="h-5 w-5 text-brand" aria-hidden />Free for {TRIAL_DAYS} days</p>
+                <p className="flex items-center gap-2 font-semibold text-ink"><ShieldCheck className="h-5 w-5 text-brand" aria-hidden />Free for {TRIAL_DAYS} days</p>
                 <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">Every module</span>
               </div>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">

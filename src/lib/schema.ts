@@ -1,5 +1,5 @@
 import type { Faq } from './features';
-import { APP_LINKS, BRAND, SITE_URL } from './site';
+import { APP_LINKS, BRAND, SITE_URL, SOCIAL_LINKS } from './site';
 
 // Structured data (JSON-LD). Google uses it for rich results and to understand who runs the site.
 
@@ -20,7 +20,7 @@ export const organizationLd = () => ({
   contactPoint: [{ '@type': 'ContactPoint', telephone: BRAND.phone, email: BRAND.email, contactType: 'customer support', areaServed: 'IN' },
     { '@type': 'ContactPoint', telephone: BRAND.phone, email: BRAND.email, contactType: 'sales', areaServed: 'IN' }],
   // Official profiles of the same company and product, so Google can tie them together.
-  sameAs: [BRAND.companyUrl, APP_LINKS.android, APP_LINKS.ios],
+  sameAs: [BRAND.companyUrl, APP_LINKS.android, APP_LINKS.ios, ...SOCIAL_LINKS.map((item) => item.href)],
 });
 
 /** The GreenHR employee app on Google Play and the App Store. */

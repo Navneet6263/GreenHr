@@ -24,6 +24,10 @@ export const APP_LINKS = {
   android: 'https://play.google.com/store/apps/details?id=com.gc.tech&hl=en_IN',
   ios: 'https://apps.apple.com/in/app/greenhr/id6760700218',
 };
+/** Official social profiles: linked in the footer and listed in the Organization schema (sameAs), so Google ties them to GreenHR. */
+export const SOCIAL_LINKS = [
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/greenhr_hrms/' },
+];
 export const DEMO_URL = '/contact';
 
 export const BRAND = {

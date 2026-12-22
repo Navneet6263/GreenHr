@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: feature.description,
     keywords: [feature.keyword, ...feature.keywords.filter((item) => item.toLowerCase() !== feature.keyword.toLowerCase())],
     alternates: { canonical: path },
-    openGraph: og(`${feature.title} | GreenHR`, feature.description, path),
+    openGraph: og(/greenhr/i.test(feature.title) ? feature.title : `${feature.title} | GreenHR`, feature.description, path),
   };
 }
 

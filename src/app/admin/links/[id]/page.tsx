@@ -9,7 +9,7 @@ import { type LinkDetail, linkDetail } from '@/lib/shortLinksDb';
 import { addDays, istToday } from '@/lib/trialOptions';
 import { AdminHeader } from '../../AdminHeader';
 import { ErrorCard, SetupCard } from '../../AdminParts';
-import { CopyButton, EditLinkForm } from '../LinkForms';
+import { CopyButton, EditLinkForm, PublicLink } from '../LinkForms';
 import { SHORT_BASE, ToggleButton, plainUrl } from '../parts';
 
 export const metadata: Metadata = { title: 'Link report' };
@@ -88,6 +88,7 @@ function Report({ data }: { data: LinkDetail }) {
             <CopyButton text={short} />
             {!link.IsActive && <span className="rounded bg-canvas px-2 py-0.5 text-xs font-medium text-ink-soft">Paused</span>}
           </div>
+          <div className="mt-2"><PublicLink linkId={link.LinkId} url={link.PublicUrl} /></div>
           <p className="mt-1 text-sm break-all text-ink-soft">→ {link.TargetUrl}</p>
           <p className="mt-1 text-xs text-ink-soft">Made {formatIst(link.CreatedAt)}{link.CreatedBy ? ` by ${link.CreatedBy}` : ''}{link.LastClick ? ` · last click ${formatIst(link.LastClick)}` : ''}</p>
         </div>

@@ -9,7 +9,7 @@ const TABLES: Record<string, string[]> = {
   'dbo.greenhr_web_trials': ['TrialId', 'Company', 'Industry', 'Employees', 'City', 'State', 'Website', 'Name', 'Designation', 'Email', 'Phone',
     'Modules', 'PayrollToday', 'PreferredDate', 'PreferredSlot', 'CallLanguage', 'Notes', 'SourcePage', 'LandingPage', 'Referrer',
     'UtmSource', 'UtmMedium', 'UtmCampaign', 'UtmTerm', 'UtmContent', 'CreatedAt'],
-  'dbo.greenhr_web_links': ['LinkId', 'Slug', 'TargetUrl', 'Note', 'IsActive', 'CreatedBy', 'CreatedAt', 'UpdatedAt'],
+  'dbo.greenhr_web_links': ['LinkId', 'Slug', 'TargetUrl', 'PublicUrl', 'Note', 'IsActive', 'CreatedBy', 'CreatedAt', 'UpdatedAt'],
   'dbo.greenhr_web_link_clicks': ['ClickId', 'LinkId', 'ClickedAt', 'Device', 'RefHost', 'VisitorKey'],
 };
 // Short links can be paused or pointed somewhere else from the admin.

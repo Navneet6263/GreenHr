@@ -5,7 +5,7 @@ import { ownLandingPage } from './shortLinks';
 // Database side of short links. All values go in as parameters, never into the SQL text.
 
 export type LinkRow = {
-  LinkId: number; Slug: string; TargetUrl: string; Note: string | null; IsActive: boolean; CreatedBy: string | null; CreatedAt: Date;
+  LinkId: number; Slug: string; TargetUrl: string; PublicUrl: string | null; Note: string | null; IsActive: boolean; CreatedBy: string | null; CreatedAt: Date;
   Total: number; Unique: number; Today: number; Week: number; Month: number; LastClick: Date | null; Leads: number | null;
 };
 
@@ -56,13 +56,27 @@ export async function updateLink(linkId: number, change: { targetUrl: string; no
     .query('UPDATE dbo.greenhr_web_links SET TargetUrl = @TargetUrl, Note = @Note, UpdatedAt = SYSUTCDATETIME() WHERE LinkId = @LinkId');
 }
 
+/** The is.gd (or other) address that hides greenhr.in, saved once it is made. */
+export async function setPublicUrl(slug: string, url: string): Promise<void> {
+  const pool = await getPool();
+  await pool.request().input('Slug', sql.VarChar(40), slug).input('PublicUrl', sql.NVarChar(100), url)
+    .query('UPDATE dbo.greenhr_web_links SET PublicUrl = @PublicUrl, UpdatedAt = SYSUTCDATETIME() WHERE Slug = @Slug');
+}
+
+export async function getLinkSlug(linkId: number): Promise<{ Slug: string; PublicUrl: string | null } | null> {
+  const pool = await getPool();
+  const result = await pool.request().input('LinkId', sql.Int, linkId)
+    .query<{ Slug: string; PublicUrl: string | null }>('SELECT Slug, PublicUrl FROM dbo.greenhr_web_links WHERE LinkId = @LinkId');
+  return result.recordset[0] ?? null;
+}
+
 export async function setLinkActive(linkId: number, active: boolean): Promise<void> {
   const pool = await getPool();
   await pool.request().input('LinkId', sql.Int, linkId).input('IsActive', sql.Bit, active)
     .query('UPDATE dbo.greenhr_web_links SET IsActive = @IsActive, UpdatedAt = SYSUTCDATETIME() WHERE LinkId = @LinkId');
 }
 
-const LINK_STATS = `SELECT l.LinkId, l.Slug, l.TargetUrl, l.Note, l.IsActive, l.CreatedBy, l.CreatedAt,
+const LINK_STATS = `SELECT l.LinkId, l.Slug, l.TargetUrl, l.PublicUrl, l.Note, l.IsActive, l.CreatedBy, l.CreatedAt,
     COUNT(c.ClickId) AS Total,
     COUNT(DISTINCT c.VisitorKey) AS [Unique],
     SUM(CASE WHEN c.ClickedAt >= @today THEN 1 ELSE 0 END) AS Today,
@@ -70,7 +84,7 @@ const LINK_STATS = `SELECT l.LinkId, l.Slug, l.TargetUrl, l.Note, l.IsActive, l.
     SUM(CASE WHEN c.ClickedAt >= @month THEN 1 ELSE 0 END) AS Month,
     MAX(c.ClickedAt) AS LastClick
   FROM dbo.greenhr_web_links l LEFT JOIN dbo.greenhr_web_link_clicks c ON c.LinkId = l.LinkId`;
-const LINK_GROUP = 'GROUP BY l.LinkId, l.Slug, l.TargetUrl, l.Note, l.IsActive, l.CreatedBy, l.CreatedAt';
+const LINK_GROUP = 'GROUP BY l.LinkId, l.Slug, l.TargetUrl, l.PublicUrl, l.Note, l.IsActive, l.CreatedBy, l.CreatedAt';
 
 function statsRequest(request: sql.Request, now: number): sql.Request {
   return request

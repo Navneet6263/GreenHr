@@ -18,6 +18,12 @@ export const validSlug = (slug: string) => SLUG_RE.test(slug);
 const SLUG_CHARS = 'abcdefghjkmnpqrstuvwxyz23456789';
 export const randomSlug = (length = 6) => Array.from({ length }, () => SLUG_CHARS[randomInt(SLUG_CHARS.length)]).join('');
 
+/** is.gd names: 5-30 characters, a-z 0-9 and _ only. Null when the slug is too short to use (is.gd then picks one). */
+export function isgdAlias(slug: string): string | null {
+  const alias = slug.replace(/-/g, '_').slice(0, 30).replace(/_+$/, '');
+  return alias.length >= 5 ? alias : null;
+}
+
 export type UtmTags = { source?: string; medium?: string; campaign?: string };
 
 /** Checks the destination and adds any UTM tags that are filled in and not already on the URL. */

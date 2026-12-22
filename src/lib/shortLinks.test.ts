@@ -1,6 +1,6 @@
 // node src/lib/shortLinks.test.ts: short link names, destinations, devices and click sources.
 import assert from 'node:assert/strict';
-import { buildTarget, cleanSlug, deviceOf, ownLandingPage, randomSlug, referrerHost, validSlug, visitorKey } from './shortLinks.ts';
+import { buildTarget, cleanSlug, deviceOf, isgdAlias, ownLandingPage, randomSlug, referrerHost, validSlug, visitorKey } from './shortLinks.ts';
 
 // Short names
 assert.equal(cleanSlug('  Payroll LinkedIn_Dec!! '), 'payroll-linkedin-dec');
@@ -10,6 +10,12 @@ assert.ok(cleanSlug('x'.repeat(80)).length <= 40);
 assert.ok(validSlug('demo') && validSlug('a') && validSlug('payroll-2026'));
 assert.ok(!validSlug('') && !validSlug('-demo') && !validSlug('demo-') && !validSlug('Demo') && !validSlug('a b'));
 for (let i = 0; i < 50; i += 1) assert.match(randomSlug(), /^[a-hjkmnp-z2-9]{6}$/);
+
+// is.gd names
+assert.equal(isgdAlias('noida-driver-jobs'), 'noida_driver_jobs');
+assert.equal(isgdAlias('demo'), null, 'is.gd needs 5+ characters');
+assert.equal(isgdAlias('a'.repeat(28) + '-bcd'), 'a'.repeat(28) + '_b');
+assert.match(isgdAlias('eztwub')!, /^[a-z0-9_]{5,30}$/);
 
 // Destinations
 const plain = buildTarget('https://www.greenhr.in/features/payroll-software');

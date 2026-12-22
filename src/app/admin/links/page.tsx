@@ -7,7 +7,7 @@ import { describeDbError, formatIst } from '@/lib/leadsAdmin';
 import { type LinkRow, listLinks } from '@/lib/shortLinksDb';
 import { AdminHeader } from '../AdminHeader';
 import { Empty, ErrorCard, SetupCard } from '../AdminParts';
-import { CopyButton, CreateLinkForm } from './LinkForms';
+import { CopyButton, CreateLinkForm, PublicLink } from './LinkForms';
 import { SHORT_BASE, ToggleButton, plainUrl } from './parts';
 
 export const metadata: Metadata = { title: 'Short links' };
@@ -53,7 +53,7 @@ function LinkTable({ rows }: { rows: LinkRow[] }) {
   return (
     <section aria-label="Short links" className="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
       <div className="relative overflow-x-auto">
-        <table className="w-full min-w-[980px] text-left text-sm">
+        <table className="w-full min-w-[1040px] text-left text-sm">
           <thead className="bg-canvas text-xs tracking-wider text-ink-soft uppercase">
             <tr>
               <th scope="col" className="px-4 py-3 font-semibold">Short link</th>
@@ -77,6 +77,7 @@ function LinkTable({ rows }: { rows: LinkRow[] }) {
                       <Link href={`/admin/links/${row.LinkId}`} className="font-semibold break-all text-ink hover:text-brand">/go/{row.Slug}</Link>
                       <CopyButton text={short} compact />
                     </div>
+                    <div className="mt-1"><PublicLink linkId={row.LinkId} url={row.PublicUrl} /></div>
                     {!row.IsActive && <span className="mt-1 inline-block rounded bg-canvas px-1.5 py-0.5 text-xs text-ink-soft">Paused</span>}
                     {row.Note && <p className="mt-1 max-w-[220px] text-xs text-ink-soft">{row.Note}</p>}
                   </td>

@@ -32,11 +32,12 @@ Three-step form (company → contact → modules + setup-call date and time slot
 
 Files: `src/app/(site)/start-free-trial/page.tsx`, `src/components/trial/TrialForm.tsx`, `src/lib/trialOptions.ts` (choices + validation, tested in `src/lib/trial.test.ts`), `src/lib/trial.ts` (insert).
 
-## Leads inbox (`/admin/leads`, `/admin/trials`)
+## Admin (`/admin/auth`): leads, trials, short links
 
-Private pages for the sales team. **Demo leads**: today / 7 / 30 day counts, top sources and modules asked about, search by name, phone, company or email, date and interest filters, one-tap Call and WhatsApp, and **Export CSV** (opens in Excel, Hindi names included).
+Private pages for the sales team, behind the sign-in at `/admin/auth` (the old `/admin/login` redirects there). **Demo leads**: today / 7 / 30 day counts, top sources and modules asked about, search by name, phone, company or email, date and interest filters, one-tap Call and WhatsApp, and **Export CSV** (opens in Excel, Hindi names included).
 
 - **Trial requests**: same filters and CSV, plus the list of setup calls booked for the next 7 days.
+- **Short links**: make `www.greenhr.in/go/<name>` for any long link (optional UTM tags are added to it), copy it, pause it, or change where it goes later without changing the short link. Each link shows clicks (total, unique, today, 7 and 30 days), device, where clicks came from, and leads whose first page was the link's page. Link previews and bots are not counted; the IP is not stored, only a one-way hash for unique counts. Tables: `sql/003_create_short_links.sql`. `/go/` is blocked in `robots.txt` and sent with `noindex`.
 - Set `ADMIN_USERNAME`, `ADMIN_PASSWORD` (10+ characters) and `ADMIN_SESSION_SECRET` (32+ random characters) in the environment. Login stays off until all three are set.
 - Sign-in uses a signed, httpOnly cookie for 8 hours. 5 wrong tries lock that IP for 15 minutes.
 - `/admin` is blocked in `robots.txt`, sent with `noindex` and `no-store`, and has no link from the public site.
@@ -67,7 +68,7 @@ Server steps, nginx config and the update commands: [docs/deploy.md](docs/deploy
 | JSON-LD schema | `src/lib/schema.ts` |
 | Sitemap / robots / share image | `src/app/sitemap.ts`, `robots.ts`, `opengraph-image.tsx` |
 | Inquiry form → SQL Server | `src/components/QuickDemoForm.tsx` (one question at a time, voice input via `src/lib/voice.ts`), floating button `src/components/FloatingDemo.tsx`, `src/app/api/leads/route.ts`, `src/lib/leads.ts`, `src/lib/db.ts` |
-| Leads inbox (admin) | `src/app/admin/`, `src/lib/adminAuth.ts`, `src/lib/leadsAdmin.ts`; DB scripts in `scripts/` |
+| Admin (leads, trials, short links) | `src/app/admin/`, `src/app/go/[slug]/route.ts`, `src/lib/adminAuth.ts`, `src/lib/leadsAdmin.ts`, `src/lib/shortLinks*.ts`; DB scripts in `scripts/` |
 | Public page shell (header + footer) | `src/app/(site)/layout.tsx`. All public pages live in `src/app/(site)/`; the folder name does not appear in URLs |
 | Feature pages content | `src/lib/features-pay.ts`, `features-time.ts`, `features-people.ts` |
 | Animated product demos | `src/components/demos/` (CSS-only) |

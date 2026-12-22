@@ -25,12 +25,21 @@ See `.env.example` for every key. After filling the DB values:
 
 ```bash
 npm run db:check   # connection, tables, permissions
-npm run db:setup   # creates dbo.greenhr_web_leads + dbo.greenhr_web_trials if missing (needs CREATE TABLE once)
+npm run db:setup   # creates the leads, trials and short link tables if missing (needs CREATE TABLE once)
 npm run db:check
 pm2 restart greenhr --update-env
 ```
 
 If SQL Server is on another machine, its firewall must allow 98.95.104.83 on port 1433.
+
+If the website login (`greenhr_web`) cannot create tables, run `sql/003_create_short_links.sql` once in SSMS as the DB owner, then give the website login its rights:
+
+```sql
+GRANT SELECT, INSERT, UPDATE ON dbo.greenhr_web_links TO greenhr_web;
+GRANT SELECT, INSERT ON dbo.greenhr_web_link_clicks TO greenhr_web;
+```
+
+`npm run db:check` must show ✔ for both short link tables before the Short links tab works.
 
 ## nginx: /etc/nginx/sites-available/greenhr.in
 

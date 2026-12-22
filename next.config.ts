@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
       // One main address: www.greenhr.in. The bare domain sends visitors and Google there (certificate renewal left alone).
       { source: '/:path((?!\\.well-known/acme-challenge/).*)', has: [{ type: 'host', value: 'greenhr.in' }], destination: 'https://www.greenhr.in/:path', permanent: true },
       { source: '/pricing', destination: '/contact', permanent: true },
+      // Admin sign-in moved to /admin/auth.
+      { source: '/admin/login', destination: '/admin/auth', permanent: false },
       { source: '/pricing/:path*', destination: '/contact', permanent: true },
       // URLs of the previous owner's site on this domain (a PHP site, until about 2023), so any old links land on a real page.
       { source: '/index.php/custom/index', destination: '/', permanent: true },

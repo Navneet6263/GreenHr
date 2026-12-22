@@ -2,8 +2,8 @@ import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-// Admin login for the leads inbox. One username + password from env, and a signed, httpOnly session cookie.
-// No user table is needed, so the website's DB login keeps only INSERT + SELECT on dbo.greenhr_web_leads.
+// Admin login (/admin/auth) for the leads inbox, trial requests and short links. One username + password from env, and a signed, httpOnly session cookie.
+// No user table is needed, so the website's DB login keeps only the rights listed in sql/*.sql.
 
 export const SESSION_COOKIE = 'ghr_admin';
 export const SESSION_HOURS = 8;
@@ -59,7 +59,7 @@ export async function getAdmin(): Promise<{ username: string } | null> {
 /** Call at the top of every admin page. Sends anyone without a valid session to the login page. */
 export async function requireAdmin(): Promise<{ username: string }> {
   const admin = await getAdmin();
-  if (!admin) redirect('/admin/login');
+  if (!admin) redirect('/admin/auth');
   return admin;
 }
 

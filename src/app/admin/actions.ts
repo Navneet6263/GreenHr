@@ -35,5 +35,5 @@ export async function login(_state: LoginState, form: FormData): Promise<LoginSt
 
 export async function logout(): Promise<void> {
   (await cookies()).delete({ name: SESSION_COOKIE, path: '/admin' });
-  redirect('/admin/login');
+  redirect('/admin/auth');
 }

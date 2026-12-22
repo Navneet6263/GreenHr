@@ -16,8 +16,8 @@ export default async function AdminLogin() {
         <div className="mb-8 flex justify-center"><Logo height={30} priority /></div>
         <div className="rounded-2xl border border-line bg-white p-7 shadow-xl shadow-navy/5">
           <p className="flex items-center gap-2 text-xs font-semibold tracking-wider text-brand uppercase"><ShieldCheck className="h-4 w-4" aria-hidden />Admin</p>
-          <h1 className="mt-2 text-2xl font-bold text-ink">Website leads</h1>
-          <p className="mt-1 mb-6 text-sm text-ink-soft">Sign in to see demo requests from the website.</p>
+          <h1 className="mt-2 text-2xl font-bold text-ink">GreenHR admin</h1>
+          <p className="mt-1 mb-6 text-sm text-ink-soft">Sign in to see website leads, trial requests and short link clicks.</p>
           {ready ? <LoginForm /> : (
             <div className="rounded-xl border border-line bg-canvas p-4 text-sm text-ink-soft">
               <p className="font-semibold text-ink">Login is not set up yet</p>

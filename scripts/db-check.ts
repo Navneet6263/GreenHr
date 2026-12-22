@@ -1,4 +1,4 @@
-// npm run db:check: tests the SQL Server connection from .env.local and checks dbo.greenhr_web_leads and dbo.greenhr_web_trials.
+// npm run db:check: tests the SQL Server connection from .env.local and checks the website's tables (leads, trials, short links).
 // Prints server and database names only, never the password.
 import { dbConfigured, getPool } from '../src/lib/db.ts';
 
@@ -9,7 +9,13 @@ const TABLES: Record<string, string[]> = {
   'dbo.greenhr_web_trials': ['TrialId', 'Company', 'Industry', 'Employees', 'City', 'State', 'Website', 'Name', 'Designation', 'Email', 'Phone',
     'Modules', 'PayrollToday', 'PreferredDate', 'PreferredSlot', 'CallLanguage', 'Notes', 'SourcePage', 'LandingPage', 'Referrer',
     'UtmSource', 'UtmMedium', 'UtmCampaign', 'UtmTerm', 'UtmContent', 'CreatedAt'],
+  'dbo.greenhr_web_links': ['LinkId', 'Slug', 'TargetUrl', 'Note', 'IsActive', 'CreatedBy', 'CreatedAt', 'UpdatedAt'],
+  'dbo.greenhr_web_link_clicks': ['ClickId', 'LinkId', 'ClickedAt', 'Device', 'RefHost', 'VisitorKey'],
 };
+// Short links can be paused or pointed somewhere else from the admin.
+const NEEDS_UPDATE = new Set(['dbo.greenhr_web_links']);
+// Tables without a CreatedAt column, and the date column to show instead.
+const DATE_COLUMN: Record<string, string> = { 'dbo.greenhr_web_link_clicks': 'ClickedAt' };
 
 const ok = (text: string) => console.log(`    ✔ ${text}`);
 const bad = (text: string) => console.log(`    ✖ ${text}`);
@@ -51,15 +57,18 @@ async function main(): Promise<number> {
       if (missing.length) { bad(`missing columns: ${missing.join(', ')}`); allGood = false; continue; }
       ok('has every column the website writes');
 
-      const perms = await pool.request().input('t', table).query<{ ins: number; sel: number }>(
-        `SELECT HAS_PERMS_BY_NAME(@t, 'OBJECT', 'INSERT') AS ins, HAS_PERMS_BY_NAME(@t, 'OBJECT', 'SELECT') AS sel`);
-      const { ins, sel } = perms.recordset[0];
+      const perms = await pool.request().input('t', table).query<{ ins: number; sel: number; upd: number }>(
+        `SELECT HAS_PERMS_BY_NAME(@t, 'OBJECT', 'INSERT') AS ins, HAS_PERMS_BY_NAME(@t, 'OBJECT', 'SELECT') AS sel, HAS_PERMS_BY_NAME(@t, 'OBJECT', 'UPDATE') AS upd`);
+      const { ins, sel, upd } = perms.recordset[0];
       if (ins === 1) ok('login can INSERT'); else { bad(`login cannot INSERT: GRANT INSERT ON ${table} TO <login>`); allGood = false; }
       if (sel === 1) ok('login can SELECT'); else { bad(`login cannot SELECT: GRANT SELECT ON ${table} TO <login>`); allGood = false; }
+      if (NEEDS_UPDATE.has(table)) {
+        if (upd === 1) ok('login can UPDATE'); else { bad(`login cannot UPDATE: GRANT UPDATE ON ${table} TO <login>`); allGood = false; }
+      }
 
       if (sel === 1) {
         // Table name comes from the fixed TABLES list above, never from input.
-        const count = await pool.request().query<{ total: number; last: Date | null }>(`SELECT COUNT(*) AS total, MAX(CreatedAt) AS last FROM ${table}`);
+        const count = await pool.request().query<{ total: number; last: Date | null }>(`SELECT COUNT(*) AS total, MAX(${DATE_COLUMN[table] ?? 'CreatedAt'}) AS last FROM ${table}`);
         const { total, last } = count.recordset[0];
         ok(`${total} row(s)${last ? `, latest ${last.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST` : ''}`);
       }
@@ -71,7 +80,7 @@ async function main(): Promise<number> {
       console.log('\nFix the ✖ lines above, then run this again.\n');
       return 1;
     }
-    console.log('\nAll good. Admin: /admin/leads and /admin/trials\n');
+    console.log('\nAll good. Admin: /admin/auth (leads, trial requests, short links)\n');
     return 0;
   } finally {
     await pool.close();

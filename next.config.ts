@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/(.*)', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }] },
+      // Files for crawlers, not pages: keep them out of search results. Google still reads a noindex sitemap.
+      { source: '/:file(sitemap\\.xml|robots\\.txt|llms\\.txt)', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
       // Leads inbox: never indexed, cached or framed.
       { source: '/admin/:path*', headers: [
         { key: 'X-Robots-Tag', value: 'noindex, nofollow' },

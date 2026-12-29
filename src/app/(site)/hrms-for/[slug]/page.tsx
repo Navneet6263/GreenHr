@@ -27,12 +27,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const industry = industryBySlug((await params).slug);
   if (!industry) return {};
   const path = `/hrms-for/${industry.slug}`;
+  const { deep } = industry;
+  const description = deep?.description ?? describe(industry.name);
   return {
-    title: `${headline(industry.keyword)}: HR & Payroll Software`,
-    description: describe(industry.name),
-    keywords: [industry.keyword, `HR software for ${industry.name.toLowerCase()}`, `payroll software for ${industry.name.toLowerCase()}`, `attendance software for ${industry.name.toLowerCase()}`],
+    title: deep ? { absolute: deep.title } : `${headline(industry.keyword)}: HR & Payroll Software`,
+    description,
+    keywords: [industry.keyword, ...(deep?.keywords ?? []), `HR software for ${industry.name.toLowerCase()}`, `payroll software for ${industry.name.toLowerCase()}`, `attendance software for ${industry.name.toLowerCase()}`],
     alternates: { canonical: path },
-    openGraph: og(`HRMS for ${industry.name} | GreenHR`, describe(industry.name), path),
+    openGraph: og(deep?.title ?? `HRMS for ${industry.name} | GreenHR`, description, path),
   };
 }
 
@@ -42,6 +44,7 @@ export default async function IndustryPage({ params }: Props) {
   const path = `/hrms-for/${industry.slug}`;
   const features = industry.features.map(featureBySlug).filter((item): item is Feature => Boolean(item));
   const others = INDUSTRIES.filter((item) => item.slug !== industry.slug);
+  const { deep } = industry;
 
   return (
     <>
@@ -49,8 +52,20 @@ export default async function IndustryPage({ params }: Props) {
 
       <PageHero crumbs={[{ label: 'Industries', href: '/hrms-for' }, { label: industry.name }]}
         eyebrow={{ icon: <IndustryIcon slug={industry.slug} className="h-3.5 w-3.5" />, text: `GreenHR for ${industry.name}` }}
-        title={`HRMS for ${industry.name}`} subtitle={describe(industry.name)} points={features.slice(0, 3).map((item) => item.name)}
+        title={deep?.h1 ?? `HRMS for ${industry.name}`} subtitle={deep?.description ?? describe(industry.name)} points={features.slice(0, 3).map((item) => item.name)}
         actions={<CtaButtons demoHref="#demo" />} aside={features[0] && <Demo name={features[0].demo} />} />
+
+      {deep && (
+        <section className="pt-16">
+          <div className="wrap">
+            <div className="max-w-3xl">
+              <p className="eyebrow">HR in {industry.name.toLowerCase()}</p>
+              <h2 className="h2 mt-2">What HR really deals with in {industry.name.toLowerCase()}</h2>
+              <p className="mt-5 leading-relaxed text-ink-soft">{deep.intro}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="py-14">
         <div className="wrap grid gap-10 lg:grid-cols-2">
@@ -73,6 +88,27 @@ export default async function IndustryPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {deep && (
+        <section className="pb-20">
+          <div className="wrap">
+            <h2 className="h2 mb-8">{deep.workflowTitle}</h2>
+            <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {deep.workflow.map((step, index) => {
+                const feature = featureBySlug(step.feature);
+                return (
+                  <li key={step.title} className="relative flex flex-col rounded-2xl border border-line bg-white p-6">
+                    <span aria-hidden className="absolute top-5 right-6 text-4xl font-bold text-brand/10">0{index + 1}</span>
+                    <h3 className="pr-14 font-semibold text-ink">{step.title}</h3>
+                    <p className="mt-2 flex-1 text-sm text-ink-soft">{step.text}</p>
+                    {feature && <Link href={`/features/${feature.slug}`} className="mt-4 text-sm font-semibold text-brand">{feature.name} →</Link>}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+      )}
 
       <div className="bg-canvas"><FaqList faqs={industry.faqs} title={`HRMS for ${industry.name}: FAQs`} /></div>
       <LinkGrid title="HRMS for other industries" links={others.map((item) => ({ href: `/hrms-for/${item.slug}`, label: `HRMS for ${item.name}` }))} />

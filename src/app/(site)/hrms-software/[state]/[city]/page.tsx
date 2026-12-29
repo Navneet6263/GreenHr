@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, Building2, Factory, Languages, Receipt } from 'lucide-react';
+import { ArrowRight, Building2, Factory, Languages, Mail, MapPin, Phone, Receipt } from 'lucide-react';
 import { Demo } from '@/components/demos/Demo';
 import { JsonLd } from '@/components/JsonLd';
 import { LeadSection } from '@/components/LeadSection';
@@ -12,6 +12,7 @@ import { featureBySlug } from '@/lib/features';
 import { CITIES, LANG_TAG, citiesIn, cityBySlug, cityPath, photoFor, ptBadge, ptSummary, stateBySlug, statePath, midSentence } from '@/lib/locations';
 import { og } from '@/lib/meta';
 import { breadcrumbLd, faqLd, serviceLd } from '@/lib/schema';
+import { BRAND, DEMO_URL } from '@/lib/site';
 
 type Props = { params: Promise<{ state: string; city: string }> };
 
@@ -33,15 +34,57 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return {};
   const { city, state } = found;
   const path = cityPath(city);
-  const title = `HRMS Software in ${city.name}: HR & Payroll | GreenHR`;
-  const description = describe(city.name, city.industries, ptSummary(state.slug).levies);
+  const title = city.office?.title ?? `HRMS Software in ${city.name}: HR & Payroll | GreenHR`;
+  const description = city.office?.description ?? describe(city.name, city.industries, ptSummary(state.slug).levies);
   const photo = photoFor(city.slug);
   return {
     title: { absolute: title }, description, alternates: { canonical: path },
-    keywords: [`HRMS software in ${city.name}`, `payroll software ${city.name}`, `HR software ${city.name}`, `attendance software ${city.name}`, `face attendance app ${city.name}`,
+    keywords: [`HRMS software in ${city.name}`, ...(city.office?.keywords ?? []), `payroll software ${city.name}`, `HR software ${city.name}`, `attendance software ${city.name}`, `face attendance app ${city.name}`,
       ...city.hubs.slice(0, 2).map((hub) => `HR software ${hub}`), `${city.nativeName} HRMS`],
     openGraph: { ...og(title, description, path), ...(photo ? { images: [{ url: photo.src, width: photo.width, height: photo.height, alt: photo.alt }] } : {}) },
   };
+}
+
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BRAND.company}, ${BRAND.address.full}`)}`;
+
+/** Only on the page of the city where GreenHR's office is: the address, phone and email, so local searchers can reach the team. */
+function OfficeBlock({ city }: { city: string }) {
+  const rows = [
+    { icon: MapPin, label: 'Office', value: BRAND.address.full, href: MAPS_URL, track: 'office_map_click', external: true },
+    { icon: Phone, label: 'Call', value: BRAND.phone, href: BRAND.phoneHref, track: 'call_click', external: false },
+    { icon: Mail, label: 'Email', value: BRAND.email, href: `mailto:${BRAND.email}`, track: 'email_click', external: false },
+  ];
+  return (
+    <section className="py-20">
+      <div className="wrap">
+        <div className="grid items-center gap-10 rounded-3xl border border-line bg-brand-soft/40 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <p className="eyebrow">Our office in {city}</p>
+            <h2 className="h2 mt-2">GreenHR is built here in {city}</h2>
+            <p className="mt-4 text-ink-soft">{BRAND.company} builds GreenHR at its office in Sector 67. Call or email the team, or book a free demo planned around your shifts, leave rules and salary structure.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href={DEMO_URL} className="btn-primary">Book a free demo</Link>
+              <a href={BRAND.phoneHref} className="btn-outline bg-white" data-track="call_click">Call {BRAND.phone}</a>
+            </div>
+          </div>
+          <ul className="space-y-3">
+            {rows.map((row) => (
+              <li key={row.label}>
+                <a href={row.href} data-track={row.track} {...(row.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="group flex items-start gap-4 rounded-2xl border border-line bg-white p-4 transition hover:border-brand">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><row.icon className="h-5 w-5" aria-hidden /></span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold text-ink-soft">{row.label}</span>
+                    <span className="block font-medium break-words text-ink group-hover:text-brand">{row.value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default async function CityPage({ params }: Props) {
@@ -55,11 +98,12 @@ export default async function CityPage({ params }: Props) {
   const lead = featureBySlug(city.challenges[1].feature);
   const around = [...city.nearby, ...citiesIn(state.slug).map((item) => item.slug)].filter((slug, index, list) => slug !== city.slug && list.indexOf(slug) === index)
     .map(cityBySlug).filter((item) => item !== undefined).slice(0, 4);
-  const description = describe(city.name, city.industries, pt.levies);
+  const description = city.office?.description ?? describe(city.name, city.industries, pt.levies);
+  const faqs = [...city.faqs, ...(city.office?.faqs ?? [])];
 
   return (
     <>
-      <JsonLd data={[serviceLd(`GreenHR HRMS in ${city.name}`, description, path, { type: 'City', name: city.name, state: state.name }), faqLd(city.faqs),
+      <JsonLd data={[serviceLd(`GreenHR HRMS in ${city.name}`, description, path, { type: 'City', name: city.name, state: state.name }), faqLd(faqs),
         breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'HRMS software', path: '/hrms-software' }, { name: state.name, path: statePath(state) }, { name: city.name, path }])]} />
 
       <LocationHero photo={photoFor(city.slug)} chip={`${city.nativeName} · ${state.name}`} title={`HRMS & payroll software for ${city.name} businesses`}
@@ -106,8 +150,9 @@ export default async function CityPage({ params }: Props) {
       )}
 
       <NativeCard lang={LANG_TAG[state.lang]} langName={state.langName} title={city.nativeTitle} text={city.nativeText} place={city.nativeName} />
+      {city.office && <OfficeBlock city={city.name} />}
       <ComplianceBlock state={state} place={city.name} />
-      <div className="bg-canvas"><FaqList faqs={city.faqs} title={`GreenHR in ${city.name}: FAQs`} /></div>
+      <div className="bg-canvas"><FaqList faqs={faqs} title={`GreenHR in ${city.name}: FAQs`} /></div>
 
       {around.length > 0 && (
         <section className="py-20">

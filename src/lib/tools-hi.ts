@@ -38,11 +38,12 @@ export const HINDI_TOOLS: Tool[] = [
   {
     slug: 'pf-calculator', calc: 'pf', lang: 'hi', altPath: '/pf-calculator',
     name: 'PF कैलकुलेटर', short: 'कर्मचारी और कंपनी का PF, EPS और EPF हर महीने।',
-    title: 'PF कैलकुलेटर: PF कैसे कैलकुलेट करें (कर्मचारी और कंपनी का हिस्सा)',
-    description: `फ्री PF कैलकुलेटर हिंदी में: बेसिक + DA पर 12% कर्मचारी और 12% कंपनी का PF, और ₹${n(RULES.pfWageCeiling)} वेज सीलिंग के साथ 8.33% EPS का हिस्सा देखें।`,
+    // Title matches how people search (Search Console, Dec 2026): "27000 salary me pf kitna katta hai", "16000 ka pf kitna hota hai".
+    title: 'PF कैलकुलेटर: सैलरी में PF कितना कटता है, कंपनी कितना देती है',
+    description: `अपनी सैलरी की बेसिक + DA डालें और तुरंत देखें कि PF कितना कटता है: आपका 12%, कंपनी का 12%, और ₹${n(RULES.pfWageCeiling)} तक के वेज पर 8.33% पेंशन (EPS) का हिस्सा। फ्री, हिंदी में।`,
     h1: 'PF कैलकुलेटर: PF कैसे कैलकुलेट करें',
     intro: 'हर महीने की बेसिक + DA डालें और देखें कि आपका PF कितना कटता है, कंपनी कितना देती है, और कंपनी का हिस्सा EPF और पेंशन (EPS) में कैसे बँटता है।',
-    keywords: ['PF कैलकुलेटर', 'PF कैसे कैलकुलेट करें', 'PF calculation in hindi', 'EPF कैलकुलेटर', 'कंपनी का PF योगदान', 'pf kaise nikale'],
+    keywords: ['PF कैलकुलेटर', 'PF कैसे कैलकुलेट करें', 'PF calculation in hindi', 'EPF कैलकुलेटर', 'कंपनी का PF योगदान', 'pf kaise nikale', 'salary me pf kitna katta hai', 'सैलरी में PF कितना कटता है'],
     feature: 'payroll-software',
     sections: [
       { heading: 'PF कैसे कैलकुलेट होता है', body: [

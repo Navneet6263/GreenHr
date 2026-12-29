@@ -11,14 +11,50 @@ export type Industry = {
   /** Feature slugs most useful for this industry, in order. */
   features: string[];
   faqs: Faq[];
+  /**
+   * Only for industries where Search Console shows real demand: own title and H1 (both must contain `keyword`),
+   * an intro and a step-by-step month in GreenHR. Every step must describe a capability already on the feature pages.
+   */
+  deep?: {
+    title: string;
+    h1: string;
+    description: string;
+    keywords: string[];
+    intro: string;
+    workflowTitle: string;
+    workflow: { title: string; text: string; feature: string }[];
+  };
 };
 
 export const INDUSTRIES: Industry[] = [
   {
-    slug: 'manufacturing', name: 'Manufacturing', keyword: 'HRMS for manufacturing',
+    // Search Console (Dec 2026): "hr software for manufacturing companies" is the site's most-shown search, at position ~68.
+    slug: 'manufacturing', name: 'Manufacturing', keyword: 'HR software for manufacturing companies',
     needs: ['Shift rosters across day, night and rotating shifts', 'Biometric attendance for large shop-floor teams', 'Overtime that must reach payroll correctly', 'PF and ESI for a large workforce'],
     features: ['face-recognition-attendance', 'payroll-software', 'statutory-compliance-software', 'leave-management-system'],
-    faqs: [{ q: 'Can GreenHR handle rotating shifts in a factory?', a: 'Yes. Flexible shifts can be created and assigned by team, and attendance from biometric devices flows into payroll.' }],
+    faqs: [
+      { q: 'Can GreenHR handle rotating shifts in a factory?', a: 'Yes. Flexible shifts can be created and assigned by team, and attendance from biometric devices flows into payroll.' },
+      { q: 'Can we use our existing biometric machines?', a: 'Yes. Existing biometric devices can be connected, and you can add face or geo-fenced phone attendance only where you want it.' },
+      { q: 'Can one account cover more than one plant?', a: 'Yes. Each plant or unit is a location with its own geo-fence and shifts, and payroll for all of them runs together.' },
+      { q: 'Does overtime reach payroll automatically?', a: 'Yes. Overtime and late marks are worked out from attendance against each shift and flow into payroll, where HR checks them in the provisional run before finalising.' },
+      { q: 'Can we keep registers ready for a labour inspection?', a: 'Yes. Form A, B, C and D registers are generated from live HR and payroll data and can be downloaded at any time.' },
+    ],
+    deep: {
+      title: 'HR Software for Manufacturing Companies | HRMS by GreenHR',
+      h1: 'HR software for manufacturing companies',
+      description: 'GreenHR HR software for manufacturing companies: face, geo-fence or biometric attendance, day, night and rotating shifts, overtime into payroll, PF, ESIC and Form A–D registers.',
+      keywords: ['HRMS for manufacturing', 'HR software for manufacturing industry', 'HRMS software for manufacturing companies', 'payroll system for manufacturing industry'],
+      intro: 'A factory’s HR month is decided on the shop floor. Workers punch in across day, night and rotating shifts, sometimes at a second unit as well as the main plant. Supervisors approve overtime, HR chases missed punches before payroll, and PF and ESIC must be right for every worker, including those who joined or left mid-month. GreenHR keeps that whole chain in one system: attendance by face, geo-fence or the biometric machines you already have, shifts and weekly offs, late marks and overtime, a provisional payroll to check, then one-click payroll with statutory registers.',
+      workflowTitle: 'How a factory month runs in GreenHR',
+      workflow: [
+        { title: 'Set up plants, shifts and fences', text: 'Add each plant or unit as a location with its own geo-fence, then create day, night and rotating shifts with weekly offs and assign them by team.', feature: 'attendance-management-software' },
+        { title: 'Every punch tied to the right worker', text: 'Workers punch with face verification on the GreenHR app or on biometric devices you already have. A punch can also require being inside the plant’s geo-fence, which ends buddy punching.', feature: 'face-recognition-attendance' },
+        { title: 'Late marks and overtime counted', text: 'Attendance is checked against each worker’s shift, so late marks and overtime are worked out and reach payroll instead of being added by hand.', feature: 'attendance-management-software' },
+        { title: 'Leave without paper slips', text: 'Workers apply on the app or over WhatsApp, supervisors approve in a tap, and balances credit themselves every month.', feature: 'leave-management-system' },
+        { title: 'Check a provisional payroll', text: 'Before closing the month, HR sees the whole payroll as a draft and catches missed punches, unpaid leave and mid-month joiners and leavers.', feature: 'payroll-software' },
+        { title: 'One click, then registers', text: 'Final payroll works out PF, ESIC, PT and TDS where they apply, payslips reach workers on the app, and Form A, B, C and D registers come from the same data.', feature: 'statutory-compliance-software' },
+      ],
+    },
   },
   {
     slug: 'it-companies', name: 'IT & Software Companies', keyword: 'HRMS for IT companies',

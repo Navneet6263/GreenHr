@@ -522,6 +522,26 @@ export const NE_CITIES: CityInfo[] = [
       },
     ],
     nearby: ['gurugram', 'jaipur', 'dehradun'],
+    // Search Console (Dec 2026): "hrm software in noida", "hr software in noida", "payroll software in noida" sit at positions 6–13.
+    office: {
+      title: 'HRMS Software in Noida: Local HR & Payroll | GreenHR',
+      description: 'HR and payroll software built in Noida (Sector 67): face attendance, leave rules, one-click payroll with PF, ESIC and TDS. Talk to the local team or book a free demo.',
+      keywords: ['HR software in Noida', 'HRM software company in Noida', 'payroll software in Noida'],
+      faqs: [
+        {
+          q: 'Is GreenHR an HRM software or a payroll software?',
+          a: 'Both. GreenHR is one HRMS for attendance, leave, payroll with PF, ESIC and TDS, monthly performance reviews, hiring and onboarding, and an employee app, so Noida teams do not need separate tools for HR and payroll.',
+        },
+        {
+          q: 'Can companies in Greater Noida and Ghaziabad use GreenHR?',
+          a: 'Yes. GreenHR runs in the cloud, so a unit in Greater Noida, a warehouse in Ghaziabad and an office in Sector 62 work in the same account, each with its own geo-fence and shifts.',
+        },
+        {
+          q: 'How do we start with GreenHR in Noida?',
+          a: 'Book a free demo and the team plans it around your shifts, leave rules and salary structure. Or register your company for the 7-day free trial; the login ID and password come to your email.',
+        },
+      ],
+    },
   },
 
   // ------------------------------------------------------------------ LUCKNOW

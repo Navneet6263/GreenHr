@@ -10,7 +10,7 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/features` | HRMS features | HRMS Features: Payroll, Attendance, Leave & Compliance \| GreenHR |
 | `/features/payroll-software` | payroll software India | Payroll Software India: One-Click Payroll with PF, ESIC & TDS |
 | `/features/face-recognition-attendance` | face recognition attendance system | Face Recognition Attendance System with Live Manager Reports |
-| `/features/geo-fencing-attendance` | geo fencing attendance app | Geo-fencing Attendance App: Punch Only Inside Allowed Locations |
+| `/features/geo-fencing-attendance` | geo fencing attendance software | Geo Fencing Attendance Software GPS Attendance App - GreenHR |
 | `/features/leave-management-system` | leave management system | Leave Management System: Custom Leave Types & Auto-Credit |
 | `/features/statutory-compliance-software` | statutory compliance software | Statutory Compliance Software: Labour Codes, PF, ESIC & Registers |
 | `/features/performance-management-system` | performance management system | Performance Management System: Monthly KPI Ratings & 360° |
@@ -20,7 +20,7 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/features/employee-self-service-portal` | employee self service portal | Employee Self-Service Portal & HR App (Web, Android, iOS) |
 | `/features/core-hr-software` | core HR software | Core HR Software: Employee Database, Documents & Exits |
 | `/hrms-for` | HRMS by industry | HRMS by Industry: Manufacturing, IT, Hospitals & Retail \| GreenHR |
-| `/hrms-for/manufacturing` | HRMS for manufacturing | HRMS for Manufacturing: HR & Payroll Software \| GreenHR |
+| `/hrms-for/manufacturing` | HR software for manufacturing companies | HR Software for Manufacturing Companies \| HRMS by GreenHR |
 | `/hrms-for/it-companies` | HRMS for IT companies | HRMS for IT Companies: HR & Payroll Software \| GreenHR |
 | `/hrms-for/hospitals` | HRMS for hospitals | HRMS for Hospitals: HR & Payroll Software \| GreenHR |
 | `/hrms-for/schools-colleges` | HRMS for schools | HRMS for Schools: HR & Payroll Software \| GreenHR |
@@ -34,7 +34,7 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/salary-calculator` | salary calculator | Salary Calculator FY 2026-27: CTC to In-Hand Salary |
 | `/hi/salary-calculator` | सैलरी कैलकुलेटर | सैलरी कैलकुलेटर 2026-27: CTC से इन-हैंड सैलरी हिंदी में |
 | `/pf-calculator` | PF calculator | PF Calculator: Employee & Employer EPF, EPS Contribution |
-| `/hi/pf-calculator` | PF कैलकुलेटर | PF कैलकुलेटर: PF कैसे कैलकुलेट करें (कर्मचारी और कंपनी का हिस्सा) |
+| `/hi/pf-calculator` | PF कैलकुलेटर | PF कैलकुलेटर: सैलरी में PF कितना कटता है, कंपनी कितना देती है |
 | `/gratuity-calculator` | gratuity calculator | Gratuity Calculator: Formula, Eligibility & the 1-Year Rule |
 | `/hi/gratuity-calculator` | ग्रेच्युटी कैलकुलेटर | ग्रेच्युटी कैलकुलेटर: ग्रेच्युटी कैसे निकालें (फॉर्मूला और पात्रता) |
 | `/esi-calculator` | ESI calculator | ESI Calculator: Employee & Employer ESIC Contribution |
@@ -123,7 +123,7 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/hrms-software/gujarat/vadodara` | HRMS software in Vadodara | HRMS Software in Vadodara: HR & Payroll \| GreenHR |
 | `/hrms-software/madhya-pradesh/indore` | HRMS software in Indore | HRMS Software in Indore: HR & Payroll \| GreenHR |
 | `/hrms-software/madhya-pradesh/bhopal` | HRMS software in Bhopal | HRMS Software in Bhopal: HR & Payroll \| GreenHR |
-| `/hrms-software/uttar-pradesh/noida` | HRMS software in Noida | HRMS Software in Noida: HR & Payroll \| GreenHR |
+| `/hrms-software/uttar-pradesh/noida` | HRMS software in Noida | HRMS Software in Noida: Local HR & Payroll \| GreenHR |
 | `/hrms-software/uttar-pradesh/lucknow` | HRMS software in Lucknow | HRMS Software in Lucknow: HR & Payroll \| GreenHR |
 | `/hrms-software/uttar-pradesh/kanpur` | HRMS software in Kanpur | HRMS Software in Kanpur: HR & Payroll \| GreenHR |
 | `/hrms-software/haryana/gurugram` | HRMS software in Gurugram | HRMS Software in Gurugram: HR & Payroll \| GreenHR |
@@ -137,3 +137,4 @@ A new page must use a keyword that is not in this list, and put it first in its 
 | `/hrms-software/jharkhand/jamshedpur` | HRMS software in Jamshedpur | HRMS Software in Jamshedpur: HR & Payroll \| GreenHR |
 | `/free-hrms-software` | free HRMS software | Free HRMS Software in India: 7-Day Free Trial \| GreenHR |
 | `/contact` | HRMS demo | Book a Free HRMS Demo \| Contact GreenHR |
+| `/login` | GreenHR login | GreenHR Login: Employee (ESS) & Company HR Login |

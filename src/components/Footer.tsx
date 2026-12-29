@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, CalendarCheck, Mail, MapPin, Phone } from 'luci
 import { FEATURES } from '@/lib/features';
 import { INDUSTRIES } from '@/lib/industries';
 import { cityBySlug, cityPath } from '@/lib/locations';
-import { BRAND, LOGINS, SOCIAL_LINKS, TRIAL_DAYS, TRIAL_URL } from '@/lib/site';
+import { BRAND, SOCIAL_LINKS, TRIAL_DAYS, TRIAL_URL } from '@/lib/site';
 import { AppBadges } from './AppBadges';
 import { Logo } from './Logo';
 
@@ -53,7 +53,7 @@ export function Footer() {
         { href: '/contact', label: 'Book a demo' },
         { href: TRIAL_URL, label: `Start ${TRIAL_DAYS}-day free trial`, external: true, newTab: true },
         { href: '/free-hrms-software', label: 'Free HRMS software' },
-        ...LOGINS.map((item) => ({ href: item.href, label: `${item.label} (${item.tag})`, external: true })),
+        { href: '/login', label: 'Login: employee & company' },
         { href: '/hi', label: 'हिंदी में पढ़ें', lang: 'hi' },
       ],
     },

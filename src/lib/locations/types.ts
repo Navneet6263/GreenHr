@@ -49,4 +49,6 @@ export type CityInfo = {
   nativeText: string;         // 2 sentences in the native language
   faqs: Faq[];                // exactly 3, specific to the city
   nearby: string[];           // slugs of other cities in the full city list that are nearby (0–3)
+  /** Only for the city where GreenHR's own office is (Noida): its own title and description, extra keywords and FAQs, and the office block. */
+  office?: { title: string; description: string; keywords: string[]; faqs: Faq[] };
 };

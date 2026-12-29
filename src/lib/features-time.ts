@@ -29,7 +29,7 @@ export const TIME_FEATURES: Feature[] = [
   {
     slug: 'geo-fencing-attendance', name: 'Geo-fencing', icon: 'geofence', demo: 'geofence',
     short: 'Allow punches only inside office or site boundaries you draw.',
-    keyword: 'geo fencing attendance app',
+    keyword: 'geo fencing attendance software',
     title: 'Geo Fencing Attendance Software GPS Attendance App - GreenHR',
     description: 'Set a geo-fence around each office, site or store. GreenHR allows attendance only inside it, records the location of every punch and flags exceptions.',
     h1: 'Geo-fencing attendance software for offices, sites and stores',
